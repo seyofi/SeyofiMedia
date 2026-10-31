@@ -7,60 +7,183 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Project {
-  id          String   @id @default(uuid())
-  title       String
-  description String?
-  status      String   @default("PLANNING")
-  budget      Float    @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  scenes      Scene[]
-  tasks       WorkflowTask[]
+enum ProjectType {
+  FILM
+  AD
+  SOCIAL
+  CAMPAIGN
+  OTHER
 }
 
-model Scene {
-  id          String   @id @default(uuid())
-  projectId   String
-  sceneNumber Int
-  title       String
-  location    String
-  timeOfDay   String   @default("DAY")
-  scriptPages Float    @default(1.0)
-  status      String   @default("DRAFT")
-  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+enum WorkflowStatus {
+  DRAFT
+  READY
+  RUNNING
+  WAITING_APPROVAL
+  COMPLETED
+  FAILED
+}
+
+enum MemoryScope {
+  WORKSPACE
+  PROJECT
+  CHARACTER
+  CAMPAIGN
+  SYSTEM
+}
+
+model Workspace {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  projects  Project[]
+  workflows Workflow[]
+  memories  MemoryRecord[]
+  auditLogs AuditLog[]
+}
+
+model Project {
+  id          String      @id @default(cuid())
+  workspaceId String
+  name        String
+  type        ProjectType
+  status      String      @default("ACTIVE")
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  workspace   Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  characters  Character[]
+  scenes      Scene[]
+  workflows   Workflow[]
+  campaigns   Campaign[]
+
+  @@index([workspaceId])
 }
 
 model Character {
-  id          String   @id @default(uuid())
-  code        String   @unique
-  name        String
-  era         String   @default("ERA_003_KERMA")
-  archetype   String
-  visualDna   String?
-  prompts     String?
-  status      String   @default("ACTIVE")
-  createdAt   DateTime @default(now())
-}
-
-model CognitiveUnit {
-  id           String   @id @default(uuid())
-  unitCode     String   @unique
-  name         String
-  category     String
-  status       String   @default("OPERATIONAL")
-  confidence   Float    @default(0.95)
-  lastExecuted DateTime @default(now())
-}
-
-model WorkflowTask {
-  id          String   @id @default(uuid())
+  id          String   @id @default(cuid())
   projectId   String
-  title       String
-  stage       String   @default("PRE_PRODUCTION")
-  status      String   @default("PENDING")
-  automation  String?  @default("n8n")
-  assignedTo  String?
+  name        String
+  canonVersion Int     @default(1)
+  identity    Json
+  visualDNA   Json
   createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
   project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+}
+
+model Scene {
+  id        String   @id @default(cuid())
+  projectId String
+  name      String
+  order     Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  shots     Shot[]
+
+  @@unique([projectId, order])
+  @@index([projectId])
+}
+
+model Shot {
+  id            String   @id @default(cuid())
+  sceneId       String
+  order         Int
+  specification Json
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  scene         Scene    @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+
+  @@unique([sceneId, order])
+  @@index([sceneId])
+}
+
+model Workflow {
+  id          String         @id @default(cuid())
+  workspaceId String
+  projectId   String?
+  name        String
+  intent      String
+  status      WorkflowStatus @default(DRAFT)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  workspace   Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  project     Project?       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  steps       WorkflowStep[]
+  auditLogs   AuditLog[]
+
+  @@index([workspaceId])
+  @@index([projectId])
+}
+
+model Campaign {
+  id          String   @id @default(cuid())
+  projectId   String
+  name        String
+  objective   String
+  status      String   @default("DRAFT")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+}
+
+model AuditLog {
+  id          String    @id @default(cuid())
+  workspaceId String
+  workflowId  String?
+  actor       String
+  action      String
+  entityType  String
+  entityId    String
+  payload     Json?
+  createdAt   DateTime  @default(now())
+
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  workflow    Workflow? @relation(fields: [workflowId], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId, createdAt])
+  @@index([workflowId, createdAt])
+}
+
+model WorkflowStep {
+  id              String   @id @default(cuid())
+  workflowId      String
+  type            String
+  input           Json
+  requiresApproval Boolean @default(false)
+  order           Int
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  workflow        Workflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+
+  @@unique([workflowId, order])
+  @@index([workflowId])
+}
+
+model MemoryRecord {
+  id          String      @id @default(cuid())
+  workspaceId String
+  scope       MemoryScope
+  content     String
+  source      String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  workspace   Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId])
+  @@index([workspaceId, scope])
 }

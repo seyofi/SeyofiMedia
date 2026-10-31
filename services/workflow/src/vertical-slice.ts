@@ -1,74 +1,22 @@
-import { VerticalSliceInput, VerticalSliceOutput } from './types';
-import { SeyofiIntentRouter } from '../../intelligence/src/intent-router';
+import type { WorkflowStatus } from "../../../packages/domain/src/types.js";
 
-export class SeyofiVerticalSliceEngine {
-  public static executeSlice(input: VerticalSliceInput): VerticalSliceOutput {
-    const startTime = performance.now();
-    const executionId = 'exec-' + Math.random().toString(36).substring(2, 9);
+const allowedTransitions: Readonly<Record<WorkflowStatus, readonly WorkflowStatus[]>> = {
+  DRAFT: ["READY", "WAITING_APPROVAL", "FAILED"],
+  READY: ["RUNNING", "FAILED"],
+  RUNNING: ["COMPLETED", "FAILED"],
+  WAITING_APPROVAL: ["READY", "FAILED"],
+  COMPLETED: [],
+  FAILED: []
+};
 
-    // 1. Intelligence Phase
-    const promptMap: Record<VerticalSliceInput['action'], string> = {
-      BREAKDOWN_SCRIPT: 'Break down screenplay scene into call sheet and shooting schedule',
-      AUDIT_CHARACTER: 'Forensic historical verification for Kerma character costume and PBR assets',
-      REBALANCE_BUDGET: 'Audit budget variance and allocate contingency fund',
-      DISPATCH_AUTOMATION: 'Trigger n8n automation workflow pipeline for media ingestion'
-    };
+export function canTransitionWorkflow(from: WorkflowStatus, to: WorkflowStatus): boolean {
+  return allowedTransitions[from].includes(to);
+}
 
-    const intelResult = SeyofiIntentRouter.processRequest({
-      id: 'req-' + executionId,
-      userPrompt: promptMap[input.action],
-      context: { projectId: input.projectId },
-      timestamp: new Date().toISOString()
-    });
-
-    // 2. Domain & Automation Phase
-    const domainMutations: VerticalSliceOutput['domainMutations'] = [];
-    const n8nDispatches: VerticalSliceOutput['n8nDispatches'] = [];
-
-    if (input.action === 'BREAKDOWN_SCRIPT') {
-      domainMutations.push({
-        entityType: 'Scene',
-        entityId: 'sc-01',
-        mutationSummary: 'Scene parameters recalculated with daylight and cast logistics.'
-      });
-      n8nDispatches.push({
-        workflowName: 'n8n_script_breakdown_pipeline',
-        timestamp: new Date().toISOString(),
-        status: 'ACKNOWLEDGED'
-      });
-    } else if (input.action === 'AUDIT_CHARACTER') {
-      domainMutations.push({
-        entityType: 'Character',
-        entityId: input.payload.characterCode || 'KER_CHR_010_ARCHER',
-        mutationSummary: 'Forensic Kush Atlas certification tag updated to VERIFIED_GOLD.'
-      });
-    } else if (input.action === 'REBALANCE_BUDGET') {
-      domainMutations.push({
-        entityType: 'Project',
-        entityId: input.projectId,
-        mutationSummary: `Budget adjusted with variance delta: ${input.payload.budgetDelta ?? 0} USD.`
-      });
-    } else {
-      n8nDispatches.push({
-        workflowName: 'n8n_master_media_orchestrator',
-        timestamp: new Date().toISOString(),
-        status: 'ACKNOWLEDGED'
-      });
-    }
-
-    const durationMs = Math.round(performance.now() - startTime);
-
-    return {
-      executionId,
-      status: 'COMPLETED',
-      intelligenceRouting: {
-        unit: intelResult.routing.targetUnitCode + ' (' + intelResult.routing.unitName + ')',
-        confidence: intelResult.routing.confidence,
-        summary: intelResult.result.summary
-      },
-      domainMutations,
-      n8nDispatches,
-      durationMs
-    };
+export function transitionWorkflow(from: WorkflowStatus, to: WorkflowStatus): WorkflowStatus {
+  if (!canTransitionWorkflow(from, to)) {
+    throw new Error(`Invalid workflow transition: ${from} -> ${to}`);
   }
+
+  return to;
 }

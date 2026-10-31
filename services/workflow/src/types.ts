@@ -1,31 +1,22 @@
-export interface VerticalSliceInput {
-  projectId: string;
-  action: 'BREAKDOWN_SCRIPT' | 'AUDIT_CHARACTER' | 'REBALANCE_BUDGET' | 'DISPATCH_AUTOMATION';
-  payload: {
-    scriptSnippet?: string;
-    characterCode?: string;
-    budgetDelta?: number;
-    notes?: string;
-  };
+export type WorkflowStatus = "DRAFT" | "READY" | "RUNNING" | "WAITING_APPROVAL" | "COMPLETED" | "FAILED";
+
+export interface WorkflowContext {
+  workspaceId: string;
+  projectId?: string;
+  initiatedBy: string;
 }
 
-export interface VerticalSliceOutput {
-  executionId: string;
-  status: 'COMPLETED' | 'FAILED';
-  intelligenceRouting: {
-    unit: string;
-    confidence: number;
-    summary: string;
-  };
-  domainMutations: {
-    entityType: string;
-    entityId: string;
-    mutationSummary: string;
-  }[];
-  n8nDispatches: {
-    workflowName: string;
-    timestamp: string;
-    status: 'DISPATCHED' | 'ACKNOWLEDGED';
-  }[];
-  durationMs: number;
+export interface WorkflowStep {
+  id: string;
+  type: string;
+  input: Record<string, unknown>;
+  requiresApproval?: boolean;
+}
+
+export interface SemanticWorkflow {
+  id: string;
+  name: string;
+  intent: string;
+  steps: WorkflowStep[];
+  status: WorkflowStatus;
 }

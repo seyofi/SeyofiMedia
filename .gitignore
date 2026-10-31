@@ -1,10 +1,43 @@
+# Dependencies and package stores
 node_modules/
 .pnpm-store/
+
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
+
+# Build outputs and test artifacts
 dist/
+build/
 .next/
 coverage/
-data/
+.vite/
+*.tsbuildinfo
+
+# Logs and backups
 *.log
+npm-debug.log*
+pnpm-debug.log*
+*.bak*
+backups/
+
+# Local databases and runtime data
+data/
+*.sqlite
+*.sqlite3
+
+# Local IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local certificates and private keys
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Nested Git repository - review separately before publishing
+/SeyofiOS_GH/

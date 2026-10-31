@@ -1,11 +1,11 @@
-services:
+﻿services:
   postgres:
     image: postgres:16
     container_name: seyofi-postgres
     restart: unless-stopped
     environment:
       POSTGRES_USER: seyofi
-      POSTGRES_PASSWORD: seyofi_dev
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-seyofi_dev}
       POSTGRES_DB: seyofi
     ports:
       - "5432:5432"
