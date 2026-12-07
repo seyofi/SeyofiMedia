@@ -22,8 +22,9 @@ rights/contracts, carbon footprint, the full "virtual organization" of AI employ
 - `services/intelligence` — intent router. **Regex-based, advertising requests only** (Arabic + English). No LLM yet.
 - `services/workflow` — workflow state machine with a human approval gate, audit log and memory records.
 - `prisma/` — schema (Workspace, Project, Character, Scene, Shot, Workflow, WorkflowStep, Campaign, MemoryRecord, AuditLog) + one migration.
+- `apps/api` — Hono + Zod HTTP API for the ad flow (propose, review, approve). One shared `API_TOKEN`, binds to 127.0.0.1.
 - `apps/web` — **no UI yet** (planned for Phase 2).
-- No HTTP API, no auth, no file storage, no real AI generation, no deployment yet.
+- No user accounts or permissions, no file storage, no real AI generation, no deployment yet.
 
 Never present mock data, fake metrics or simulated responses as real (an earlier UI did this; it was removed).
 
@@ -47,6 +48,7 @@ Do not treat archived material as current facts.
 
 ```
 pnpm install            # also generates the Prisma client (postinstall)
+pnpm --filter @seyofi/api dev   # API on http://127.0.0.1:3001 (needs API_TOKEN and DATABASE_URL in .env)
 pnpm typecheck
 pnpm test               # unit + repository tests; DB integration test is skipped
 pnpm lint               # Biome lint + format check

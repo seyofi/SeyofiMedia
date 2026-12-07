@@ -1,4 +1,4 @@
-import type { Prisma, PrismaClient } from "@prisma/client";
+import { Prisma, type PrismaClient } from "@prisma/client";
 import { prisma } from "./client.js";
 import type { VerticalSliceDatabase, WorkflowRecord } from "./vertical-slice-repository.js";
 
@@ -318,9 +318,13 @@ function createAdapter(
     },
 
     async $transaction(operation) {
-      return rootClient.$transaction(async (tx) => {
-        return operation(createAdapter(tx, rootClient, options));
-      });
+      return rootClient.$transaction(
+        async (tx) => {
+          return operation(createAdapter(tx, rootClient, options));
+        },
+        // Serializable so two concurrent approvals cannot both execute the same workflow.
+        { isolationLevel: Prisma.TransactionIsolationLevel.Serializable }
+      );
     }
   };
 }

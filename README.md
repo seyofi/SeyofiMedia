@@ -47,7 +47,20 @@ pnpm typecheck && pnpm lint && pnpm test
 docker compose up -d postgres     # skip if you run Postgres natively
 pnpm db:migrate
 pnpm test:integration
+
+# HTTP API (set API_TOKEN in .env, at least 16 characters)
+pnpm --filter @seyofi/api dev
 ```
+
+| Method and path | Purpose |
+|---|---|
+| `GET /health` | Liveness check (no token) |
+| `POST /workspaces` | Create a workspace |
+| `POST /workspaces/:id/requests` | Turn a request into a proposal waiting for approval |
+| `GET /workspaces/:id/workflows/:workflowId` | Review the proposal |
+| `POST /workspaces/:id/workflows/:workflowId/approve` | Approve and execute |
+
+All `/workspaces` routes need `Authorization: Bearer $API_TOKEN`.
 
 ## Repository
 
