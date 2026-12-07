@@ -34,16 +34,17 @@ See the [launch plan](docs/roadmap/003_LAUNCH_PLAN.md).
 
 ## Getting started
 
-Requirements: Node 24+, pnpm 10 (via Corepack), and Docker for the local database.
+Requirements: Node 24+, pnpm 10 (via Corepack), and PostgreSQL 16 for the database
+(a native install, or Docker with the included `docker-compose.yml`).
 
 ```bash
 corepack enable
 pnpm install                      # also generates the Prisma client
-cp .env.example .env              # local development settings
-pnpm typecheck && pnpm test
+cp .env.example .env              # then set DATABASE_URL for your Postgres
+pnpm typecheck && pnpm lint && pnpm test
 
 # Database (optional for unit tests, required for integration tests)
-docker compose up -d postgres
+docker compose up -d postgres     # skip if you run Postgres natively
 pnpm db:migrate
 pnpm test:integration
 ```

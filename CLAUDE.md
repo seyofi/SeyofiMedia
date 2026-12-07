@@ -53,7 +53,7 @@ pnpm lint               # Biome lint + format check
 pnpm format             # apply Biome formatting
 pnpm prisma:validate    # needs DATABASE_URL (copy .env.example to .env)
 pnpm db:migrate         # apply migrations to the database in DATABASE_URL
-pnpm test:integration   # needs a running Postgres (docker compose up -d postgres)
+pnpm test:integration   # needs a running Postgres at DATABASE_URL (native, or docker compose up -d postgres)
 ```
 
 CI (`.github/workflows/ci.yml`) runs all of the above, including integration tests against Postgres.
