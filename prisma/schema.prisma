@@ -42,6 +42,8 @@ model Workspace {
   workflows Workflow[]
   memories  MemoryRecord[]
   auditLogs AuditLog[]
+  memberships Membership[]
+  assets      Asset[]
 }
 
 model Project {
@@ -186,4 +188,58 @@ model MemoryRecord {
 
   @@index([workspaceId])
   @@index([workspaceId, scope])
+}
+
+enum WorkspaceRole {
+  OWNER
+  EDITOR
+  VIEWER
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  passwordHash String
+  createdAt    DateTime     @default(now())
+
+  sessions     Session[]
+  memberships  Membership[]
+}
+
+model Session {
+  tokenHash String   @id
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Membership {
+  userId      String
+  workspaceId String
+  role        WorkspaceRole
+  createdAt   DateTime      @default(now())
+
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace   Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@id([userId, workspaceId])
+  @@index([workspaceId])
+}
+
+model Asset {
+  id          String    @id @default(cuid())
+  workspaceId String
+  name        String
+  contentType String
+  size        Int
+  storageKey  String    @unique
+  createdAt   DateTime  @default(now())
+
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, createdAt])
 }

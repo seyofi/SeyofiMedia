@@ -15,7 +15,7 @@
     "format": "biome check --write .",
     "test": "pnpm exec vitest run",
     "test:watch": "pnpm exec vitest",
-    "test:integration": "RUN_DB_INTEGRATION_TESTS=1 pnpm exec vitest run tests/vertical-slice-prisma.integration.test.ts",
+    "test:integration": "RUN_DB_INTEGRATION_TESTS=1 pnpm exec vitest run integration",
     "db:migrate": "pnpm exec prisma migrate deploy --schema prisma/schema.prisma",
     "build": "pnpm run typecheck && pnpm run test",
     "prisma:validate": "pnpm exec prisma validate --schema prisma/schema.prisma",

@@ -1,23 +1,30 @@
+import { resolve } from "node:path";
 import { serve } from "@hono/node-server";
-import { prisma } from "../../../packages/database/src/client.js";
+import { createPrismaPlatformStore } from "../../../packages/database/src/platform-store.js";
 import { createVerticalSlicePrismaDatabase } from "../../../packages/database/src/vertical-slice-prisma-adapter.js";
+import { createLocalStorage } from "../../../packages/storage/src/index.js";
+import { createOllamaPlanner } from "../../../services/intelligence/src/llm-planner.js";
 import { createApp } from "./app.js";
 
-const token = process.env.API_TOKEN ?? "";
-if (token.length < 16) {
-  throw new Error("Set API_TOKEN (at least 16 characters) in .env before starting the API.");
-}
+const repositoryRoot = resolve(import.meta.dirname, "../../..");
+const model = process.env.OLLAMA_MODEL;
 
 const app = createApp({
   database: createVerticalSlicePrismaDatabase(),
-  createWorkspace: (name) =>
-    prisma.workspace.create({ data: { name }, select: { id: true, name: true } }),
-  token
+  store: createPrismaPlatformStore(),
+  storage: createLocalStorage(resolve(repositoryRoot, process.env.STORAGE_DIR || "data/storage")),
+  // Without OLLAMA_MODEL the built-in keyword router is used.
+  planner: model
+    ? createOllamaPlanner({
+        baseUrl: process.env.OLLAMA_BASE_URL || "http://localhost:11434",
+        model
+      })
+    : undefined
 });
 
-// Local only by default: there are no user accounts yet.
-const hostname = process.env.API_HOST ?? "127.0.0.1";
-const port = Number(process.env.API_PORT ?? 3001);
+// Local only by default: there is no rate limiting yet, so do not expose this publicly.
+const hostname = process.env.API_HOST || "127.0.0.1";
+const port = Number(process.env.API_PORT || 3001);
 serve({ fetch: app.fetch, hostname, port }, () => {
   console.log(`Seyofi API listening on http://${hostname}:${port}`);
 });

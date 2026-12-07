@@ -19,12 +19,13 @@ rights/contracts, carbon footprint, the full "virtual organization" of AI employ
 - `packages/domain` — domain types and seed entities.
 - `packages/database` — Prisma client, transactional repository, Prisma adapter.
 - `packages/intelligence` — Prompt Pack builder/validator (provenance, negative constraints, QA checklist).
-- `services/intelligence` — intent router. **Regex-based, advertising requests only** (Arabic + English). No LLM yet.
+- `services/intelligence` — intent router. Keyword router (advertising only, Arabic + English) plus an optional Ollama planner (`OLLAMA_MODEL`), which falls back to keywords. The model never decides what needs approval.
 - `services/workflow` — workflow state machine with a human approval gate, audit log and memory records.
 - `prisma/` — schema (Workspace, Project, Character, Scene, Shot, Workflow, WorkflowStep, Campaign, MemoryRecord, AuditLog) + one migration.
-- `apps/api` — Hono + Zod HTTP API for the ad flow (propose, review, approve). One shared `API_TOKEN`, binds to 127.0.0.1.
+- `apps/api` — Hono + Zod HTTP API: sign-up/sign-in sessions, workspace roles (OWNER/EDITOR/VIEWER), ad flow (propose, review, approve), asset upload. No rate limiting yet: local use only.
+- `packages/storage` — object storage interface with a local-disk adapter (no S3/R2 adapter yet).
 - `apps/web` — **no UI yet** (planned for Phase 2).
-- No user accounts or permissions, no file storage, no real AI generation, no deployment yet.
+- No real AI image/video generation and no deployment yet.
 
 Never present mock data, fake metrics or simulated responses as real (an earlier UI did this; it was removed).
 
@@ -48,7 +49,7 @@ Do not treat archived material as current facts.
 
 ```
 pnpm install            # also generates the Prisma client (postinstall)
-pnpm --filter @seyofi/api dev   # API on http://127.0.0.1:3001 (needs API_TOKEN and DATABASE_URL in .env)
+pnpm --filter @seyofi/api dev   # API on http://127.0.0.1:3001 (needs DATABASE_URL in .env and `pnpm db:migrate`)
 pnpm typecheck
 pnpm test               # unit + repository tests; DB integration test is skipped
 pnpm lint               # Biome lint + format check

@@ -6,7 +6,7 @@ import {
   type VerticalSliceDatabase
 } from "../../../packages/database/src/vertical-slice-repository.js";
 import type { WorkflowStatus } from "../../../packages/domain/src/types.js";
-import type { IntentRequest } from "../../intelligence/src/contracts.js";
+import type { IntentRequest, Planner } from "../../intelligence/src/contracts.js";
 import { createIntentPlan } from "../../intelligence/src/intent-router.js";
 import { buildAdvertisingPromptPack } from "./advertising-prompt-pack.js";
 import { transitionWorkflow } from "./vertical-slice.js";
@@ -46,9 +46,10 @@ export interface ApproveAndExecuteWorkflowResult {
 export async function executeAdvertisingRequest(
   database: VerticalSliceDatabase,
   request: IntentRequest,
-  actor = "user"
+  actor = "user",
+  planner: Planner = createIntentPlan
 ): Promise<AdvertisingRequestExecutionResult> {
-  const plan = createIntentPlan(request);
+  const plan = await planner(request);
 
   if (plan.intent !== "CREATE_PROJECT") {
     return {
@@ -58,7 +59,8 @@ export async function executeAdvertisingRequest(
     };
   }
 
-  const message = request.message.trim();
+  const plannedName = plan.actions.find((a) => a.type === "CREATE_PROJECT")?.payload.name;
+  const message = typeof plannedName === "string" ? plannedName : request.message.trim();
   const advertising = request.advertising;
 
   // Validate structured advertising data before creating any database records.

@@ -49,3 +49,6 @@ export interface IntelligencePlan {
   actions: ProposedAction[];
   rationale: string;
 }
+
+/** Turns a request into a plan; the keyword router or a language model. */
+export type Planner = (request: IntentRequest) => IntelligencePlan | Promise<IntelligencePlan>;
