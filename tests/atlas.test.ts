@@ -77,15 +77,22 @@ describe("KUSH ATLAS prompt composer", () => {
   });
 
   it("keeps the page honest about its documentation level", () => {
-    const page = read("index.html");
+    const page = read("kerma.html");
 
     expect(page).toContain("not every statement is yet linked to a specific citation");
     expect(page).toContain("AI-generated reconstruction");
   });
+});
 
-  it("ships every local image the page refers to", () => {
-    const images = [...read("index.html").matchAll(/src="(images\/[^"]+)"/g)].map((m) => m[1]);
+describe("KUSH ATLAS pages", () => {
+  const pages = ["index.html", "kerma.html"];
 
+  it.each(pages)("%s is English, signed, and ships its images", (file) => {
+    const page = read(file);
+    const images = [...page.matchAll(/src="(images\/[^"]+)"/g)].map((m) => m[1]);
+
+    expect(page).toContain('<html lang="en"');
+    expect(page).toContain("© 2026 Seyofi Intelligent Core. All rights reserved.");
     expect(images.length).toBeGreaterThan(0);
 
     for (const image of images) {
@@ -93,10 +100,18 @@ describe("KUSH ATLAS prompt composer", () => {
     }
   });
 
-  it("is entirely in English", () => {
-    expect(read("index.html")).toContain('<html lang="en"');
+  it("has no broken links between sections", () => {
+    for (const file of pages) {
+      for (const [, target, anchor] of read(file).matchAll(/href="([\w.-]*\.html)?#([\w-]+)"/g)) {
+        expect(read(target ?? file), `${file} -> ${target ?? ""}#${anchor}`).toContain(
+          `id="${anchor}"`
+        );
+      }
+    }
+  });
 
-    for (const file of ["index.html", "composer.js", "app.js"]) {
+  it("contains no Arabic text or unfilled placeholders", () => {
+    for (const file of [...pages, "composer.js", "app.js"]) {
       expect(read(file), file).not.toMatch(/\p{Script=Arabic}|\{\{/u);
     }
   });

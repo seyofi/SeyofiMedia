@@ -9,6 +9,7 @@ const port = Number(process.env.ATLAS_PORT) || 4173;
 const files = new Map([
   ["/", "index.html"],
   ["/index.html", "index.html"],
+  ["/kerma.html", "kerma.html"],
   ["/styles.css", "styles.css"],
   ["/composer.js", "composer.js"],
   ["/app.js", "app.js"]
