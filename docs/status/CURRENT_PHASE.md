@@ -1,13 +1,14 @@
-# CURRENT PHASE: Launch Plan Phase 0 — Cleanup & Foundation (In review)
+# CURRENT PHASE: Launch Plan Phase 1 — Backbone (code complete, awaiting review)
 
-Tracked in [003_LAUNCH_PLAN.md](../roadmap/003_LAUNCH_PLAN.md). Started 2026-12-07 on branch `phase-0/cleanup`.
+Tracked in [003_LAUNCH_PLAN.md](../roadmap/003_LAUNCH_PLAN.md). Branch `phase-1/api` (includes Phase 0 from `phase-0/cleanup`).
 
-- Removed deferred governance, virtual-organization and investor docs (preserved in tag `archive/pre-phase0`).
-- Moved the KUSH ATLAS library to `content/kush-atlas/` and repaired its markdown.
-- Fixed fresh installs (Prisma client generated on install, lockfile, BOMs, LF line endings).
-- Added `CLAUDE.md`, README, ADRs (`docs/decisions/`), launch plan, research notes, Biome and CI.
+Done: HTTP API, accounts and workspace roles, asset storage on local disk, optional Ollama planner.
+Verified locally on PostgreSQL 18: migrations and integration tests, including concurrent approval.
 
-Gate: CI green, including the Postgres integration test.
+Not done: CI has not run yet (no pull request); the Ollama planner is tested only with simulated responses;
+no rate limiting; no S3-compatible storage adapter.
+
+Phase 0 (cleanup, content structure, setup fixes, CI) is complete on the same branch.
 
 ---
 
