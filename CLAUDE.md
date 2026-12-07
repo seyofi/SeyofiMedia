@@ -24,6 +24,7 @@ rights/contracts, carbon footprint, the full "virtual organization" of AI employ
 - `prisma/` — schema (Workspace, Project, Character, Scene, Shot, Workflow, WorkflowStep, Campaign, MemoryRecord, AuditLog) + one migration.
 - `apps/api` — Hono + Zod HTTP API: sign-up/sign-in sessions, workspace roles (OWNER/EDITOR/VIEWER), ad flow (propose, review, approve), asset upload. No rate limiting yet: local use only.
 - `packages/storage` — object storage interface with a local-disk adapter (no S3/R2 adapter yet).
+- `apps/atlas` — static English site, by the owner's choice (no build, no AI calls): Kerma reference, prompt composer (archer, city, pottery), gallery of AI reconstructions with their prompts, Met CC0 photos. Not published yet; video prompts untested.
 - `apps/web` — **no UI yet** (planned for Phase 2).
 - No real AI image/video generation and no deployment yet.
 

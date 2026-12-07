@@ -107,3 +107,16 @@ No steel
 No modern symmetry
 
 No modern roofing
+
+---
+
+## Western Deffufa
+
+Confidence: Level 4 (highly reliable; published heights vary between about 18 and 20 m).
+
+- One massive rectangular mud-brick structure, about 52 x 27 m at the base and about 18 m high.
+- Solid mass with internal columned chambers and passages. It is not stepped and not a pyramid.
+- Image and video prompts must say so and exclude: ziggurat, stepped pyramid, Egyptian pylon temple.
+
+Sources: G. A. Reisner, Excavations at Kerma (1923), https://digi.ub.uni-heidelberg.de/diglit/reisner1923bd1 ;
+https://en.wikipedia.org/wiki/Western_Deffufa (tertiary summary).

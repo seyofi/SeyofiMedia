@@ -77,6 +77,7 @@ Send `Authorization: Bearer <token>`. There is no rate limiting yet, so do not e
 | `apps/api/` | HTTP API |
 | `services/` | `intelligence` (intent router), `workflow` (engine), `mcp` (tool catalog) |
 | `prisma/` | Database schema and migrations |
+| `apps/atlas/` | Static English KUSH ATLAS site with copyable image/video prompts (`pnpm --filter @seyofi/atlas dev`) |
 | `apps/web/` | Creative workspace UI (Phase 2) |
 | `content/kush-atlas/` | KUSH ATLAS knowledge library |
 | `docs/` | Architecture, roadmap, decisions (ADRs), research, status |
