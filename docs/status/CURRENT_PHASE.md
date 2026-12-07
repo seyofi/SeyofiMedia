@@ -1,4 +1,17 @@
-# CURRENT PHASE: Phase 1 — First Vertical Slice (Completed)
+# CURRENT PHASE: Launch Plan Phase 0 — Cleanup & Foundation (In review)
+
+Tracked in [003_LAUNCH_PLAN.md](../roadmap/003_LAUNCH_PLAN.md). Started 2026-12-07 on branch `phase-0/cleanup`.
+
+- Removed deferred governance, virtual-organization and investor docs (preserved in tag `archive/pre-phase0`).
+- Moved the KUSH ATLAS library to `content/kush-atlas/` and repaired its markdown.
+- Fixed fresh installs (Prisma client generated on install, lockfile, BOMs, LF line endings).
+- Added `CLAUDE.md`, README, ADRs (`docs/decisions/`), launch plan, research notes, Biome and CI.
+
+Gate: CI green, including the Postgres integration test.
+
+---
+
+# PREVIOUS PHASE: Phase 1 — First Vertical Slice (Completed, now the baseline)
 
 **Document ID**: CTL-PHASE-0001  
 **Phase**: Phase 1 — First Vertical Slice  

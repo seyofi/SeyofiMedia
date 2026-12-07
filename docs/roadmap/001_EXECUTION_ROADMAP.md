@@ -1,26 +1,17 @@
 # 001_EXECUTION_ROADMAP
 
-## Phase 0 — Foundation Audit
-Status: STARTED
+> **Superseded** by [003_LAUNCH_PLAN.md](003_LAUNCH_PLAN.md) on 2026-12-07 (see ADR-0001).
 
-## Phase 1 — First Vertical Slice
-Target:
-Chat → Knowledge → Project → Character → Scene → Campaign → Memory
+How the original phases map to the launch plan:
 
-## Phase 2 — Creative Workspace
-Project Graph, contextual workspace, command palette, review/approval, versioning.
+| Original phase | Status | Launch plan |
+|---|---|---|
+| Phase 0 — Foundation Audit | Done | Phase 0 (cleanup) |
+| Phase 1 — First Vertical Slice | Done | Baseline |
+| Phase 2 — Creative Workspace | Planned | Phases 1–2 |
+| Phase 3 — Production Engines (Character, Story, Cinematic, Production) | Planned | Phases 3–5 (character, knowledge, generation, assembly) |
+| Phase 4 — Commercial Engines (Campaign, Social, Marketing, Analytics) | Partly planned | Phase 5 (campaign export); analytics after launch |
+| Phase 5 — Platform (accounts, permissions, plans, billing) | Planned | Phase 1 (accounts) and Phase 7 (billing) |
+| Phase 6 — Evolution (memory, evaluation, feedback loops) | Deferred | After launch |
 
-## Phase 3 — Production Engines
-Character, Story, Cinematic, Production.
-
-## Phase 4 — Commercial Engines
-Campaign, Social, Marketing, Analytics.
-
-## Phase 5 — Platform
-Accounts, organizations, permissions, plans, billing.
-
-## Phase 6 — Evolution
-Memory, evaluation, feedback loops, performance analytics.
-
-## Non-negotiable
-Film, advertising and general visual-content production remain first-class capabilities.
+Non-negotiable (unchanged): film, advertising and general visual-content production remain first-class capabilities.

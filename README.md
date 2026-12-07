@@ -1,18 +1,66 @@
-# SEYOFI MEDIA OS — Execution Foundation v0.1
+# Seyofi Media OS
 
-This scaffold starts the implementation phase using the agreed architecture:
+<div dir="rtl">
 
-- Intelligence Core
-- Creative Workspace
-- Project Graph
-- Workflow Engine
-- Character Engine foundation
-- Knowledge / Memory foundation
-- Local-first runtime
-- n8n as execution/automation layer
-- MCP boundary
-- Web App foundation
+## بالعربية
 
-Principle: BUILD → USE → LEARN → IMPROVE.
+**Seyofi Studio** استوديو إنتاج بالذكاء الاصطناعي يعمل بالعربية أولاً، مبني على مكتبة معرفة ثقافية موثّقة
+(**KUSH ATLAS**) عن السودان وحضارة كوش.
 
-This is a foundation scaffold, not the completed product.
+المسار: بريف ← مشروع ← شخصيات بملامح ثابتة مبنية على معرفة موثّقة ← مشاهد ولقطات ← توليد صور وفيديو ←
+مراجعة وموافقة بشرية ← تصدير حملة بمقاسات كل منصة.
+
+### الحالة الحالية
+
+المرحلة 0 (التنظيف والتأسيس). الموجود فعلياً: قاعدة البيانات، ومحرك سير العمل مع بوابة موافقة بشرية وسجل
+تدقيق وذاكرة، ومحرك Prompt Pack. لا توجد بعد واجهة مستخدم أو API أو توليد صور وفيديو.
+الخطة الكاملة: [`docs/roadmap/003_LAUNCH_PLAN.md`](docs/roadmap/003_LAUNCH_PLAN.md).
+
+</div>
+
+## English
+
+**Seyofi Studio** is an Arabic-first AI production studio grounded in **KUSH ATLAS**, a verified cultural
+knowledge library about Sudan and the Kingdom of Kush.
+
+Flow: brief → project → consistent characters grounded in verified knowledge → scenes and shots →
+image/video generation → human review and approval → campaign export per platform.
+
+### Status
+
+Phase 0 (cleanup and foundation). Working today: database schema, workflow engine with a human approval gate,
+audit trail and memory, and the Prompt Pack engine. Not built yet: UI, HTTP API, auth, image/video generation.
+See the [launch plan](docs/roadmap/003_LAUNCH_PLAN.md).
+
+## Getting started
+
+Requirements: Node 24+, pnpm 10 (via Corepack), and Docker for the local database.
+
+```bash
+corepack enable
+pnpm install                      # also generates the Prisma client
+cp .env.example .env              # local development settings
+pnpm typecheck && pnpm test
+
+# Database (optional for unit tests, required for integration tests)
+docker compose up -d postgres
+pnpm db:migrate
+pnpm test:integration
+```
+
+## Repository
+
+| Path | Contents |
+|---|---|
+| `packages/` | `domain`, `database`, `intelligence` (Prompt Pack) |
+| `services/` | `intelligence` (intent router), `workflow` (engine), `mcp` (tool catalog) |
+| `prisma/` | Database schema and migrations |
+| `apps/web/` | Creative workspace UI (Phase 2) |
+| `content/kush-atlas/` | KUSH ATLAS knowledge library |
+| `docs/` | Architecture, roadmap, decisions (ADRs), research, status |
+
+Documents removed in Phase 0 are preserved in the `archive/pre-phase0` git tag.
+
+## License
+
+Proprietary until decided otherwise; see [ADR-0004](docs/decisions/ADR-0004-license.md).
