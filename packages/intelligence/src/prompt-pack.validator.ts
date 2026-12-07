@@ -1,4 +1,4 @@
-﻿import type { PromptPackInput } from "./prompt-pack.types.js";
+import type { PromptPackInput } from "./prompt-pack.types.js";
 
 export function validatePromptPackInput(input: PromptPackInput): string[] {
   const errors: string[] = [];

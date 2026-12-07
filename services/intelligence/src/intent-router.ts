@@ -1,4 +1,4 @@
-﻿import type { IntelligencePlan, IntentRequest } from "./contracts.js";
+import type { IntelligencePlan, IntentRequest } from "./contracts.js";
 
 const advertisingPattern =
   /\b(ad|ads|advert|advertising|advertisement|campaign|commercial|marketing|promo|promotion)\b|إعلان|اعلان|إعلانات|اعلانات|إعلاني|اعلاني|حملة|حمله|حملات|تسويق|ترويجي|ترويج|بوستر|ملصق|منتج|منتجات/i;

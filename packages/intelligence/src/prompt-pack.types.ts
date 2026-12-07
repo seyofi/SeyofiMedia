@@ -1,4 +1,4 @@
-﻿export type PromptPackProjectType =
+export type PromptPackProjectType =
   | "FILM"
   | "AD"
   | "SOCIAL"

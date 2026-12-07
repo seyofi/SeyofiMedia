@@ -1,4 +1,4 @@
-﻿import { validatePromptPackInput } from "./prompt-pack.validator.js";
+import { validatePromptPackInput } from "./prompt-pack.validator.js";
 import type { PromptPack, PromptPackInput } from "./prompt-pack.types.js";
 
 function stableJson(value: Record<string, unknown>): string {

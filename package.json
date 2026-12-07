@@ -4,12 +4,18 @@
   "version": "0.1.0",
   "type": "module",
   "packageManager": "pnpm@10.13.1",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
+    "postinstall": "prisma generate --schema prisma/schema.prisma",
     "dev": "pnpm --parallel --if-present dev",
     "typecheck": "pnpm exec tsc --noEmit",
     "lint": "pnpm run typecheck",
     "test": "pnpm exec vitest run",
     "test:watch": "pnpm exec vitest",
+    "test:integration": "RUN_DB_INTEGRATION_TESTS=1 pnpm exec vitest run tests/vertical-slice-prisma.integration.test.ts",
+    "db:migrate": "pnpm exec prisma migrate deploy --schema prisma/schema.prisma",
     "build": "pnpm run typecheck && pnpm run test",
     "prisma:validate": "pnpm exec prisma validate --schema prisma/schema.prisma",
     "prisma:generate": "pnpm exec prisma generate --schema prisma/schema.prisma",

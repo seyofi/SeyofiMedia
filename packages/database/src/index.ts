@@ -1,4 +1,4 @@
-﻿export { prisma } from "./client.js";
+export { prisma } from "./client.js";
 export { createAdvertisingProposal } from "./vertical-slice-repository.js";
 export type {
   AdvertisingProposal,

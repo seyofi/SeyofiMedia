@@ -1,4 +1,4 @@
-﻿export type IntentType =
+export type IntentType =
   | "CREATE_PROJECT"
   | "CREATE_CHARACTER"
   | "CREATE_SCENE"

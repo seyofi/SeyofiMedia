@@ -35,6 +35,8 @@ importers:
 
   packages/domain: {}
 
+  packages/intelligence: {}
+
   services/intelligence: {}
 
   services/workflow: {}
