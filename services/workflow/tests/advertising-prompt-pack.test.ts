@@ -1,9 +1,18 @@
 import { describe, expect, it } from "vitest";
-import {
-  buildAdvertisingPromptPack
-} from "../src/advertising-prompt-pack.js";
+import { buildAdvertisingPromptPack } from "../src/advertising-prompt-pack.js";
 
-function validRequest(): { projectName: string; productDescription: string; characterName: string; characterIdentity: Record<string, unknown>; characterVisualDNA: Record<string, unknown>; sceneDescription: string; shotDescription: string; artStyle: string; camera: string; lighting: string } {
+function validRequest(): {
+  projectName: string;
+  productDescription: string;
+  characterName: string;
+  characterIdentity: Record<string, unknown>;
+  characterVisualDNA: Record<string, unknown>;
+  sceneDescription: string;
+  shotDescription: string;
+  artStyle: string;
+  camera: string;
+  lighting: string;
+} {
   return {
     projectName: "Laini Hair Brush Campaign",
     productDescription: "Heated hair straightening brush with adjustable temperatures.",
@@ -37,24 +46,25 @@ describe("buildAdvertisingPromptPack", () => {
     const request = validRequest();
     request.productDescription = " ";
 
-    expect(() => buildAdvertisingPromptPack(request))
-      .toThrow("A product description is required.");
+    expect(() => buildAdvertisingPromptPack(request)).toThrow("A product description is required.");
   });
 
   it("rejects empty character identity data", () => {
     const request = validRequest();
     request.characterIdentity = {};
 
-    expect(() => buildAdvertisingPromptPack(request))
-      .toThrow("Character identity must be supplied explicitly.");
+    expect(() => buildAdvertisingPromptPack(request)).toThrow(
+      "Character identity must be supplied explicitly."
+    );
   });
 
   it("rejects empty visual DNA data", () => {
     const request = validRequest();
     request.characterVisualDNA = {};
 
-    expect(() => buildAdvertisingPromptPack(request))
-      .toThrow("Character visual DNA must be supplied explicitly.");
+    expect(() => buildAdvertisingPromptPack(request)).toThrow(
+      "Character visual DNA must be supplied explicitly."
+    );
   });
 
   it("does not mutate the request data", () => {
@@ -66,4 +76,3 @@ describe("buildAdvertisingPromptPack", () => {
     expect(request).toEqual(original);
   });
 });
-

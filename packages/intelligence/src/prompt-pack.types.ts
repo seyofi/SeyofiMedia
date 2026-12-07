@@ -1,9 +1,4 @@
-export type PromptPackProjectType =
-  | "FILM"
-  | "AD"
-  | "SOCIAL"
-  | "CAMPAIGN"
-  | "OTHER";
+export type PromptPackProjectType = "FILM" | "AD" | "SOCIAL" | "CAMPAIGN" | "OTHER";
 
 export interface PromptPackInput {
   projectName: string;

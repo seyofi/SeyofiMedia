@@ -20,22 +20,21 @@ describe("createIntentPlan", () => {
     expect(plan.actions.filter((action) => action.requiresApproval)).toHaveLength(2);
   });
 
-  it.each([
-    "أنشئ إعلانًا لمنتج جديد",
-    "أريد تصميم حملة إعلانية",
-    "صمم بوستر تسويقي لمنتج جديد"
-  ])("recognizes Arabic advertising request: %s", (message) => {
-    const plan = createIntentPlan({
-      message,
-      context: { workspaceId: "workspace-1" }
-    });
+  it.each(["أنشئ إعلانًا لمنتج جديد", "أريد تصميم حملة إعلانية", "صمم بوستر تسويقي لمنتج جديد"])(
+    "recognizes Arabic advertising request: %s",
+    (message) => {
+      const plan = createIntentPlan({
+        message,
+        context: { workspaceId: "workspace-1" }
+      });
 
-    expect(plan.intent).toBe("CREATE_PROJECT");
-    expect(plan.actions[0]).toMatchObject({
-      type: "CREATE_PROJECT",
-      payload: { type: "AD", name: message }
-    });
-  });
+      expect(plan.intent).toBe("CREATE_PROJECT");
+      expect(plan.actions[0]).toMatchObject({
+        type: "CREATE_PROJECT",
+        payload: { type: "AD", name: message }
+      });
+    }
+  );
 
   it("recognizes an English campaign request", () => {
     const plan = createIntentPlan({

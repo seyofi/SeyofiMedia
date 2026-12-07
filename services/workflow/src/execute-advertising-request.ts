@@ -1,6 +1,3 @@
-import { createIntentPlan } from "../../intelligence/src/intent-router.js";
-import type { IntentRequest } from "../../intelligence/src/contracts.js";
-import type { WorkflowStatus } from "../../../packages/domain/src/types.js";
 import {
   createAdvertisingProposal,
   getWorkflowWithSteps,
@@ -8,6 +5,9 @@ import {
   updateWorkflowStatus,
   type VerticalSliceDatabase
 } from "../../../packages/database/src/vertical-slice-repository.js";
+import type { WorkflowStatus } from "../../../packages/domain/src/types.js";
+import type { IntentRequest } from "../../intelligence/src/contracts.js";
+import { createIntentPlan } from "../../intelligence/src/intent-router.js";
 import { buildAdvertisingPromptPack } from "./advertising-prompt-pack.js";
 import { transitionWorkflow } from "./vertical-slice.js";
 
@@ -62,9 +62,7 @@ export async function executeAdvertisingRequest(
   const advertising = request.advertising;
 
   // Validate structured advertising data before creating any database records.
-  const promptPack = advertising
-    ? buildAdvertisingPromptPack(advertising)
-    : undefined;
+  const promptPack = advertising ? buildAdvertisingPromptPack(advertising) : undefined;
 
   const proposal = await createAdvertisingProposal(database, {
     workspaceId: request.context.workspaceId,
@@ -106,16 +104,11 @@ export async function approveAndExecuteAdvertisingWorkflow(
     }
 
     if (workflow.workspaceId !== input.workspaceId) {
-      throw new Error(
-        `Workflow does not belong to workspace: ${input.workspaceId}`
-      );
+      throw new Error(`Workflow does not belong to workspace: ${input.workspaceId}`);
     }
 
     // Step 1: Transition to READY upon approval
-    const readyStatus = transitionWorkflow(
-      workflow.status as WorkflowStatus,
-      "READY"
-    );
+    const readyStatus = transitionWorkflow(workflow.status as WorkflowStatus, "READY");
     await updateWorkflowStatus(tx, workflow.id, readyStatus);
 
     await tx.auditLog.create({
@@ -158,10 +151,7 @@ export async function approveAndExecuteAdvertisingWorkflow(
 
     for (const step of steps) {
       if (step.type === "CREATE_CAMPAIGN") {
-        campaignId =
-          typeof step.input?.campaignId === "string"
-            ? step.input.campaignId
-            : undefined;
+        campaignId = typeof step.input?.campaignId === "string" ? step.input.campaignId : undefined;
 
         if (campaignId) {
           await updateCampaignStatus(tx, campaignId, "ACTIVE");
@@ -271,11 +261,7 @@ export async function executeAdvertisingRequestWithPrisma(
     "../../../packages/database/src/vertical-slice-prisma-adapter.js"
   );
 
-  return executeAdvertisingRequest(
-    createVerticalSlicePrismaDatabase(),
-    request,
-    actor
-  );
+  return executeAdvertisingRequest(createVerticalSlicePrismaDatabase(), request, actor);
 }
 
 /**
@@ -288,8 +274,5 @@ export async function approveAndExecuteAdvertisingWorkflowWithPrisma(
     "../../../packages/database/src/vertical-slice-prisma-adapter.js"
   );
 
-  return approveAndExecuteAdvertisingWorkflow(
-    createVerticalSlicePrismaDatabase(),
-    input
-  );
+  return approveAndExecuteAdvertisingWorkflow(createVerticalSlicePrismaDatabase(), input);
 }

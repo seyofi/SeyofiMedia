@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { canTransitionWorkflow, transitionWorkflow } from "../services/workflow/src/vertical-slice.js";
+import {
+  canTransitionWorkflow,
+  transitionWorkflow
+} from "../services/workflow/src/vertical-slice.js";
 
 describe("workflow lifecycle", () => {
   it("requires approval before an approval-gated workflow can run", () => {

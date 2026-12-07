@@ -19,11 +19,19 @@ export function validatePromptPackInput(input: PromptPackInput): string[] {
     errors.push("Character name is required.");
   }
 
-  if (!input.character?.identity || typeof input.character.identity !== "object" || Array.isArray(input.character.identity)) {
+  if (
+    !input.character?.identity ||
+    typeof input.character.identity !== "object" ||
+    Array.isArray(input.character.identity)
+  ) {
     errors.push("Character identity must be an object.");
   }
 
-  if (!input.character?.visualDNA || typeof input.character.visualDNA !== "object" || Array.isArray(input.character.visualDNA)) {
+  if (
+    !input.character?.visualDNA ||
+    typeof input.character.visualDNA !== "object" ||
+    Array.isArray(input.character.visualDNA)
+  ) {
     errors.push("Character visualDNA must be an object.");
   }
 
@@ -43,10 +51,11 @@ export function validatePromptPackInput(input: PromptPackInput): string[] {
     errors.push("Art style is required.");
   }
 
-  if (input.negativeConstraints !== undefined && (
-    !Array.isArray(input.negativeConstraints) ||
-    input.negativeConstraints.some((item) => typeof item !== "string" || !item.trim())
-  )) {
+  if (
+    input.negativeConstraints !== undefined &&
+    (!Array.isArray(input.negativeConstraints) ||
+      input.negativeConstraints.some((item) => typeof item !== "string" || !item.trim()))
+  ) {
     errors.push("Negative constraints must be non-empty strings.");
   }
 

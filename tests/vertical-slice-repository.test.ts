@@ -31,9 +31,8 @@ function createRecordingDatabase(workspaceExists = true) {
     workflowStep: delegate("workflowStep"),
     memoryRecord: delegate("memoryRecord"),
     auditLog: delegate("auditLog"),
-    $transaction: async <T>(
-      operation: (transaction: VerticalSliceDatabase) => Promise<T>
-    ) => operation(database as VerticalSliceDatabase)
+    $transaction: async <T>(operation: (transaction: VerticalSliceDatabase) => Promise<T>) =>
+      operation(database as VerticalSliceDatabase)
   };
 
   return { database: database as VerticalSliceDatabase, calls };
@@ -66,10 +65,8 @@ describe("createAdvertisingProposal", () => {
       "memoryRecord",
       "auditLog"
     ]);
-    expect(calls.find((call) => call.model === "workflow")?.data.status)
-      .toBe("WAITING_APPROVAL");
-    expect(calls.find((call) => call.model === "auditLog")?.data.action)
-      .toBe("PROPOSAL_CREATED");
+    expect(calls.find((call) => call.model === "workflow")?.data.status).toBe("WAITING_APPROVAL");
+    expect(calls.find((call) => call.model === "auditLog")?.data.action).toBe("PROPOSAL_CREATED");
   });
 
   it("does not create records if the workspace does not exist", async () => {

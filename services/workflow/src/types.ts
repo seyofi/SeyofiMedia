@@ -1,4 +1,10 @@
-export type WorkflowStatus = "DRAFT" | "READY" | "RUNNING" | "WAITING_APPROVAL" | "COMPLETED" | "FAILED";
+export type WorkflowStatus =
+  | "DRAFT"
+  | "READY"
+  | "RUNNING"
+  | "WAITING_APPROVAL"
+  | "COMPLETED"
+  | "FAILED";
 
 export interface WorkflowContext {
   workspaceId: string;

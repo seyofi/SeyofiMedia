@@ -34,28 +34,25 @@ describeIntegration("Prisma vertical-slice integration", () => {
     });
     workspaceId = workspace.id;
 
-    const result = await createAdvertisingProposal(
-      createVerticalSlicePrismaDatabase(),
-      {
-        workspaceId,
-        projectName: "SMOS integration proposal",
-        characterName: "Integration character",
-        sceneName: "Integration scene",
-        campaignName: "Integration campaign",
-        actor: "integration-test",
-        characterIdentity: { role: "test", version: 1 },
-        characterVisualDNA: { palette: "test-only" },
-        promptPack: {
-          schemaVersion: "1.0.0",
-          artStyle: "Photorealistic integration-test style",
-          generationPrompt: "Integration test prompt for a product demonstration.",
-          provenance: {
-            generatedBy: "seyofi-prompt-pack-engine",
-            identityInvented: false
-          }
+    const result = await createAdvertisingProposal(createVerticalSlicePrismaDatabase(), {
+      workspaceId,
+      projectName: "SMOS integration proposal",
+      characterName: "Integration character",
+      sceneName: "Integration scene",
+      campaignName: "Integration campaign",
+      actor: "integration-test",
+      characterIdentity: { role: "test", version: 1 },
+      characterVisualDNA: { palette: "test-only" },
+      promptPack: {
+        schemaVersion: "1.0.0",
+        artStyle: "Photorealistic integration-test style",
+        generationPrompt: "Integration test prompt for a product demonstration.",
+        provenance: {
+          generatedBy: "seyofi-prompt-pack-engine",
+          identityInvented: false
         }
       }
-    );
+    });
 
     const project = await prisma.project.findUnique({
       where: { id: result.projectId },
@@ -90,25 +87,17 @@ describeIntegration("Prisma vertical-slice integration", () => {
     expect(workflow?.steps).toHaveLength(2);
     expect(workflow?.steps.map((step) => step.order)).toEqual([1, 2]);
 
-    const productionStep = workflow?.steps.find(
-      (step) => step.type === "RUN_PRODUCTION"
-    );
+    const productionStep = workflow?.steps.find((step) => step.type === "RUN_PRODUCTION");
 
     expect(productionStep).toBeDefined();
     expect(productionStep?.requiresApproval).toBe(true);
 
-    const stepInput = productionStep?.input as
-      | Record<string, unknown>
-      | undefined;
-    const promptPack = stepInput?.promptPack as
-      | Record<string, unknown>
-      | undefined;
+    const stepInput = productionStep?.input as Record<string, unknown> | undefined;
+    const promptPack = stepInput?.promptPack as Record<string, unknown> | undefined;
 
     expect(promptPack).toBeDefined();
     expect(promptPack?.schemaVersion).toBe("1.0.0");
-    expect(promptPack?.artStyle).toBe(
-      "Photorealistic integration-test style"
-    );
+    expect(promptPack?.artStyle).toBe("Photorealistic integration-test style");
     expect(promptPack?.generationPrompt).toBe(
       "Integration test prompt for a product demonstration."
     );
@@ -145,7 +134,6 @@ describeIntegration("Prisma vertical-slice integration", () => {
       })
     ).rejects.toThrow("Intentional integration rollback test");
 
-
     const after = await prisma.project.count({ where: { workspaceId } });
     expect(after).toBe(before);
 
@@ -157,10 +145,5 @@ describeIntegration("Prisma vertical-slice integration", () => {
 });
 
 if (!enabled) {
-  console.info(
-    "Prisma integration tests skipped. Set RUN_DB_INTEGRATION_TESTS=1 to enable them."
-  );
+  console.info("Prisma integration tests skipped. Set RUN_DB_INTEGRATION_TESTS=1 to enable them.");
 }
-
-
-

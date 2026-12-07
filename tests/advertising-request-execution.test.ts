@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
+import type {
+  VerticalSliceDatabase,
+  WorkflowStepRecord
+} from "../packages/database/src/vertical-slice-repository.js";
 import {
   approveAndExecuteAdvertisingWorkflow,
   executeAdvertisingRequest
 } from "../services/workflow/src/execute-advertising-request.js";
-import type {
-  VerticalSliceDatabase
-} from "../packages/database/src/vertical-slice-repository.js";
 
 function createDatabase(workspaceExists = true) {
   const calls: Array<{ model: string; data: Record<string, unknown> }> = [];
@@ -44,13 +45,7 @@ function createDatabase(workspaceExists = true) {
     scene: delegate("scene"),
     campaign: {
       ...delegate("campaign"),
-      update: async ({
-        where,
-        data
-      }: {
-        where: { id: string };
-        data: Record<string, unknown>;
-      }) => {
+      update: async ({ where, data }: { where: { id: string }; data: Record<string, unknown> }) => {
         calls.push({ model: "campaign.update", data: { where, ...data } });
         const existing = state.campaign.get(where.id);
         if (existing) {
@@ -74,16 +69,10 @@ function createDatabase(workspaceExists = true) {
           name: wf.name as string,
           intent: wf.intent as string,
           status: wf.status as string,
-          steps: steps as any
+          steps: steps as unknown as WorkflowStepRecord[]
         };
       },
-      update: async ({
-        where,
-        data
-      }: {
-        where: { id: string };
-        data: Record<string, unknown>;
-      }) => {
+      update: async ({ where, data }: { where: { id: string }; data: Record<string, unknown> }) => {
         calls.push({ model: "workflow.update", data: { where, ...data } });
         const existing = state.workflow.get(where.id);
         if (existing) {
@@ -95,9 +84,8 @@ function createDatabase(workspaceExists = true) {
     workflowStep: delegate("workflowStep"),
     memoryRecord: delegate("memoryRecord"),
     auditLog: delegate("auditLog"),
-    $transaction: async <T>(
-      operation: (transaction: VerticalSliceDatabase) => Promise<T>
-    ) => operation(database)
+    $transaction: async <T>(operation: (transaction: VerticalSliceDatabase) => Promise<T>) =>
+      operation(database)
   };
 
   return { database, calls, state };
@@ -126,8 +114,7 @@ describe("executeAdvertisingRequest", () => {
     expect(result.projectId).toBeTruthy();
     expect(result.workflowId).toBeTruthy();
     expect(result.campaignId).toBeTruthy();
-    expect(calls.find((call) => call.model === "workflow")?.data.status)
-      .toBe("WAITING_APPROVAL");
+    expect(calls.find((call) => call.model === "workflow")?.data.status).toBe("WAITING_APPROVAL");
     expect(calls.filter((call) => call.model === "workflowStep")).toHaveLength(2);
   });
 
@@ -173,35 +160,25 @@ describe("executeAdvertisingRequest", () => {
     expect(result.status).toBe("CREATED_PENDING_APPROVAL");
 
     const productionStep = calls.find(
-      (call) =>
-        call.model === "workflowStep" &&
-        call.data.type === "RUN_PRODUCTION"
+      (call) => call.model === "workflowStep" && call.data.type === "RUN_PRODUCTION"
     );
 
     expect(productionStep).toBeDefined();
     expect(productionStep?.data.requiresApproval).toBe(true);
 
-    const stepInput = productionStep?.data.input as
-      | Record<string, unknown>
-      | undefined;
-    const promptPack = stepInput?.promptPack as
-      | Record<string, unknown>
-      | undefined;
+    const stepInput = productionStep?.data.input as Record<string, unknown> | undefined;
+    const promptPack = stepInput?.promptPack as Record<string, unknown> | undefined;
 
     expect(promptPack).toBeDefined();
     expect(promptPack?.schemaVersion).toBe("1.0.0");
     expect(promptPack?.artStyle).toBe(advertising.artStyle);
-    expect(promptPack?.generationPrompt).toContain(
-      advertising.productDescription
-    );
+    expect(promptPack?.generationPrompt).toContain(advertising.productDescription);
     expect(promptPack?.provenance).toEqual({
       generatedBy: "seyofi-prompt-pack-engine",
       identityInvented: false
     });
 
-    expect(
-      calls.find((call) => call.model === "workflow")?.data.status
-    ).toBe("WAITING_APPROVAL");
+    expect(calls.find((call) => call.model === "workflow")?.data.status).toBe("WAITING_APPROVAL");
   });
 
   it("rejects invalid structured advertising data before writing records", async () => {

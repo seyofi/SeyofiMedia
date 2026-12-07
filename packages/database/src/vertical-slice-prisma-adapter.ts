@@ -1,9 +1,6 @@
-import { Prisma, PrismaClient } from "@prisma/client";
+import type { Prisma, PrismaClient } from "@prisma/client";
 import { prisma } from "./client.js";
-import type {
-  VerticalSliceDatabase,
-  WorkflowRecord
-} from "./vertical-slice-repository.js";
+import type { VerticalSliceDatabase, WorkflowRecord } from "./vertical-slice-repository.js";
 
 type Data = Record<string, unknown>;
 
@@ -49,28 +46,17 @@ function enumValue<const T extends readonly string[]>(
   return value as T[number];
 }
 
-function requiredJsonObject(
-  data: Data,
-  key: string
-): Prisma.InputJsonObject {
+function requiredJsonObject(data: Data, key: string): Prisma.InputJsonObject {
   const value = data[key];
 
-  if (
-    value === null ||
-    typeof value !== "object" ||
-    Array.isArray(value)
-  ) {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) {
     throw new Error(`Invalid JSON object field: ${key}`);
   }
 
   const seen = new Set<object>();
 
   function validate(value: unknown, path: string): void {
-    if (
-      value === null ||
-      typeof value === "string" ||
-      typeof value === "boolean"
-    ) {
+    if (value === null || typeof value === "string" || typeof value === "boolean") {
       return;
     }
 
@@ -92,7 +78,9 @@ function requiredJsonObject(
     seen.add(value);
 
     if (Array.isArray(value)) {
-      value.forEach((item, index) => validate(item, `${path}[${index}]`));
+      value.forEach((item, index) => {
+        validate(item, `${path}[${index}]`);
+      });
     } else {
       const prototype = Object.getPrototypeOf(value);
 
@@ -125,13 +113,7 @@ const workflowStatuses = [
   "FAILED"
 ] as const;
 
-const memoryScopes = [
-  "WORKSPACE",
-  "PROJECT",
-  "CHARACTER",
-  "CAMPAIGN",
-  "SYSTEM"
-] as const;
+const memoryScopes = ["WORKSPACE", "PROJECT", "CHARACTER", "CAMPAIGN", "SYSTEM"] as const;
 
 function createAdapter(
   client: Prisma.TransactionClient,
@@ -156,11 +138,7 @@ function createAdapter(
           data: {
             workspaceId: requiredString(data, "workspaceId"),
             name: requiredString(data, "name"),
-            type: enumValue(
-              requiredString(data, "type"),
-              projectTypes,
-              "type"
-            ),
+            type: enumValue(requiredString(data, "type"), projectTypes, "type"),
             status: requiredString(data, "status")
           },
           select: { id: true }
@@ -242,11 +220,7 @@ function createAdapter(
             projectId: projectId as string | undefined,
             name: requiredString(data, "name"),
             intent: requiredString(data, "intent"),
-            status: enumValue(
-              requiredString(data, "status"),
-              workflowStatuses,
-              "status"
-            )
+            status: enumValue(requiredString(data, "status"), workflowStatuses, "status")
           },
           select: { id: true }
         });
@@ -273,11 +247,7 @@ function createAdapter(
           data: {
             ...(data.status
               ? {
-                  status: enumValue(
-                    requiredString(data, "status"),
-                    workflowStatuses,
-                    "status"
-                  )
+                  status: enumValue(requiredString(data, "status"), workflowStatuses, "status")
                 }
               : {})
           },
@@ -310,16 +280,9 @@ function createAdapter(
         return client.memoryRecord.create({
           data: {
             workspaceId: requiredString(data, "workspaceId"),
-            scope: enumValue(
-              requiredString(data, "scope"),
-              memoryScopes,
-              "scope"
-            ),
+            scope: enumValue(requiredString(data, "scope"), memoryScopes, "scope"),
             content: requiredString(data, "content"),
-            source:
-              data.source === undefined
-                ? undefined
-                : requiredString(data, "source")
+            source: data.source === undefined ? undefined : requiredString(data, "source")
           },
           select: { id: true }
         });
@@ -332,11 +295,7 @@ function createAdapter(
         const data = args.data;
         const workflowId = data.workflowId;
 
-        if (
-          workflowId !== undefined &&
-          workflowId !== null &&
-          typeof workflowId !== "string"
-        ) {
+        if (workflowId !== undefined && workflowId !== null && typeof workflowId !== "string") {
           throw new Error("Invalid workflowId field.");
         }
 
@@ -372,7 +331,3 @@ export function createVerticalSlicePrismaDatabase(
 ): VerticalSliceDatabase {
   return createAdapter(client, client, options);
 }
-
-
-
-

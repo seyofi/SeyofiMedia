@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildPromptPack, validatePromptPackInput } from "../src/index.js";
 import type { PromptPackInput } from "../src/index.js";
+import { buildPromptPack, validatePromptPackInput } from "../src/index.js";
 
 const validInput: PromptPackInput = {
   projectName: "Heroes of Kush",
@@ -32,9 +32,7 @@ describe("Prompt Pack Engine", () => {
     expect(pack.character.name).toBe("Yaseen");
     expect(pack.generationPrompt).toContain("Visual DNA reference");
     expect(pack.generationPrompt).toContain("Cinematic 3D animation");
-    expect(pack.negativeConstraints).toContain(
-      "Do not change the character identity."
-    );
+    expect(pack.negativeConstraints).toContain("Do not change the character identity.");
     expect(pack.qaChecklist.length).toBeGreaterThanOrEqual(4);
     expect(pack.provenance.identityInvented).toBe(false);
   });
@@ -47,15 +45,10 @@ describe("Prompt Pack Engine", () => {
     };
 
     expect(validatePromptPackInput(invalidInput)).toEqual(
-      expect.arrayContaining([
-        "Project name is required.",
-        "Art style is required."
-      ])
+      expect.arrayContaining(["Project name is required.", "Art style is required."])
     );
 
-    expect(() => buildPromptPack(invalidInput)).toThrow(
-      "Invalid Prompt Pack input"
-    );
+    expect(() => buildPromptPack(invalidInput)).toThrow("Invalid Prompt Pack input");
   });
 
   it("does not mutate the input", () => {

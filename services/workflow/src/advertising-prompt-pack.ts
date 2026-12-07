@@ -1,6 +1,4 @@
-import {
-  buildPromptPack
-} from "../../../packages/intelligence/src/prompt-pack.builder.js";
+import { buildPromptPack } from "../../../packages/intelligence/src/prompt-pack.builder.js";
 
 import type {
   PromptPack,

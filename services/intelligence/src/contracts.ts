@@ -49,4 +49,3 @@ export interface IntelligencePlan {
   actions: ProposedAction[];
   rationale: string;
 }
-

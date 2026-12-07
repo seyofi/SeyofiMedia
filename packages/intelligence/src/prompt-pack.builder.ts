@@ -1,9 +1,5 @@
-import { validatePromptPackInput } from "./prompt-pack.validator.js";
 import type { PromptPack, PromptPackInput } from "./prompt-pack.types.js";
-
-function stableJson(value: Record<string, unknown>): string {
-  return JSON.stringify(value, Object.keys(value).sort(), 2);
-}
+import { validatePromptPackInput } from "./prompt-pack.validator.js";
 
 export function buildPromptPack(input: PromptPackInput): PromptPack {
   const errors = validatePromptPackInput(input);
@@ -26,9 +22,7 @@ export function buildPromptPack(input: PromptPackInput): PromptPack {
     input.shot.camera ? `Camera: ${input.shot.camera}` : undefined,
     input.shot.lighting ? `Lighting: ${input.shot.lighting}` : undefined,
     `Art style: ${input.artStyle}`,
-    input.negativeConstraints?.length
-      ? `Avoid: ${input.negativeConstraints.join("; ")}`
-      : undefined
+    input.negativeConstraints?.length ? `Avoid: ${input.negativeConstraints.join("; ")}` : undefined
   ].filter((section): section is string => Boolean(section));
 
   return {

@@ -6,3 +6,7 @@ packages:
 onlyBuiltDependencies:
   - '@prisma/client'
   - prisma
+
+# Run package scripts with a POSIX-like shell on every OS, so "VAR=value cmd" works on Windows too
+shellEmulator: true
+engineStrict: true

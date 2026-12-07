@@ -33,10 +33,7 @@ export interface VerticalSliceDatabase {
   scene: CreateDelegate;
   campaign: {
     create(args: { data: Record<string, unknown> }): Promise<CreatedRecord>;
-    update?(args: {
-      where: { id: string };
-      data: Record<string, unknown>;
-    }): Promise<CreatedRecord>;
+    update?(args: { where: { id: string }; data: Record<string, unknown> }): Promise<CreatedRecord>;
   };
   workflow: {
     create(args: { data: Record<string, unknown> }): Promise<CreatedRecord>;
@@ -44,10 +41,7 @@ export interface VerticalSliceDatabase {
       where: { id: string };
       include?: { steps?: boolean | { orderBy?: { order: "asc" | "desc" } } };
     }): Promise<WorkflowRecord | null>;
-    update?(args: {
-      where: { id: string };
-      data: Record<string, unknown>;
-    }): Promise<CreatedRecord>;
+    update?(args: { where: { id: string }; data: Record<string, unknown> }): Promise<CreatedRecord>;
   };
   workflowStep: CreateDelegate;
   memoryRecord: CreateDelegate;
