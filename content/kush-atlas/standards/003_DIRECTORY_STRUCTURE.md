@@ -1,194 +1,97 @@
-\# DIRECTORY STRUCTURE
-
-
+# DIRECTORY STRUCTURE
 
 Document ID
 
-
-
 GLB-STD-0003
-
-
 
 Type
 
-
-
 STANDARD
-
-
 
 Version
 
-
-
 1.0.0
-
-
 
 Status
 
-
-
 Approved
 
+---
 
-
-\---
-
-
-
-\# Purpose
-
-
+# Purpose
 
 Standardize folder organization across the KUSH ATLAS ecosystem.
 
+---
 
-
-\---
-
-
-
-\# Philosophy
-
-
+# Philosophy
 
 Stable Architecture
 
-
-
 Evolving Content
 
+---
 
+# Root Structure
 
-\---
+00_PROJECT_INTELLIGENCE
 
-
-
-\# Root Structure
-
-
-
-00\_PROJECT\_INTELLIGENCE
-
-
-
-00\_GLOBAL\_STANDARDS
-
-
+00_GLOBAL_STANDARDS
 
 MASTER LIBRARIES
 
-
-
 KNOWLEDGE ENGINE
-
-
 
 PRODUCTION ENGINE
 
-
-
 PROJECT CONTROL
-
-
 
 ARCHIVE
 
+---
 
+# Standard Library Layout
 
-\---
+00_CORE
 
+01_TEMPLATES
 
+02_GOLD_ASSETS
 
-\# Standard Library Layout
+03_INDEXES
 
+04_REFERENCE_DATA
 
+05_ONTOLOGY
 
-00\_CORE
+---
 
-
-
-01\_TEMPLATES
-
-
-
-02\_GOLD\_ASSETS
-
-
-
-03\_INDEXES
-
-
-
-04\_REFERENCE\_DATA
-
-
-
-05\_ONTOLOGY
-
-
-
-\---
-
-
-
-\# Expansion Rule
-
-
+# Expansion Rule
 
 New folders are added.
 
-
-
 Existing architecture is preserved.
 
+---
 
-
-\---
-
-
-
-\# Naming Rule
-
-
+# Naming Rule
 
 Libraries share identical internal layouts whenever possible.
 
+---
 
-
-\---
-
-
-
-\# Dependency Rule
-
-
+# Dependency Rule
 
 Libraries must never depend on folder locations.
 
-
-
 Dependencies are defined using Document IDs.
 
+---
 
-
-\---
-
-
-
-\# Validation
-
-
+# Validation
 
 Every new library must conform to this standard before approval.
 
-
-
-\---
-
-
+---
 
 End of File
-

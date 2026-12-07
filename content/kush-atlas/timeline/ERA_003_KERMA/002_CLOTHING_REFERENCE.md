@@ -1,4 +1,4 @@
-\---
+---
 
 Document ID: SD-KER-CLT-001
 
@@ -8,29 +8,17 @@ Version: 1.0
 
 Status: VERIFIED
 
-\---
+---
 
+# CLOTHING REFERENCE
 
-
-\# CLOTHING REFERENCE
-
-
-
-\## Historical Confidence
-
-
+## Historical Confidence
 
 ★★★★☆
 
+---
 
-
-\---
-
-
-
-\# Male Clothing
-
-
+# Male Clothing
 
 • Linen waist garments
 
@@ -46,15 +34,9 @@ Status: VERIFIED
 
 • Bare feet common
 
+---
 
-
-\---
-
-
-
-\# Female Clothing
-
-
+# Female Clothing
 
 • Long linen dresses
 
@@ -70,15 +52,9 @@ Status: VERIFIED
 
 • Anklets
 
+---
 
-
-\---
-
-
-
-\# Royal Clothing
-
-
+# Royal Clothing
 
 • Fine linen
 
@@ -90,15 +66,9 @@ Status: VERIFIED
 
 • Rich beadwork
 
+---
 
-
-\---
-
-
-
-\# Priest Clothing
-
-
+# Priest Clothing
 
 • Clean white linen
 
@@ -108,15 +78,9 @@ Status: VERIFIED
 
 • Minimal decoration
 
+---
 
-
-\---
-
-
-
-\# Children's Clothing
-
-
+# Children's Clothing
 
 • Minimal garments
 
@@ -124,67 +88,34 @@ Status: VERIFIED
 
 • Small leather belts
 
+---
 
-
-\---
-
-
-
-\# Jewelry
-
-
+# Jewelry
 
 Gold
 
-
-
 Copper
-
-
 
 Ivory
 
-
-
 Shell
-
-
 
 Stone Beads
 
-
-
 Faience
 
+---
 
-
-\---
-
-
-
-\# AI Restrictions
-
-
+# AI Restrictions
 
 NO modern buttons
 
-
-
 NO zippers
-
-
 
 NO synthetic fabrics
 
-
-
 NO modern stitching
-
-
 
 NO modern shoes
 
-
-
 NO printed textiles
-

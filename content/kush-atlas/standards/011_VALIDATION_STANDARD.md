@@ -1,174 +1,87 @@
-\# VALIDATION STANDARD
-
-
+# VALIDATION STANDARD
 
 Document ID
 
-
-
 GLB-STD-0011
-
-
 
 Type
 
-
-
 STANDARD
-
-
 
 Version
 
-
-
 1.0.0
-
-
 
 Status
 
-
-
 Approved
 
+---
 
-
-\---
-
-
-
-\# Purpose
-
-
+# Purpose
 
 Define quality control before knowledge becomes production-ready.
 
+---
 
-
-\---
-
-
-
-\# Validation Layers
-
-
+# Validation Layers
 
 Structural Validation
 
-
-
 Metadata Validation
-
-
 
 Source Validation
 
-
-
 Evidence Validation
-
-
 
 Historical Validation
 
-
-
 Visual Validation
-
-
 
 Production Validation
 
+---
 
-
-\---
-
-
-
-\# Approval Levels
-
-
+# Approval Levels
 
 Draft
 
-
-
 Reviewed
-
-
 
 Validated
 
-
-
 Approved
-
-
 
 Gold Standard
 
+---
 
-
-\---
-
-
-
-\# Failure Conditions
-
-
+# Failure Conditions
 
 Missing metadata
 
-
-
 Missing references
-
-
 
 Duplicate IDs
 
-
-
 Broken relationships
-
-
 
 Low confidence
 
-
-
 Unsupported claims
 
+---
 
-
-\---
-
-
-
-\# Result
-
-
+# Result
 
 PASS
 
-
-
 PASS WITH NOTES
-
-
 
 REJECT
 
-
-
 RESEARCH REQUIRED
 
-
-
-\---
-
-
+---
 
 End of File
-

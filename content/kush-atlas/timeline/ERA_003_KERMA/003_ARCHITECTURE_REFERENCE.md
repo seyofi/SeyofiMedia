@@ -1,4 +1,4 @@
-\---
+---
 
 Document ID: SD-KER-ARC-001
 
@@ -8,201 +8,102 @@ Version: 1.0
 
 Status: VERIFIED
 
-\---
+---
 
+# ARCHITECTURE
 
-
-\# ARCHITECTURE
-
-
-
-\## Main Materials
-
-
+## Main Materials
 
 Mud Brick
 
-
-
 Clay
 
-
-
 Wood
-
-
 
 Stone
 
-
-
 Granite
-
-
 
 Sandstone
 
+---
 
-
-\---
-
-
-
-\## Building Types
-
-
+## Building Types
 
 Royal Palace
 
-
-
 Temple
-
-
 
 Deffufa
 
-
-
 Common House
-
-
 
 Granary
 
-
-
 Storage Building
-
-
 
 Workshop
 
-
-
 Animal Enclosure
-
-
 
 City Wall
 
+---
 
-
-\---
-
-
-
-\## Roofs
-
-
+## Roofs
 
 Wood Beams
 
-
-
 Palm Branches
-
-
 
 Mud Covering
 
+---
 
-
-\---
-
-
-
-\## Doors
-
-
+## Doors
 
 Wood
 
-
-
 Leather
 
+---
 
-
-\---
-
-
-
-\## Windows
-
-
+## Windows
 
 Small openings
 
-
-
 Natural ventilation
 
+---
 
-
-\---
-
-
-
-\## Streets
-
-
+## Streets
 
 Compacted earth
 
-
-
 No pavement
 
+---
 
-
-\---
-
-
-
-\## Color Palette
-
-
+## Color Palette
 
 Earth Brown
 
-
-
 Sand
-
-
 
 Dark Clay
 
-
-
 Black Smoke Marks
 
+---
 
-
-\---
-
-
-
-\## AI Restrictions
-
-
+## AI Restrictions
 
 No concrete
 
-
-
 No glass windows
-
-
 
 No steel
 
-
-
 No modern symmetry
 
-
-
 No modern roofing
-

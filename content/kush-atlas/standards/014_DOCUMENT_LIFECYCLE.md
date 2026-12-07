@@ -1,210 +1,105 @@
-\# DOCUMENT LIFECYCLE
-
-
+# DOCUMENT LIFECYCLE
 
 Document ID
 
-
-
 GLB-STD-0014
-
-
 
 Type
 
-
-
 STANDARD
-
-
 
 Version
 
-
-
 1.0.0
-
-
 
 Status
 
-
-
 Approved
 
+---
 
-
-\---
-
-
-
-\# Purpose
-
-
+# Purpose
 
 Define the lifecycle of every document.
 
-
-
-\---
-
-
+---
 
 Draft
 
-
-
 ↓
-
-
 
 Research
 
-
-
 ↓
-
-
 
 Review
 
-
-
 ↓
-
-
 
 Validation
 
-
-
 ↓
-
-
 
 Approved
 
-
-
 ↓
-
-
 
 Production
 
-
-
 ↓
-
-
 
 Archived
 
+---
 
-
-\---
-
-
-
-\# Draft
-
-
+# Draft
 
 Initial creation.
 
+---
 
-
-\---
-
-
-
-\# Research
-
-
+# Research
 
 Evidence collection.
 
+---
 
-
-\---
-
-
-
-\# Review
-
-
+# Review
 
 Internal review.
 
+---
 
-
-\---
-
-
-
-\# Validation
-
-
+# Validation
 
 Quality verification.
 
+---
 
-
-\---
-
-
-
-\# Approved
-
-
+# Approved
 
 Official knowledge.
 
+---
 
-
-\---
-
-
-
-\# Production
-
-
+# Production
 
 Used inside production pipelines.
 
+---
 
-
-\---
-
-
-
-\# Archived
-
-
+# Archived
 
 Historical reference only.
 
+---
 
-
-\---
-
-
-
-\# Rules
-
-
+# Rules
 
 Documents never disappear.
 
-
-
 They only change state.
 
-
-
-\---
-
-
+---
 
 End of File
-
