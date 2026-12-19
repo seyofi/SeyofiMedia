@@ -1,18 +1,28 @@
-# SEYOFI MEDIA OS — Execution Foundation v0.1
+# SEYOFI MEDIA OS: execution foundation
 
-This scaffold starts the implementation phase using the agreed architecture:
+**Status: early-stage foundation, not a finished product.**
 
-- Intelligence Core
-- Creative Workspace
-- Project Graph
-- Workflow Engine
-- Character Engine foundation
-- Knowledge / Memory foundation
-- Local-first runtime
-- n8n as execution/automation layer
-- MCP boundary
-- Web App foundation
+A TypeScript monorepo for a local-first platform that plans and runs AI media production workflows (characters, materials, projects and approvals).
 
-Principle: BUILD → USE → LEARN → IMPROVE.
+## What exists today
 
-This is a foundation scaffold, not the completed product.
+- `packages/` and `services/workflow`: domain model and a workflow approval and execution engine (waiting approval, ready, running, completed)
+- `prisma/`: PostgreSQL schema
+- `tests/`: unit tests for the workflow lifecycle, intent routing and request execution (run with `pnpm test`)
+- Numbered folders (`00_CORE`, `19_MASTER_MATERIAL_LIBRARY`, `20_MASTER_CHARACTER_LIBRARY` and others): the project's standards and planning documents
+
+## Not built yet
+
+- A working web interface (`apps/web` is a specification)
+- Production deployment
+- n8n integration (planned). A `services/mcp` folder exists but has not been reviewed for this README
+
+## Run the tests
+
+```bash
+pnpm install
+pnpm test
+```
+<!-- Re-run before publishing and write the real result here. -->
+
+Licence: none yet (all rights reserved by default).
