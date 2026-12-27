@@ -1,0 +1,46 @@
+// Cinema edition: each full-screen still holds while you scroll past it, with a slow push-in
+// and its caption fading in and out. The hero still drifts as the page starts to move.
+// Plain script; where motion is reduced the stills simply stand still.
+(() => {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const shots = [...document.querySelectorAll(".shot")];
+  const hero = document.querySelector(".hero .still");
+  for (const img of document.querySelectorAll(".shot img, .hero .still")) {
+    const ready = () => img.classList.add("loaded");
+    if (img.complete && img.naturalWidth) ready();
+    else img.addEventListener("load", ready, { once: true });
+  }
+  if (reduced) {
+    shots.forEach((s) => s.classList.add("still-mode"));
+    return;
+  }
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    const h = innerHeight;
+    if (hero) {
+      const p = clamp(scrollY / h);
+      hero.style.transform = `scale(${1.06 + p * 0.1}) translateY(${p * 6}%)`;
+    }
+    for (const s of shots) {
+      const box = s.getBoundingClientRect();
+      if (box.bottom < -h || box.top > h * 2) continue;
+      const p = clamp(-box.top / Math.max(1, box.height - h));
+      s.style.setProperty("--p", p.toFixed(4));
+      const text = clamp((p - 0.08) / 0.2) * clamp((0.95 - p) / 0.15);
+      s.style.setProperty("--t", text.toFixed(3));
+      const enter = clamp((h - box.top) / h);
+      s.style.setProperty("--e", enter.toFixed(3));
+    }
+  };
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(frame);
+    }
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  frame();
+})();

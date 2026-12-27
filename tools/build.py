@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://seyofi.github.io/SeyofiMedia/"
 PAGES = ["index", "kerma", "napata", "meroe", "heroes"]
-VERSION = "6"  # bump to make browsers fetch the new CSS and scripts
+VERSION = "7"  # bump to make browsers fetch the new CSS and scripts
 SCENES = {"index": "journey", "kerma": "kerma", "napata": "napata", "meroe": "meroe", "heroes": "heroes"}
 
 ICON = (
@@ -887,6 +887,115 @@ def page_index(lang):
     return "".join(out)
 
 
+# ---------------------------------------------------------------- cinema edition
+# Full-screen photoreal scenes (AI-generated reconstructions, Seedream 5.5, Dec 2026).
+# The site switches from the 3D stage to the cinema edition once every hero still is in
+# images/cinema/. A shot whose file is missing is left out, so a page never shows a hole.
+
+CINEMA_DIR = ROOT / "images" / "cinema"
+CINEMA = {
+    # key: (place en, place ar, title en, title ar, line en, line ar)
+    "k-deffufa": ("Kerma · c. 1700 BCE", "كرمة · نحو 1700 ق.م", "The Western Deffufa", "الدفوفة الغربية",
+                  "One solid block of mudbrick at the heart of the town: the great temple of Kerma.",
+                  "كتلة واحدة صلبة من الطوب اللبن في قلب المدينة: معبد كرمة الكبير."),
+    "k-potter": ("Kerma · c. 1700 BCE", "كرمة · نحو 1700 ق.م", "A Kerma beaker", "كأس كرمة",
+                 "Thin walls, a glossy black rim and a silvery band: the pottery Kerma is famous for.",
+                 "جدران رقيقة وحافة سوداء لامعة وحزام فضي: الفخار الذي اشتهرت به كرمة."),
+    "n-barkal": ("Napata · c. 680 BCE", "نبتة · نحو 680 ق.م", "Jebel Barkal", "جبل البركل",
+                 "The holy mountain of Kush, a lone flat-topped mesa with the temple of Amun at its foot.",
+                 "الجبل المقدس في كوش، هضبة منفردة مسطحة القمة ومعبد آمون عند سفحها."),
+    "n-king": ("Napata · c. 690 BCE", "نبتة · نحو 690 ق.م", "A king of Napata", "ملك من نبتة",
+               "The Kushite cap crown with two cobras, often read as one for Kush and one for Egypt.",
+               "التاج الكوشي اللاصق بكوبرتين، ويُقرأ غالباً أن واحدة لكوش والأخرى لمصر."),
+    "n-pyramids": ("Nuri · c. 650 BCE", "نوري · نحو 650 ق.م", "The pyramids of Nuri", "أهرامات نوري",
+                   "Steep and narrow. Taharqa was the first king of Kush buried here.",
+                   "حادة وضيقة. طهارقا أول ملوك كوش الذين دُفنوا هنا."),
+    "n-procession": ("Napata · c. 690 BCE", "نبتة · نحو 690 ق.م", "A royal procession", "موكب ملكي",
+                     "Kings of Kush came to Jebel Barkal to be crowned by the god Amun.",
+                     "كان ملوك كوش يأتون إلى جبل البركل ليتوَّجوا عند الإله آمون."),
+    "m-pyramids": ("Meroe · c. 100 CE", "مروي · نحو 100 م", "The pyramids of Meroe", "أهرامات مروي",
+                   "More pyramids stand in Sudan than in Egypt, and Meroe has the most of them.",
+                   "في السودان أهرامات أكثر مما في مصر، ومروي فيها أكثرها."),
+    "m-kandake": ("Meroe · 1st century CE", "مروي · القرن الأول م", "A kandake", "كنداكة",
+                  "Some queens of Meroe ruled in their own right, and Greek and Roman writers knew the title.",
+                  "حكمت بعض ملكات مروي بأنفسهن، وعرف الكتّاب الإغريق والرومان هذا اللقب."),
+    "m-lion": ("Naqa · 1st century CE", "النقعة · القرن الأول م", "The Lion Temple", "معبد الأسد",
+               "Apedemak, the lion god of Kush, carved beside the king and the queen.",
+               "أبادماك، إله كوش الأسد، منقوش إلى جانب الملك والملكة."),
+    "m-iron": ("Meroe · 1st century BCE", "مروي · القرن الأول ق.م", "The iron of Meroe", "حديد مروي",
+               "Heaps of slag around the city still mark where Meroe smelted its iron.",
+               "ما زالت تلال الخبث حول المدينة تدل على المكان الذي صهرت فيه مروي حديدها."),
+    "h-suakin": ("Suakin · today", "سواكن · اليوم", "Suakin", "سواكن",
+                 "Coral-stone houses on the Red Sea, the setting of episode 3.",
+                 "بيوت من حجر المرجان على البحر الأحمر، مكان الحلقة الثالثة."),
+    "h-dinder": ("Dinder · today", "الدندر · اليوم", "Dinder National Park", "محمية الدندر",
+                 "Water holes, acacia and antelope, the setting of episode 5.",
+                 "برك الماء والأكاسيا والظباء، مكان الحلقة الخامسة."),
+}
+# page: (hero still or None to keep the page's own hero picture, [(shot, before section id)])
+SHOTS = {
+    "index": (None, [("k-deffufa", "kingdoms"), ("n-barkal", "kingdoms"), ("m-pyramids", "kingdoms"), ("h-suakin", "series")]),
+    "kerma": (None, [("k-deffufa", "archer"), ("k-potter", "artifacts")]),
+    "napata": ("n-barkal", [("n-king", "figure"), ("n-procession", "studio"), ("n-pyramids", "series")]),
+    "meroe": ("m-pyramids", [("m-kandake", "figure"), ("m-lion", "studio"), ("m-iron", "series")]),
+    "heroes": ("m-pyramids", [("n-barkal", "places"), ("h-suakin", "style"), ("h-dinder", "studio")]),
+}
+AI_LABEL = {"en": "AI-generated reconstruction", "ar": "إعادة بناء مولّدة بالذكاء الاصطناعي"}
+
+
+def still(key):
+    return (CINEMA_DIR / f"{key}.jpg").exists()
+
+
+def cinema_on():
+    return all(still(hero) for hero, _ in SHOTS.values() if hero)
+
+
+def shot(lang, key):
+    ar = lang == "ar"
+    root = "../" if ar else ""
+    pen, par, ten, tar, len_, lar = CINEMA[key]
+    place, title, line = (par, tar, lar) if ar else (pen, ten, len_)
+    return f"""    <div class="shot" aria-label="{escape(title)}">
+      <div class="shot-frame">
+        <img src="{root}images/cinema/{key}.jpg" alt="{escape(title)} ({escape(AI_LABEL[lang])})" loading="lazy" decoding="async" />
+        <div class="shot-text">
+          <p class="eyebrow">{escape(place)}</p>
+          <p class="shot-title">{escape(title)}</p>
+          <p class="shot-line">{escape(line)}</p>
+          <p class="credit">{escape(AI_LABEL[lang])}</p>
+        </div>
+      </div>
+    </div>
+"""
+
+
+def to_cinema(lang, page, html):
+    import re
+    root = "../" if lang == "ar" else ""
+    hero, shots = SHOTS[page]
+    html = html.replace('<body data-scene=', '<body class="cinema" data-scene=', 1)
+    html = html.replace('    <canvas id="stage" aria-hidden="true"></canvas>\n    <div class="veil" aria-hidden="true"></div>\n', "", 1)
+    html = re.sub(r'\n    <script type="module" src="[^"]*scene3d\.js[^"]*"></script>',
+                  f'\n    <script src="{root}js/cinema.js?v={VERSION}"></script>', html, count=1)
+    if hero:
+        _, _, title, title_ar, _, _ = CINEMA[hero]
+        alt = f"{title_ar if lang == 'ar' else title} ({AI_LABEL[lang]})"
+        img = f'<img class="fallback still" src="{root}images/cinema/{hero}.jpg" alt="{escape(alt)}" />'
+        html = re.sub(r'<svg class="fallback scene".*?</svg>', lambda m: img, html, count=1, flags=re.S)
+    else:
+        html = html.replace('<img class="fallback"', '<img class="fallback still"', 1)
+    html = re.sub(r'(<div id="top" class="hero">.*?<p class="credit">).*?(</p>)',
+                  lambda m: m.group(1) + escape(AI_LABEL[lang]) + m.group(2), html, count=1, flags=re.S)
+    html = html.replace("<p class=\"cue\">مرّر لتبدأ الرحلة</p>", "<p class=\"cue\">مرّر</p>").replace(
+        '<p class="cue">Scroll to travel</p>', '<p class="cue">Scroll</p>')
+    for key, before in shots:
+        if still(key):
+            marker = f'      <section id="{before}"'
+            html = html.replace(marker, shot(lang, key) + marker, 1)
+    return html
+
+
 BUILDERS = {"index": page_index, "kerma": page_kerma, "napata": lambda l: page_kingdom(l, "napata"),
             "meroe": lambda l: page_kingdom(l, "meroe"), "heroes": page_heroes}
 
@@ -896,7 +1005,10 @@ def main():
     for lang in ("en", "ar"):
         for page in PAGES:
             target = ROOT / ("ar" if lang == "ar" else "") / f"{page}.html"
-            target.write_text(BUILDERS[page](lang), encoding="utf-8")
+            html = BUILDERS[page](lang)
+            if cinema_on():
+                html = to_cinema(lang, page, html)
+            target.write_text(html, encoding="utf-8")
             print("wrote", target.relative_to(ROOT))
 
 
