@@ -1641,3 +1641,18 @@ main > .story {
 .no-motion .era {
   display: none;
 }
+
+/* moving stills */
+video.fallback,
+.chapter-frame video,
+.shot-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chapter-frame video {
+  transform: scale(calc(1.08 - var(--p, 0) * 0.06));
+}

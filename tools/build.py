@@ -909,10 +909,18 @@ def to_cinema(lang, page, html):
         html = html.replace(a, b)
     if page in STORIES:
         html = html.replace('    <main>\n', '    <main>\n' + story(lang, page), 1)
+    def motion(m):
+        key = m.group(2)
+        if not (CINEMA_DIR / f"{key}.mp4").exists():
+            return m.group(0)
+        cls = f' class="{m.group(1)}"' if m.group(1) else ""
+        src = f"{root}images/cinema/{key}"
+        return (f'<video{cls} src="{src}.mp4" poster="{src}.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>')
     for key, before in shots:
         if still(key):
             marker = f'      <section id="{before}"'
             html = html.replace(marker, shot(lang, key) + marker, 1)
+    html = re.sub(r'<img (?:class="([^"]*)" )?src="(?:\.\./)?images/cinema/([a-z-]+)\.jpg"[^>]*/>', motion, html)
     return html
 
 
