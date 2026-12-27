@@ -96,6 +96,11 @@ h3 {
   background: transparent;
 }
 
+/* Without the stage the panels sit closer together. */
+body:not(.has-3d) {
+  --gap: 6rem;
+}
+
 .has-3d .fallback {
   display: none;
 }
@@ -1129,8 +1134,13 @@ footer a {
 }
 
 [lang="ar"] .hero h1 {
-  line-height: 1.35;
+  font-size: clamp(3.2rem, 9vw, 8rem);
+  line-height: 1.3;
   padding-bottom: 0.1em;
+}
+
+body[data-scene="heroes"] .hero h1 {
+  font-size: clamp(3rem, 8vw, 7rem);
 }
 
 [lang="ar"] .facts dt,
