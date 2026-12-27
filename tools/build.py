@@ -14,7 +14,7 @@ from read import PIECES, W as READ_SOURCES, STORY_NOTE
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://seyofi.github.io/SeyofiMedia/"
 PAGES = ["index", "kerma", "napata", "meroe"]
-VERSION = "17"  # bump to make browsers fetch the new CSS and scripts
+VERSION = "18"  # bump to make browsers fetch the new CSS and scripts
 SCENES = {"index": "journey", "kerma": "kerma", "napata": "napata", "meroe": "meroe"}
 
 ICON = (
@@ -111,6 +111,9 @@ UI = {
 }
 
 ISSUES = "https://github.com/seyofi/SeyofiMedia/issues"
+# Cloudflare Web Analytics token for seyofi.github.io (free, no cookies). Empty = no counter.
+CF_BEACON = ""
+PUBLISHED = "2026-12-27"
 
 # ---------------------------------------------------------------- illustrations
 
@@ -171,23 +174,35 @@ SVG_HEROES = """<svg class="scene" viewBox="0 0 1200 600" role="img" aria-label=
 # ---------------------------------------------------------------- page frame
 
 
-def head(lang, page, title, description, og=None):
+def head(lang, page, title, description, og=None, kind="website", ld=None):
     root = "../" if lang == "ar" else ""
     path = f"{page}.html" if page != "index" else ""
     canonical = f"{SITE}{'ar/' if lang == 'ar' else ''}{path}"
     image = f"{SITE}images/og/{og or page}-{lang}.jpg?v={VERSION}"
     alt = "أطلس كوش: " + title if lang == "ar" else title
+    if lang == "en" and page == "index":
+        # Arabic is the front door: a first visit to the English home goes to ar/, unless the
+        # visitor chose English (the language link or any English page stores the choice).
+        pick = ('<script>try{if(localStorage.getItem("kush-lang")!=="en"&&!/bot|crawl|spider|slurp/i.test(navigator.userAgent))'
+                'location.replace("ar/"+location.hash)}catch(e){}</script>')
+    else:
+        pick = f'<script>try{{localStorage.setItem("kush-lang","{lang}")}}catch(e){{}}</script>'
+    data = ""
+    if ld:
+        import json
+        data = f'\n    <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
     return f"""<!doctype html>
 <html lang="{'ar' if lang == 'ar' else 'en'}" dir="{'rtl' if lang == 'ar' else 'ltr'}">
   <head>
     <meta charset="utf-8" />
+    {pick}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{escape(title)}</title>
     <meta name="description" content="{escape(description)}" />
     <meta name="theme-color" content="#0a0806" />
     <meta property="og:title" content="{escape(title)}" />
     <meta property="og:description" content="{escape(description)}" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="{kind}" />
     <meta property="og:url" content="{canonical}" />
     <meta property="og:site_name" content="{'أطلس كوش' if lang == 'ar' else 'Kush Atlas'}" />
     <meta property="og:locale" content="{'ar_AR' if lang == 'ar' else 'en_US'}" />
@@ -202,6 +217,7 @@ def head(lang, page, title, description, og=None):
     <link rel="canonical" href="{canonical}" />
     <link rel="alternate" hreflang="en" href="{SITE}{path}" />
     <link rel="alternate" hreflang="ar" href="{SITE}ar/{path}" />
+    <link rel="alternate" hreflang="x-default" href="{SITE}ar/{path}" />{data}
     <link rel="icon" href="{ICON}" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="{FONTS[lang]}" />
@@ -231,7 +247,7 @@ def nav(lang, page, links):
       <nav aria-label="{'الأقسام' if lang == 'ar' else 'Sections'}">
 {items}
       </nav>
-      <a class="lang" href="{switch}" hreflang="{other_lang}" lang="{other_lang}">{u['other']}</a>
+      <a class="lang" href="{switch}" hreflang="{other_lang}" lang="{other_lang}" onclick="try{{localStorage.setItem('kush-lang','{other_lang}')}}catch(e){{}}">{u['other']}</a>
     </header>
     <ol class="rail" aria-label="{'الرحلة على النيل' if lang == 'ar' else 'Along the Nile'}">{rail_items}</ol>
 """
@@ -252,6 +268,9 @@ def footer(lang, met=False, scripts=()):
     root = "../" if lang == "ar" else ""
     tags = "\n".join(f'    <script src="{root}js/{name}?v={VERSION}"></script>' for name in (*scripts, "motion.js"))
     tags += f'\n    <script src="{root}js/cinema.js?v={VERSION}"></script>'
+    if CF_BEACON:
+        tags += ('\n    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+                 f'data-cf-beacon=\'{{"token": "{CF_BEACON}"}}\'></script>')
     return f"""    <footer>
       <p>{'أطلس كوش' if lang == 'ar' else 'Kush Atlas'}. {escape(u['tell'])}{'' if lang == 'ar' else ' '}{link(ISSUES, u['tell_link'])}.</p>
       <p class="rights">
@@ -716,7 +735,10 @@ def page_index(lang):
             "The history of the three kingdoms of Kush in Sudan, Kerma, Napata and Meroe, as archaeology tells it, with sources.")
     links = [("#about", "عن الأطلس" if ar else "About"), ("#kingdoms", u["chapters"]),
              ("#legacy", "لماذا كوش" if ar else "Why Kush"), ("#creators", "للمبدعين" if ar else "For creators")]
-    out = [head(lang, "index", title, desc), nav(lang, "index", links)]
+    ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "أطلس كوش" if ar else "Kush Atlas",
+          "alternateName": "Kush Atlas" if ar else "أطلس كوش", "url": f"{SITE}{'ar/' if ar else ''}",
+          "inLanguage": lang, "description": desc, "publisher": {"@type": "Organization", "name": "Seyofi Intelligent Core"}}
+    out = [head(lang, "index", title, desc, ld=ld), nav(lang, "index", links)]
     out.append(f"""    <div id="top" class="hero">
       <img class="fallback" src="{root}images/hero.jpg" alt="" />
       <div class="hero-content">
@@ -1001,7 +1023,14 @@ def page_read(lang, piece):
     c = piece[lang]
     page = f"read-{piece['slug']}"
     kind = KIND[piece["kind"]][0 if ar else 1]
-    out = [head(lang, page, f"{c['title']} | {'أطلس كوش' if ar else 'Kush Atlas'}", c["dek"], og=piece["kingdom"]),
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": c["title"], "description": c["dek"],
+          "inLanguage": lang, "datePublished": PUBLISHED, "image": f"{SITE}images/{piece['image']}",
+          "url": f"{SITE}{'ar/' if ar else ''}{page}.html",
+          "author": {"@type": "Organization", "name": "Kush Atlas", "url": SITE},
+          "publisher": {"@type": "Organization", "name": "Seyofi Intelligent Core"},
+          "citation": [READ_SOURCES[k][0] for k in piece["sources"]],
+          "isPartOf": {"@type": "WebSite", "name": "أطلس كوش" if ar else "Kush Atlas", "url": SITE}}
+    out = [head(lang, page, f"{c['title']} | {'أطلس كوش' if ar else 'Kush Atlas'}", c["dek"], og=piece["kingdom"], kind="article", ld=ld),
            nav(lang, page, read_links(lang))]
     out.append(f"""    <div id="top" class="hero article-hero">
       <img class="fallback still" src="{root}images/{piece['image']}" alt="" />
@@ -1116,5 +1145,22 @@ def main():
             print("wrote", target.relative_to(ROOT))
 
 
+def sitemap():
+    names = PAGES + ["library"] + [f"read-{p['slug']}" for p in PIECES]
+    rows = []
+    for n in names:
+        path = "" if n == "index" else f"{n}.html"
+        for lang in ("ar", "en"):
+            loc = f"{SITE}{'ar/' if lang == 'ar' else ''}{path}"
+            alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{"ar/" if l == "ar" else ""}{path}"/>' for l in ("ar", "en"))
+            rows.append(f"  <url><loc>{loc}</loc><lastmod>{PUBLISHED}</lastmod>{alts}</url>")
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+           'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
+    (ROOT / "sitemap.xml").write_text(xml, encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
+    print("wrote sitemap.xml, robots.txt")
+
+
 if __name__ == "__main__":
     main()
+    sitemap()

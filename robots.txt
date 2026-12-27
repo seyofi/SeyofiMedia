@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://seyofi.github.io/SeyofiMedia/sitemap.xml
