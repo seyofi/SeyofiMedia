@@ -13,7 +13,7 @@ from story import STORIES
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://seyofi.github.io/SeyofiMedia/"
 PAGES = ["index", "kerma", "napata", "meroe"]
-VERSION = "13"  # bump to make browsers fetch the new CSS and scripts
+VERSION = "14"  # bump to make browsers fetch the new CSS and scripts
 SCENES = {"index": "journey", "kerma": "kerma", "napata": "napata", "meroe": "meroe"}
 
 ICON = (
