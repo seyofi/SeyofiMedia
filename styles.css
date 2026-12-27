@@ -1139,9 +1139,6 @@ footer a {
   padding-bottom: 0.1em;
 }
 
-body[data-scene="heroes"] .hero h1 {
-  font-size: clamp(3rem, 8vw, 7rem);
-}
 
 [lang="ar"] .facts dt,
 [lang="ar"] .credit,

@@ -1,4 +1,4 @@
-// Kush Atlas prompt engine. Each kingdom (or the series page) registers its option groups,
+// Kush Atlas prompt engine. Each kingdom registers its option groups,
 // and compose() turns one choice per group into a prompt and its list of exclusions.
 // A classic script (no import/export) so the pages also work when opened as files.
 (() => {

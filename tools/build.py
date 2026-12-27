@@ -1,8 +1,8 @@
 """Build the Kush Atlas site: every page in English and in Arabic (RTL, Cairo).
 
 Run from the repository root:  python3 tools/build.py
-It writes index.html, kerma.html, napata.html, meroe.html and heroes.html at the root and
-the same five pages under ar/. Edit the content here, never the generated HTML.
+It writes index.html, kerma.html, napata.html and meroe.html at the root and
+the same four pages under ar/. Edit the content here, never the generated HTML.
 """
 
 from html import escape
@@ -10,9 +10,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://seyofi.github.io/SeyofiMedia/"
-PAGES = ["index", "kerma", "napata", "meroe", "heroes"]
-VERSION = "8"  # bump to make browsers fetch the new CSS and scripts
-SCENES = {"index": "journey", "kerma": "kerma", "napata": "napata", "meroe": "meroe", "heroes": "heroes"}
+PAGES = ["index", "kerma", "napata", "meroe"]
+VERSION = "9"  # bump to make browsers fetch the new CSS and scripts
+SCENES = {"index": "journey", "kerma": "kerma", "napata": "napata", "meroe": "meroe"}
 
 ICON = (
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
@@ -42,7 +42,6 @@ UI = {
         "kerma": "Kerma",
         "napata": "Napata",
         "meroe": "Meroe",
-        "heroes": "Kush Heroes",
         "studio": "Prompt Studio",
         "other": "العربية",
         "format": "Format",
@@ -71,14 +70,12 @@ UI = {
         "next": "Pictures To Make Next",
         "next_intro": "This chapter has no generated pictures yet. These prompts are ready: make the picture in a free tool, compare it with the sources, and keep only what holds up.",
         "chapters": "The Kingdoms",
-        "in_series": "In Kush Heroes",
     },
     "ar": {
         "home": "الرئيسية",
         "kerma": "كرمة",
         "napata": "نبتة",
         "meroe": "مروي",
-        "heroes": "أبطال كوش",
         "studio": "استوديو البرومبت",
         "other": "English",
         "format": "النوع",
@@ -107,7 +104,6 @@ UI = {
         "next": "صور جاهزة للتوليد",
         "next_intro": "هذا الفصل بلا صور مولّدة حتى الآن. البرومبتات جاهزة: ولّد الصورة بأداة مجانية، وقارنها بالمصادر، واحتفظ فقط بما يصمد أمامها.",
         "chapters": "الممالك",
-        "in_series": "في رحلة أبطال كوش",
     },
 }
 
@@ -215,7 +211,7 @@ def nav(lang, page, links):
     )
     rail_items = "".join(
         f'<li><a href="{p}.html"{" aria-current=\"page\"" if p == page else ""}><span>{escape(u[p] if p != "index" else u["home"])}</span></a></li>'
-        for p in ("index", "kerma", "napata", "meroe", "heroes")
+        for p in ("index", "kerma", "napata", "meroe")
     )
     studio = "#studio" if page != "index" else "kerma.html#studio"
     other_lang = "en" if lang == "ar" else "ar"
@@ -238,7 +234,6 @@ def site_links(lang):
         ("kerma.html", u["kerma"]),
         ("napata.html", u["napata"]),
         ("meroe.html", u["meroe"]),
-        ("heroes.html", u["heroes"]),
     ]
 
 
@@ -246,7 +241,7 @@ def footer(lang, met=False, scripts=()):
     u = UI[lang]
     root = "../" if lang == "ar" else ""
     tags = "\n".join(f'    <script src="{root}js/{name}?v={VERSION}"></script>' for name in (*scripts, "motion.js"))
-    tags += f'\n    <script type="module" src="{root}js/scene3d.js?v={VERSION}"></script>'
+    tags += f'\n    <script src="{root}js/cinema.js?v={VERSION}"></script>'
     return f"""    <footer>
       <p>{'أطلس كوش' if lang == 'ar' else 'Kush Atlas'}. {escape(u['tell'])}{'' if lang == 'ar' else ' '}{link(ISSUES, u['tell_link'])}.</p>
       <p class="rights">
@@ -382,16 +377,6 @@ def sources(lang, paragraphs):
     return f'      <section id="sources">\n        <h2>{title}</h2>\n{body}      </section>\n'
 
 
-def series_link(lang, text, episode):
-    u = UI[lang]
-    return f"""      <section id="series" class="band">
-        <h2>{escape(u['in_series'])}</h2>
-        <p class="statement">{t(text)}</p>
-        <p class="cta center"><a class="button" href="heroes.html#places">{escape(episode)}</a></p>
-      </section>
-"""
-
-
 # ---------------------------------------------------------------- shared prompts (galleries)
 
 HERO_PROMPT = "Cinematic photorealistic historical reconstruction of ancient Kerma, northern Sudan, around 1700 BCE, golden hour. Mid-distance, left of centre: the Western Deffufa, ONE single massive solid rectangular block of sun-dried mudbrick, plain smooth walls leaning only very slightly inward, completely flat top. No steps, no terraces, no stacked tiers, no towers, no buttresses, no battlements; it is NOT a ziggurat, not a pyramid, not an Egyptian temple. Around its foot a dense town of low one-storey mudbrick houses and some round huts with conical thatched roofs, a simple mudbrick enclosure wall, acacia and date palms, the wide Nile behind. Right third foreground: a lean young Nubian archer seen from behind in three-quarter view, deep brown skin, short braided hair, leather kilt over a linen waist wrap, barefoot, leather quiver with reed arrows, holding a long wooden bow. Left side darker and calm. Warm dusty light. No text, no watermark."
@@ -412,7 +397,6 @@ MEROE_PROMPTS = [
      "Photorealistic documentary portrait of a Meroitic queen (kandake), Kingdom of Kush, 1st century CE, indigenous Nubian of present-day Sudan, deep brown skin, full commanding figure, long draped robe with a fringed sash, broad beaded collar, heavy gold jewellery and armlets, close-fitting crown with a uraeus, holding a ceremonial sword, standing before the carved sandstone gateway of a temple, proud steady gaze. 85mm lens, golden hour, cinematic 8K, soft contrast. No text. Avoid: Cleopatra, Egyptian nemes headdress, Greek dress, pale skin, slim fashion-model body, fantasy armor."),
 ]
 
-STYLE_LOCK = "Nubian Shadow style lock (add to the end of every Kush Heroes prompt): cel-shaded 3D characters with bold warm-black outlines (thicker on near objects, thinner far away, no outlines on distant background), three-tone shading only (full light, mid shadow, deep shadow, no soft gradients), a constant golden rim light on the characters outdoors, desert shadows warm gold and forest shadows cool green, backgrounds hand-painted in dry watercolour and gouache in three depth layers, master sand-gold colour #D4A840 in every scene, each character always in the same fixed colours, historically accurate archaeological details in the backgrounds."
 
 
 # ---------------------------------------------------------------- Kerma
@@ -430,8 +414,7 @@ def page_kerma(lang):
              ("#archer", "الرامي" if ar else "The Archer"),
              ("#gallery", "المعرض" if ar else "Gallery"),
              ("#artifacts", "القطع" if ar else "Artifacts"),
-             ("napata.html", u["napata"]),
-             ("heroes.html", u["heroes"])]
+             ("napata.html", u["napata"])]
     out = [head(lang, "kerma", title, desc), nav(lang, "kerma", links)]
     out.append(f"""    <div id="top" class="hero">
       <img class="fallback" src="{root}images/hero.jpg" alt="{escape('رامٍ من كرمة يطل على البلدة والدفوفة الغربية عند الغروب' if ar else 'A Kerma archer overlooking the town and the Western Deffufa at sunset')} ({escape(u['ai'])})" />
@@ -524,10 +507,6 @@ def page_kerma(lang):
     out.append(section("leather", "المادة: الجلد" if ar else "Material: Leather", leather,
                        "جلد الماعز والضأن والبقر والإبل، استُخدم في كرمة للعتاد والصنادل والقطع الطقسية. لا تتشابه قطعتان. المراجعة العلمية قيد الانتظار." if ar else
                        "Goat, sheep, cattle and camel hide, used in Kerma for equipment, sandals and ceremonial objects. No two pieces look alike. Scientific review pending."))
-    out.append(series_link(lang,
-        "كرمة ليست ضمن حلقات المسلسل الخمس الحالية، لكن الرامي يصلح شخصية زائرة في حلقة عن جذور كوش. أماكن المسلسل وشخصياته في صفحة أبطال كوش." if ar else
-        "Kerma is not one of the series' five current episodes, but the archer would work as a guest character in an episode about the roots of Kush. The series' places and characters are on the Kush Heroes page.",
-        "شخصيات المسلسل وأماكنه" if ar else "The series' characters and places"))
     out.append(sources(lang, [
         "!" + ("هذه الطبعة الأولى مأخوذة من مكتبة أطلس كوش، و<strong>ليست كل عبارة مربوطة بعد بمرجع محدد</strong>. تعامل معها كمسودة، لا كمرجع علمي نهائي." if ar else
                "This first edition is drawn from the Kush Atlas library, and <strong>not every statement is yet linked to a specific citation</strong>. Treat it as a draft, not a final scholarly reference."),
@@ -574,8 +553,6 @@ KINGDOMS = {
             "specs": [("Crown", "Close-fitting cap crown"), ("Brow", "Double uraeus: two rearing cobras"), ("Neck", "Cord with gold ram's-head amulets"), ("Dress", "Pleated linen kilt, decorated belt, broad collar"), ("Never", "Egyptian nemes headdress, false beard, pale skin, medieval crown")],
             "spec_source": f"!Crown, double uraeus and ram's-head amulets: the kneeling Kushite king at {link(MET_KING, 'The Met (2002.8)')}.",
             "studio_intro": "Choose a scene at Napata. Copy the prompt. Paste it into any generator.",
-            "series": "Episode 2 of Kush Heroes, The Secret of Jebel Barkal, takes place here: Mira explains how kings were crowned at the temple of Amun, and the children follow the shadow of the pinnacle.",
-            "series_btn": "Jebel Barkal in the series",
             "sources": [
                 f"!{link(UNESCO_NAPATA, 'UNESCO: Gebel Barkal and the Sites of the Napatan Region')}: Napatan culture 900–270 BCE; sacred mountain since about 1500 BCE; the sites of Gebel Barkal, Kurru, Nuri, Sanam and Zuma.",
                 f"!{link('https://en.wikipedia.org/wiki/Jebel_Barkal', 'Jebel Barkal (Wikipedia)')}: height about 104 metres; capital of Kush after 800 BCE.",
@@ -606,8 +583,6 @@ KINGDOMS = {
             "specs": [("التاج", "تاج القلنسوة اللاصق بالرأس"), ("الجبين", "صل مزدوج: كوبرا اثنتان منتصبتان"), ("العنق", "خيط بتمائم ذهبية على شكل رأس كبش"), ("الملبس", "تنورة كتان مطوية وحزام مزخرف وطوق عريض"), ("أبداً", "غطاء النمس المصري، اللحية المستعارة، البشرة الفاتحة، تاج القرون الوسطى")],
             "spec_source": f"!التاج والصل المزدوج وتمائم رأس الكبش: تمثال الملك الكوشي الراكع في {link(MET_KING, 'متحف المتروبوليتان (2002.8)')}.",
             "studio_intro": "اختر مشهداً في نبتة، انسخ البرومبت، والصقه في أي أداة توليد.",
-            "series": "الحلقة الثانية من رحلة أبطال كوش، «سر جبل البركل»، تجري هنا: ميرا تشرح كيف كان الملوك يُتوَّجون في معبد آمون، والأطفال يتتبعون ظل القمة الصخرية.",
-            "series_btn": "جبل البركل في المسلسل",
             "sources": [
                 f"!{link(UNESCO_NAPATA, 'اليونسكو: جبل البركل ومواقع منطقة نبتة')}: الثقافة النبتية 900–270 ق.م؛ جبل مقدس منذ نحو 1500 ق.م؛ مواقع البركل والكرو ونوري وصنم والزومة.",
                 f"!{link('https://en.wikipedia.org/wiki/Jebel_Barkal', 'Jebel Barkal (ويكيبيديا)')}: الارتفاع نحو 104 أمتار؛ عاصمة كوش بعد 800 ق.م.",
@@ -642,8 +617,6 @@ KINGDOMS = {
             "specs": [("Figure", "Full, commanding, not slim"), ("Dress", "Long draped robe, fringed sash"), ("Jewellery", "Broad beaded collar, heavy gold, armlets"), ("Holds", "A ceremonial sword"), ("Never", "Cleopatra, Egyptian nemes headdress, Greek dress, fantasy armour")],
             "spec_source": f"!Queen Amanitore with a sword on the Lion Temple gateway: {link('https://en.wikipedia.org/wiki/Naqa', 'Naqa (Wikipedia)')}. Dress details still need a museum source.",
             "studio_intro": "Choose a scene at Meroe. Copy the prompt. Paste it into any generator.",
-            "series": "Two Kush Heroes episodes take place here: Episode 1 at the pyramids of Meroe, where Mira reads Meroitic script, and Episode 4 at Musawwarat es-Sufra, the open-air enclosure carved with elephants.",
-            "series_btn": "Meroe in the series",
             "sources": [
                 f"!{link(UNESCO_MEROE, 'UNESCO: Archaeological Sites of the Island of Meroe')}: heartland of Kush from the 8th century BCE to the 4th century CE; Meroe, Naqa and Musawwarat es-Sufra; pyramids, temples and water works.",
                 f"!{link('https://en.wikipedia.org/wiki/Mero%C3%AB', 'Meroë (Wikipedia)')}: more than 200 pyramids; Meroitic script; the kandake; iron; Apedemak.",
@@ -673,8 +646,6 @@ KINGDOMS = {
             "specs": [("القوام", "ممتلئ مهيب، وليس نحيفاً"), ("الملبس", "ثوب طويل منسدل ووشاح مهدّب"), ("الحلي", "طوق عريض من الخرز وذهب ثقيل وأساور للعضد"), ("تحمل", "سيفاً احتفالياً"), ("أبداً", "كليوباترا، غطاء النمس المصري، الثوب الإغريقي، الدروع الخيالية")],
             "spec_source": f"!الملكة أماني توري بالسيف على بوابة معبد الأسد: {link('https://en.wikipedia.org/wiki/Naqa', 'Naqa (ويكيبيديا)')}. تفاصيل الملبس ما زالت تحتاج مصدراً متحفياً.",
             "studio_intro": "اختر مشهداً في مروي، انسخ البرومبت، والصقه في أي أداة توليد.",
-            "series": "حلقتان من رحلة أبطال كوش تجريان هنا: الحلقة الأولى عند أهرامات مروي، حيث تقرأ ميرا الكتابة المروية، والحلقة الرابعة في المصورات الصفراء، الساحة المفتوحة المنقوشة بالفيلة.",
-            "series_btn": "مروي في المسلسل",
             "sources": [
                 f"!{link(UNESCO_MEROE, 'اليونسكو: المواقع الأثرية لجزيرة مروي')}: قلب كوش من القرن الثامن ق.م إلى القرن الرابع م؛ مروي والنقعة والمصورات الصفراء؛ أهرامات ومعابد ومنشآت مياه.",
                 f"!{link('https://en.wikipedia.org/wiki/Mero%C3%AB', 'Meroë (ويكيبيديا)')}: أكثر من 200 هرم؛ الكتابة المروية؛ الكنداكة؛ الحديد؛ أبادماك.",
@@ -692,8 +663,7 @@ def page_kingdom(lang, key):
     cfg = KINGDOMS[key]
     c = cfg[lang]
     links = [("index.html", u["home"]), ("#kingdom", "المملكة" if ar else "The Kingdom"),
-             ("#figure", c["figure_title"]), ("#studio", u["studio"]), ("#next", "الصور" if ar else "Pictures"),
-             ("heroes.html", u["heroes"])]
+             ("#figure", c["figure_title"]), ("#studio", u["studio"]), ("#next", "الصور" if ar else "Pictures")]
     out = [head(lang, key, c["title"], c["desc"]), nav(lang, key, links)]
     out.append(scene_hero(cfg["svg"], c["scene"], c["h1"], c["sub"], c["lead"],
                           [("#studio", "ابدأ بالبرومبتات" if ar else "Create with the prompts"), ("#kingdom", "ادخل المملكة" if ar else "Enter the kingdom")],
@@ -708,116 +678,9 @@ def page_kingdom(lang, key):
     cards = '        <div class="gallery even">\n' + "".join(
         prompt_card(lang, pid, cap_ar if ar else cap_en, text) for pid, cap_en, cap_ar, text in cfg["prompts"]) + "        </div>\n"
     out.append(section("next", u["next"], cards, u["next_intro"]))
-    out.append(series_link(lang, c["series"], c["series_btn"]))
     out.append(sources(lang, c["sources"]))
     out.append("    </main>\n")
     out.append(footer(lang, scripts=("atlas.js", f"data/{key}.js", "studio.js")))
-    return "".join(out)
-
-
-# ---------------------------------------------------------------- Kush Heroes
-
-CHARACTERS = [
-    # id, name en, name ar, age en, age ar, description en, description ar, colours
-    ("yaseen", "Yaseen", "ياسين", "10 years", "10 سنوات",
-     "Energetic and quick. Short tight curly black hair, khaki explorer shirt, beige cargo pants, brown backpack, a small black vlog camera on a green strap.",
-     "نشيط وسريع. شعر أسود مجعّد قصير، قميص مستكشف كاكي، بنطال بجيوب بيج، حقيبة ظهر بنية، وكاميرا فلوق سوداء صغيرة بحزام أخضر.",
-     ["#7B4F2E", "#C4A267", "#4CAF50"]),
-    ("mira", "Mira", "ميرا", "8 years", "8 سنوات",
-     "Calm and precise, the one who reads the past. Twin braids with gold bands, round copper-framed glasses, white shirt, yellow cardigan, brown skirt, a field book.",
-     "هادئة ودقيقة، هي من تقرأ الماضي. ضفيرتان بشرائط ذهبية، نظارة دائرية بإطار نحاسي، قميص أبيض، كارديجان أصفر، تنورة بنية، ودفتر ميداني.",
-     ["#A0714F", "#F0C040", "#B87333"]),
-    ("ziad", "Ziad", "زياد", "3 years", "3 سنوات",
-     "Playful and expressive, often the one who spots the clue first. Orange shorts, white shirt, red sneakers, a small yellow toy car.",
-     "مرح ومعبّر، وكثيراً ما يلمح الدليل أولاً. شورت برتقالي، قميص أبيض، حذاء رياضي أحمر، وسيارة لعبة صفراء صغيرة.",
-     ["#5C3317", "#F08A24", "#FFD700"]),
-    ("hala", "Dr. Hala", "د. هالة", "42 years", "42 سنة",
-     "Archaeologist at the University of Khartoum and the children's guide in every episode. Geometric ochre and burgundy headscarf, khaki field jacket, yellow notebook. Her line: \u201cGreat question. What do you think?\u201d",
-     "عالمة آثار في جامعة الخرطوم ومرشدة الأطفال في كل حلقة. وشاح بنقوش هندسية بالمغرة والعنابي، سترة ميدانية كاكي، ودفتر أصفر. جملتها: «سؤال ممتاز، ماذا تظنون أنتم؟»",
-     ["#6B4020", "#C4A267", "#F0C040"]),
-]
-
-PLACES = [
-    # episode, name en, name ar, note en, note ar, atlas page or None
-    (1, "The pyramids of Meroe", "أهرامات مروي",
-     "The Riddle of the Lost Symbol. Mira reads Meroitic script, not Egyptian hieroglyphs.",
-     "لغز الرمز المفقود. ميرا تقرأ الكتابة المروية، لا الهيروغليفية المصرية.", "meroe.html"),
-    (2, "Jebel Barkal", "جبل البركل",
-     "The Secret of Jebel Barkal. The pinnacle's shadow and the coronations at the temple of Amun.",
-     "سر جبل البركل. ظل القمة الصخرية وتتويج الملوك في معبد آمون.", "napata.html"),
-    (3, "Suakin", "سواكن",
-     "The Secrets of Suakin. Coral-stone houses, an Ottoman-era map and Red Sea trade.",
-     "أسرار سواكن. بيوت من حجر المرجان، وخريطة من العهد العثماني، وتجارة البحر الأحمر.", None),
-    (4, "Musawwarat es-Sufra", "المصورات الصفراء",
-     "The Riddle of Musawwarat. An open-air enclosure of courtyards, ramps and elephant carvings.",
-     "لغز المصورات الصفراء. ساحة مفتوحة من الأفنية والمنحدرات ونقوش الفيلة.", "meroe.html"),
-    (5, "Dinder National Park", "محمية الدندر",
-     "The Treasure of Dinder. Tracking animals across the savanna, the way scientists do.",
-     "كنز الدندر. تتبّع الحيوانات في السافنا بطريقة العلماء.", None),
-]
-
-
-def page_heroes(lang):
-    ar = lang == "ar"
-    u = UI[lang]
-    title = "أطلس كوش: رحلة أبطال كوش، المرجع البصري للمسلسل" if ar else "Kush Atlas — Kush Heroes Journey, the series' visual reference"
-    desc = ("الشخصيات والأماكن وأسلوب الظل النوبي لمسلسل رحلة أبطال كوش، مع برومبتات جاهزة للنسخ." if ar else
-            "Characters, places and the Nubian Shadow style of the animated series Kush Heroes Journey, with prompts to copy.")
-    links = [("index.html", u["home"]), ("#characters", "الشخصيات" if ar else "Characters"),
-             ("#places", "الأماكن" if ar else "Places"), ("#style", "الأسلوب" if ar else "The Style"), ("#studio", u["studio"])]
-    out = [head(lang, "heroes", title, desc), nav(lang, "heroes", links)]
-    out.append(scene_hero(SVG_HEROES, "ياسين وميرا وزياد أمام أهرامات مروي" if ar else "Yaseen, Mira and Ziad before the pyramids of Meroe",
-                          "رحلة أبطال كوش" if ar else "Kush Heroes",
-                          "مسلسل رسوم متحركة عربي عن آثار السودان" if ar else "An Arabic animated series at the landmarks of Sudan",
-                          "ثلاثة أطفال وعالمة آثار يحلّون ألغازاً حقيقية في مواقع السودان التاريخية. هذه الصفحة مرجعهم البصري الثابت." if ar else
-                          "Three children and an archaeologist solve real puzzles at Sudan's historic sites. This page is their fixed visual reference.",
-                          [("#studio", "ابدأ بالبرومبتات" if ar else "Create with the prompts"), ("#characters", "تعرّف على الأبطال" if ar else "Meet the heroes")],
-                          u["illustration"], lang, "مرجع المسلسل" if ar else "The series reference"))
-    out.append("    <main>\n")
-    cards = '        <div class="cast">\n'
-    for cid, en, arn, age_en, age_ar, d_en, d_ar, colours in CHARACTERS:
-        swatches = "".join(f'<span style="background:{c}" title="{c}"></span>' for c in colours)
-        cards += f"""          <article class="card">
-            <h3>{escape(arn if ar else en)}</h3>
-            <p class="age">{escape(age_ar if ar else age_en)}</p>
-            <p>{escape(d_ar if ar else d_en)}</p>
-            <p class="swatches" aria-label="{'الألوان الثابتة' if ar else 'Fixed colours'}">{swatches}</p>
-          </article>
-"""
-    cards += "        </div>\n"
-    out.append(section("characters", "الشخصيات" if ar else "The Characters", cards,
-                       "تصاميم ثابتة لا تتغير من حلقة إلى حلقة، حتى يُعرف كل طفل فوراً في أي لقطة. المرجع: دليل إنتاج المسلسل، الإصدار 2.0." if ar else
-                       "Fixed designs that never change between episodes, so each child is known at once in any shot. Source: the series production bible, version 2.0."))
-    rows = '        <ol class="places">\n'
-    for ep, en, arn, n_en, n_ar, page in PLACES:
-        more = f' <a href="{page}">{"صفحة المملكة في الأطلس" if ar else "Its kingdom in the Atlas"}</a>' if page else ""
-        rows += f'          <li><span class="ep">{"الحلقة" if ar else "Episode"} {ep}</span><strong>{escape(arn if ar else en)}</strong><span>{escape(n_ar if ar else n_en)}{more}</span></li>\n'
-    rows += "        </ol>\n"
-    out.append(section("places", "الأماكن" if ar else "The Places", rows,
-                       "كل حلقة في موقع حقيقي. الخلفيات تلتزم بالتفاصيل الأثرية، فيمكن إيقاف أي لقطة وتعلّم شيء منها." if ar else
-                       "Every episode is set at a real site. Backgrounds keep to the archaeological detail, so any frame can be paused and learnt from."))
-    style = f"""        <div class="facets">
-          <article><h3>{'الخط' if ar else 'Outline'}</h3><p>{'خط خارجي سميك أسود دافئ للشخصيات، أسمك للقريب وأرفع للبعيد، وبلا خطوط في الخلفيات البعيدة.' if ar else 'Bold warm-black outlines on the characters, thicker near and thinner far, none on distant backgrounds.'}</p></article>
-          <article><h3>{'الظل' if ar else 'Shading'}</h3><p>{'ثلاث درجات فقط: ضوء كامل وظل متوسط وظل عميق، مع إضاءة حافية ذهبية ثابتة في المشاهد الخارجية.' if ar else 'Three tones only: full light, mid shadow, deep shadow, with a constant golden rim light outdoors.'}</p></article>
-          <article><h3>{'الخلفيات' if ar else 'Backgrounds'}</h3><p>{'مرسومة رقمياً بأسلوب المائية الجافة والغواش، في ثلاث طبقات عمق: مقدمة ووسط وخلفية.' if ar else 'Digitally hand-painted in dry watercolour and gouache, in three depth layers: fore, mid and background.'}</p></article>
-          <article><h3>{'الألوان' if ar else 'Colour'}</h3><p>{'ذهبي الرمل #D4A840 في كل حلقة، ولون إضافي لكل حلقة: أزرق البحر في سواكن وأخضر الدندر.' if ar else 'Sand gold #D4A840 in every episode, plus one colour per episode: sea blue at Suakin, green at Dinder.'}</p></article>
-        </div>
-        <textarea id="style-lock" rows="6" readonly dir="ltr" lang="en" aria-label="{'قفل الأسلوب' if ar else 'Style lock'}">{escape(STYLE_LOCK)}</textarea>
-        <div class="actions"><button type="button" class="button ghost" data-copy="#style-lock">{'انسخ قفل الأسلوب' if ar else 'Copy the style lock'}</button></div>
-"""
-    out.append(section("style", "أسلوب الظل النوبي" if ar else "The Nubian Shadow Style", style,
-                       "شخصيات ثلاثية الأبعاد بتظليل مسطّح فوق خلفيات مرسومة يدوياً، مستوحاة من الفن النوبي والسوداني: الأنماط الهندسية وألوان الخزف المروي." if ar else
-                       "Cel-shaded 3D characters over hand-painted backgrounds, drawing on Nubian and Sudanese art: geometric patterns and the colours of Meroitic pottery."))
-    out.append(studio(lang, "heroes", "اختر الشخصية والمكان، انسخ البرومبت، والصقه في أي أداة توليد. كل برومبت يحمل الأسلوب والألوان الثابتة." if ar else
-                      "Choose a character and a place. Copy the prompt. Paste it into any generator. Every prompt carries the fixed style and colours."))
-    out.append(sources(lang, [
-        "تصاميم الشخصيات والحلقات وأسلوب الظل النوبي من دليل إنتاج رحلة أبطال كوش، الإصدار 2.0." if ar else
-        "Character designs, episodes and the Nubian Shadow style come from the Kush Heroes Journey production bible, version 2.0.",
-        "!" + ("حقائق المواقع في صفحات " if ar else "Facts about the sites are on the ") + f'<a href="napata.html">{u["napata"]}</a>' + (" و" if ar else " and ") + f'<a href="meroe.html">{u["meroe"]}</a>' + (" بمصادرها." if ar else " pages, with their sources."),
-        "الشخصيات خيالية. لا تستخدم صور أطفال حقيقيين مرجعاً للتوليد." if ar else "The characters are fictional. Do not use photos of real children as generation references.",
-    ]))
-    out.append("    </main>\n")
-    out.append(footer(lang, scripts=("atlas.js", "data/heroes.js", "studio.js")))
     return "".join(out)
 
 
@@ -832,7 +695,7 @@ def page_index(lang):
     desc = ("دليل بصري مجاني للسودان القديم مع برومبتات مبنية على التاريخ لصور وفيديو الذكاء الاصطناعي: كرمة ونبتة ومروي." if ar else
             "A free visual guide to ancient Sudan with historically grounded prompts for AI images and video: Kerma, Napata and Meroe.")
     links = [("#about", "عن الأطلس" if ar else "About"), ("#kingdoms", u["chapters"]),
-             ("#series", u["heroes"]), ("#how", "طريقة الاستخدام" if ar else "How it works")]
+             ("#how", "طريقة الاستخدام" if ar else "How it works")]
     out = [head(lang, "index", title, desc), nav(lang, "index", links)]
     out.append(f"""    <div id="top" class="hero">
       <img class="fallback" src="{root}images/hero.jpg" alt="" />
@@ -864,12 +727,6 @@ def page_index(lang):
     out.append(section("kingdoms", u["chapters"], f'        <div class="posters">\n{cards}        </div>\n',
                        "ثلاث ممالك متتالية على النيل نفسه. لكل مملكة حقائقها ومصادرها واستوديو برومبت خاص بها." if ar else
                        "Three kingdoms in turn on the same river. Each has its facts, its sources and its own Prompt Studio."))
-    out.append(f"""      <section id="series" class="band">
-        <h2>{escape(u['heroes'])}</h2>
-        <p class="statement">{escape('الأطلس هو أيضاً المرجع البصري لمسلسل رحلة أبطال كوش: ياسين وميرا وزياد، وأماكن حلقاتهم الخمس، وأسلوب الظل النوبي.' if ar else 'The Atlas is also the visual reference for the animated series Kush Heroes Journey: Yaseen, Mira and Ziad, the places of their five episodes, and the Nubian Shadow style.')}</p>
-        <p class="cta center"><a class="button" href="heroes.html">{'افتح مرجع المسلسل' if ar else 'Open the series reference'}</a></p>
-      </section>
-""")
     steps = [("اختر مشهداً" if ar else "Choose a scene", "الموضوع والأسلوب والزاوية والإضاءة. صورة أو فيديو." if ar else "Pick a subject, a style, a view and the light. Image or video."),
              ("انسخ البرومبت" if ar else "Copy the prompt", "زر واحد ينسخه مع قائمة ما يجب ألا تحتويه الصورة." if ar else "One button copies it, with the list of things the picture must not contain."),
              ("الصق وولّد" if ar else "Paste and create", "استخدمه في أي أداة صور أو فيديو. Gemini وCopilot مجانيان." if ar else "Use it in the image or video tool you like. Gemini and Copilot are free.")]
@@ -925,20 +782,13 @@ CINEMA = {
     "m-iron": ("Meroe · 1st century BCE", "مروي · القرن الأول ق.م", "The iron of Meroe", "حديد مروي",
                "Heaps of slag around the city still mark where Meroe smelted its iron.",
                "ما زالت تلال الخبث حول المدينة تدل على المكان الذي صهرت فيه مروي حديدها."),
-    "h-suakin": ("Suakin · today", "سواكن · اليوم", "Suakin", "سواكن",
-                 "Coral-stone houses on the Red Sea, the setting of episode 3.",
-                 "بيوت من حجر المرجان على البحر الأحمر، مكان الحلقة الثالثة."),
-    "h-dinder": ("Dinder · today", "الدندر · اليوم", "Dinder National Park", "محمية الدندر",
-                 "Water holes, acacia and antelope, the setting of episode 5.",
-                 "برك الماء والأكاسيا والظباء، مكان الحلقة الخامسة."),
 }
 # page: (hero still or None to keep the page's own hero picture, [(shot, before section id)])
 SHOTS = {
-    "index": (None, [("k-deffufa", "kingdoms"), ("n-barkal", "kingdoms"), ("m-pyramids", "kingdoms"), ("h-suakin", "series")]),
+    "index": (None, [("k-deffufa", "kingdoms"), ("n-barkal", "kingdoms"), ("m-pyramids", "kingdoms")]),
     "kerma": (None, [("k-deffufa", "archer"), ("k-potter", "artifacts")]),
-    "napata": ("n-barkal", [("n-king", "figure"), ("n-procession", "studio"), ("n-pyramids", "series")]),
-    "meroe": ("m-pyramids", [("m-kandake", "figure"), ("m-lion", "studio"), ("m-iron", "series")]),
-    "heroes": ("m-pyramids", [("n-barkal", "places"), ("h-suakin", "style"), ("h-dinder", "studio")]),
+    "napata": ("n-barkal", [("n-king", "figure"), ("n-procession", "studio"), ("n-pyramids", "sources")]),
+    "meroe": ("m-pyramids", [("m-kandake", "figure"), ("m-lion", "studio"), ("m-iron", "sources")]),
 }
 AI_LABEL = {"en": "AI-generated reconstruction", "ar": "إعادة بناء مولّدة بالذكاء الاصطناعي"}
 
@@ -1008,7 +858,7 @@ def to_cinema(lang, page, html):
 
 
 BUILDERS = {"index": page_index, "kerma": page_kerma, "napata": lambda l: page_kingdom(l, "napata"),
-            "meroe": lambda l: page_kingdom(l, "meroe"), "heroes": page_heroes}
+            "meroe": lambda l: page_kingdom(l, "meroe")}
 
 
 def main():

@@ -3,7 +3,7 @@
 The pages are generated. Edit `tools/build.py` (page text, English and Arabic) or `js/data/*.js`
 (Prompt Studio options), then run:
 
-    python3 tools/build.py      # writes index, kerma, napata, meroe, heroes and ar/ copies
+    python3 tools/build.py      # writes index, kerma, napata, meroe and ar/ copies
     npm install jsdom && node tools/test-site.js   # checks every studio, prompt, link and copy button
 
 - `js/atlas.js` is the prompt engine, `js/studio.js` builds the chips and copy buttons.
