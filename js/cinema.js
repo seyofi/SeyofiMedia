@@ -4,15 +4,24 @@
 (() => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const shots = [...document.querySelectorAll(".shot")];
+  const chapters = [...document.querySelectorAll(".chapter")];
+  const beats = document.querySelectorAll(".beat");
   const hero = document.querySelector(".hero .still");
   for (const img of document.querySelectorAll(".shot img, .hero .still")) {
     const ready = () => img.classList.add("loaded");
     if (img.complete && img.naturalWidth) ready();
     else img.addEventListener("load", ready, { once: true });
   }
-  if (reduced) {
+  if (reduced || !("IntersectionObserver" in window)) {
     shots.forEach((s) => s.classList.add("still-mode"));
-    return;
+    document.documentElement.classList.add("no-motion");
+    if (reduced) return;
+  } else {
+    const seen = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.classList.toggle("in", e.isIntersecting)),
+      { threshold: 0.35 }
+    );
+    beats.forEach((b) => seen.observe(b));
   }
   const clamp = (v) => Math.min(1, Math.max(0, v));
   let ticking = false;
@@ -22,6 +31,11 @@
     if (hero) {
       const p = clamp(scrollY / h);
       hero.style.transform = `scale(${1.06 + p * 0.1}) translateY(${p * 6}%)`;
+    }
+    for (const c of chapters) {
+      const box = c.getBoundingClientRect();
+      if (box.bottom < -h || box.top > h * 2) continue;
+      c.style.setProperty("--p", clamp(-box.top / Math.max(1, box.height - h)).toFixed(4));
     }
     for (const s of shots) {
       const box = s.getBoundingClientRect();

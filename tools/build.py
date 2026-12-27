@@ -8,10 +8,12 @@ the same four pages under ar/. Edit the content here, never the generated HTML.
 from html import escape
 from pathlib import Path
 
+from story import STORIES
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://seyofi.github.io/SeyofiMedia/"
 PAGES = ["index", "kerma", "napata", "meroe"]
-VERSION = "10"  # bump to make browsers fetch the new CSS and scripts
+VERSION = "11"  # bump to make browsers fetch the new CSS and scripts
 SCENES = {"index": "journey", "kerma": "kerma", "napata": "napata", "meroe": "meroe"}
 
 ICON = (
@@ -805,9 +807,9 @@ CINEMA = {
 # page: (hero still or None to keep the page's own hero picture, [(shot, before section id)])
 SHOTS = {
     "index": (None, [("k-deffufa", "kingdoms"), ("n-barkal", "kingdoms"), ("m-pyramids", "kingdoms")]),
-    "kerma": (None, [("k-deffufa", "archer"), ("k-potter", "artifacts")]),
-    "napata": ("n-barkal", [("n-king", "figure"), ("n-procession", "creators"), ("n-pyramids", "sources")]),
-    "meroe": ("m-pyramids", [("m-kandake", "figure"), ("m-lion", "creators"), ("m-iron", "sources")]),
+    "kerma": (None, []),
+    "napata": ("n-barkal", []),
+    "meroe": ("m-pyramids", []),
 }
 AI_LABEL = {"en": "AI-generated reconstruction", "ar": "إعادة بناء مولّدة بالذكاء الاصطناعي"}
 
@@ -837,6 +839,42 @@ def shot(lang, key):
       </div>
     </div>
 """
+
+
+def story(lang, page):
+    ar = lang == "ar"
+    root = "../" if ar else ""
+    cfg = STORIES[page]
+    src_word = "المصدر" if ar else "Source"
+    out = [f'    <div id="story" class="story" aria-label="{escape(cfg["title"][0 if ar else 1])}">\n']
+    for image, beats in cfg["chapters"]:
+        out.append(f"""      <div class="chapter">
+        <div class="chapter-frame">
+          <img src="{root}images/{image}" alt="" loading="lazy" decoding="async" />
+          <p class="credit">{escape(AI_LABEL[lang])}</p>
+        </div>
+        <div class="beats">
+""")
+        for a_when, a_title, a_text, e_when, e_title, e_text, url, label in beats:
+            when, title, text = (a_when, a_title, a_text) if ar else (e_when, e_title, e_text)
+            out.append(f"""          <article class="beat"><div class="beat-card">
+            <p class="eyebrow">{escape(when)}</p>
+            <h3>{escape(title)}</h3>
+            <p>{escape(text)}</p>
+            <p class="src">{src_word}: {link(url, label)}</p>
+          </div></article>
+""")
+        out.append("        </div>\n      </div>\n")
+    href, a_t, a_x, e_t, e_x, a_btn, e_btn = cfg["next"]
+    t_, x_, b_ = (a_t, a_x, a_btn) if ar else (e_t, e_x, e_btn)
+    out.append(f"""      <div class="story-next">
+        <p class="story-next-title">{escape(t_)}</p>
+        <p class="story-next-line">{escape(x_)}</p>
+        <p class="cta center"><a class="button" href="{href}">{escape(b_)}</a></p>
+      </div>
+    </div>
+""")
+    return "".join(out)
 
 
 def to_cinema(lang, page, html):
@@ -869,6 +907,8 @@ def to_cinema(lang, page, html):
          "المشاهد بملء الشاشة في هذه الصفحة إعادة بناء مولّدة بالذكاء الاصطناعي (Seedream 5.5). الصور المولّدة خيال وليست دليلاً."),
     ):
         html = html.replace(a, b)
+    if page in STORIES:
+        html = html.replace('    <main>\n', '    <main>\n' + story(lang, page), 1)
     for key, before in shots:
         if still(key):
             marker = f'      <section id="{before}"'

@@ -1446,3 +1446,142 @@ main > section.creators .statement {
   margin-inline: auto;
   font-size: 1.05rem;
 }
+
+/* ---------- The story: each still holds while its beats scroll over it */
+main > .story {
+  position: relative;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
+
+.chapter {
+  position: relative;
+}
+
+.chapter-frame {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+}
+
+.chapter-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(calc(1.14 - var(--p, 0) * 0.12));
+  transform-origin: 50% 55%;
+  will-change: transform;
+}
+
+.chapter-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(#000 0 6vh, transparent 6vh calc(100% - 6vh), #000 calc(100% - 6vh)),
+    radial-gradient(ellipse at 50% 55%, transparent 40%, rgb(0 0 0 / 60%) 100%);
+}
+
+.chapter-frame .credit {
+  position: absolute;
+  inset-inline-end: 1.25rem;
+  bottom: calc(6vh + 0.75rem);
+  z-index: 2;
+  margin: 0;
+  opacity: 0.7;
+}
+
+.beats {
+  position: relative;
+  z-index: 2;
+  margin-top: -100vh;
+}
+
+.beat {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  padding-inline: clamp(1.25rem, 7vw, 7rem);
+}
+
+.beat:nth-child(even) {
+  justify-content: flex-end;
+}
+
+.beat:last-child {
+  min-height: 120vh;
+}
+
+.beat-card {
+  max-width: 31rem;
+  padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2.2rem);
+  border: 1px solid var(--line);
+  background: rgb(8 6 4 / 66%);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 30px 70px rgb(0 0 0 / 45%);
+  opacity: 0;
+  transform: translateY(2.5rem);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.beat.in .beat-card,
+.no-motion .beat-card {
+  opacity: 1;
+  transform: none;
+}
+
+.beat-card h3 {
+  margin: 0.2rem 0 0.7rem;
+  color: var(--bright);
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+  line-height: 1.2;
+}
+
+.beat-card p {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+  line-height: 1.75;
+}
+
+.beat-card .src {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.story-next {
+  display: grid;
+  place-items: center;
+  min-height: 85vh;
+  padding: 4rem 1.5rem;
+  text-align: center;
+  background: linear-gradient(#000, #060504 40%);
+}
+
+.story-next-title {
+  margin: 0;
+  color: var(--bright);
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  line-height: 1.2;
+}
+
+.story-next-line {
+  max-width: 36rem;
+  margin: 1rem auto 1.5rem;
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .beat,
+  .beat:nth-child(even) {
+    justify-content: center;
+  }
+}
