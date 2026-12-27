@@ -13,7 +13,7 @@ from read import PIECES, W as READ_SOURCES, STORY_NOTE
 from eras import ERAS
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://seyofi.github.io/SeyofiMedia/"
+SITE = "https://seyofi.github.io/kush-atlas/"
 PAGES = ["index", "kerma", "napata", "meroe", "nubia", "funj"]
 VERSION = "19"  # bump to make browsers fetch the new CSS and scripts
 SCENES = {"index": "journey", "kerma": "kerma", "napata": "napata", "meroe": "meroe", "nubia": "nubia", "funj": "funj"}
@@ -115,7 +115,7 @@ UI = {
     },
 }
 
-ISSUES = "https://github.com/seyofi/SeyofiMedia/issues"
+ISSUES = "https://github.com/seyofi/kush-atlas/issues"
 # Cloudflare Web Analytics token for seyofi.github.io (free, no cookies). Empty = no counter.
 CF_BEACON = ""
 PUBLISHED = "2026-12-27"
