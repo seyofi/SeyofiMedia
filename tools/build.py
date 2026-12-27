@@ -728,8 +728,8 @@ def page_index(lang):
 """)
     kingdoms = [
         ("kerma.html", f'<img src="{root}images/city.jpg" alt="" loading="lazy" />', u["kerma"], "2500 – 1500 ق.م · الدفوفة والرماة" if ar else "2500 – 1500 BCE · The Deffufa and the archers"),
-        ("napata.html", SVG_BARKAL.format(label=""), u["napata"], "900 – 270 ق.م · جبل البركل وملوك مصر" if ar else "900 – 270 BCE · Jebel Barkal and the kings of Egypt"),
-        ("meroe.html", SVG_MEROE.format(label=""), u["meroe"], "270 ق.م – 350 م · الأهرامات والكنداكات" if ar else "270 BCE – 350 CE · Pyramids and queens"),
+        ("napata.html", f'<img src="{root}images/cinema/n-barkal.jpg" alt="" loading="lazy" />', u["napata"], "900 – 270 ق.م · جبل البركل وملوك مصر" if ar else "900 – 270 BCE · Jebel Barkal and the kings of Egypt"),
+        ("meroe.html", f'<img src="{root}images/cinema/m-pyramids.jpg" alt="" loading="lazy" />', u["meroe"], "270 ق.م – 350 م · الأهرامات والكنداكات" if ar else "270 BCE – 350 CE · Pyramids and queens"),
     ]
     cards = "".join(f'          <a class="poster" href="{h}">{img}<span><strong>{escape(name)}</strong>{escape(note)}</span></a>\n' for h, img, name, note in kingdoms)
     out.append(section("kingdoms", u["chapters"], f'        <div class="posters">\n{cards}        </div>\n',
