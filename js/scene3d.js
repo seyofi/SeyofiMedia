@@ -48,13 +48,39 @@ function start() {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !small, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.25 : 1.6));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = !small;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, 1, 4000);
-  scene.fog = new THREE.Fog(0x1b120a, 260, 1300);
+  scene.fog = new THREE.Fog(0xe8a35a, 320, 1600);
+
+  // Sky dome: a gradient from zenith to horizon with a soft sun glow.
+  const skyUniforms = {
+    top: { value: new THREE.Color(0x1c2a44) },
+    horizon: { value: new THREE.Color(0xe8a35a) },
+    sunDir: { value: new THREE.Vector3(0.5, 0.4, 0.75).normalize() },
+    sunColor: { value: new THREE.Color(0xfff0c8) }
+  };
+  const skyDome = new THREE.Mesh(
+    new THREE.SphereGeometry(3000, 32, 16),
+    new THREE.ShaderMaterial({
+      uniforms: skyUniforms,
+      side: THREE.BackSide,
+      depthWrite: false,
+      fog: false,
+      vertexShader: "varying vec3 vDir; void main() { vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+      fragmentShader:
+        "uniform vec3 top; uniform vec3 horizon; uniform vec3 sunDir; uniform vec3 sunColor; varying vec3 vDir;" +
+        "void main() { float h = clamp(vDir.y * 1.6, 0.0, 1.0); vec3 c = mix(horizon, top, pow(h, 0.7));" +
+        "float s = max(dot(normalize(vDir), sunDir), 0.0); c += sunColor * (pow(s, 600.0) * 1.2 + pow(s, 12.0) * 0.35);" +
+        "gl_FragColor = vec4(c, 1.0); }"
+    })
+  );
+  scene.add(skyDome);
 
   // Toon shading with three steps, the Nubian Shadow look: full light, mid shadow, deep shadow.
-  const steps = new Uint8Array([70, 150, 255]);
+  const steps = new Uint8Array([80, 165, 255]);
   const ramp = new THREE.DataTexture(steps, steps.length, 1, THREE.RedFormat);
   ramp.minFilter = ramp.magFilter = THREE.NearestFilter;
   ramp.needsUpdate = true;
@@ -65,16 +91,23 @@ function start() {
   function outlined(geometry, material, scale = 1.04) {
     const group = new THREE.Group();
     const mesh = new THREE.Mesh(geometry, material);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
     const hull = new THREE.Mesh(geometry, ink);
     hull.scale.setScalar(scale);
     group.add(hull, mesh);
     return group;
   }
 
-  const hemi = new THREE.HemisphereLight(0xffe2b0, 0x3a2410, 1.1);
-  const sun = new THREE.DirectionalLight(0xffd59a, 2.4);
-  sun.position.set(-300, 260, 200);
-  scene.add(hemi, sun);
+  const hemi = new THREE.HemisphereLight(0xffe2b0, 0x5a3418, 0.9);
+  const rim = new THREE.DirectionalLight(0xff9a50, 0.9);
+  rim.position.set(-400, 120, -500);
+  const sun = new THREE.DirectionalLight(0xffd59a, 2.6);
+  sun.castShadow = !small;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -260, right: 260, top: 260, bottom: -260, near: 1, far: 1200 });
+  sun.shadow.bias = -0.0015;
+  scene.add(hemi, sun, sun.target, rim);
 
   // Ground: low dunes, flattened by the river and at each site.
   const sites = { kerma: new THREE.Vector3(0, 0, 0), napata: new THREE.Vector3(90, 0, -330), meroe: new THREE.Vector3(-30, 0, -700) };
@@ -97,7 +130,7 @@ function start() {
     const x = pos.getX(i);
     const z = pos.getZ(i) - 400;
     pos.setZ(i, z);
-    let y = Math.sin(x * 0.012) * 6 + Math.sin(z * 0.009 + 1.3) * 7 + Math.sin((x + z) * 0.03) * 2;
+    let y = Math.sin(x * 0.012) * 9 + Math.sin(z * 0.009 + 1.3) * 10 + Math.sin((x + z) * 0.03) * 3 + Math.sin(x * 0.05 - z * 0.02) * 1.5;
     const r = distToRiver(x, z);
     y *= THREE.MathUtils.smoothstep(r, 25, 110);
     y -= THREE.MathUtils.smoothstep(40 - r, 0, 25) * 3;
@@ -108,7 +141,9 @@ function start() {
     pos.setY(i, y);
   }
   ground.computeVertexNormals();
-  scene.add(new THREE.Mesh(ground, toon(0xc48a4a)));
+  const sand = new THREE.Mesh(ground, toon(0xd9a066));
+  sand.receiveShadow = true;
+  scene.add(sand);
 
   // The Nile and its green banks.
   const ribbon = (width, y, color) => {
@@ -127,10 +162,14 @@ function start() {
     g.setAttribute("position", new THREE.Float32BufferAttribute(verts, 3));
     g.setIndex(idx);
     g.computeVertexNormals();
-    return new THREE.Mesh(g, color);
+    const strip = new THREE.Mesh(g, color);
+    strip.receiveShadow = true;
+    return strip;
   };
-  scene.add(ribbon(90, -1.2, toon(0x5e7a34)));
-  const water = new THREE.MeshToonMaterial({ color: 0x3f7f96, gradientMap: ramp, transparent: true, opacity: 0.92 });
+  const banks = toon(0x6f8a3a);
+  banks.side = THREE.DoubleSide;
+  scene.add(ribbon(90, -1.2, banks));
+  const water = new THREE.MeshToonMaterial({ color: 0x2f86a6, gradientMap: ramp, side: THREE.DoubleSide });
   scene.add(ribbon(34, -0.6, water));
 
   // Palms along the banks.
@@ -166,7 +205,7 @@ function start() {
     }
   }
   deff.computeVertexNormals();
-  const deffufa = outlined(deff, toon(0x9c5c32), 1.03);
+  const deffufa = outlined(deff, toon(0xb86e3c), 1.03);
   deffufa.position.y = 9;
   kerma.add(deffufa);
   const mud = toon(0xa86b3c);
@@ -212,10 +251,10 @@ function start() {
     }
   }
   mesaGeo.computeVertexNormals();
-  const sandstone = toon(0x8f5a2e);
+  const sandstone = toon(0xb3743f);
   napata.add(outlined(mesaGeo, sandstone, 1.015));
   const pin = new THREE.CylinderGeometry(3.2, 6.5, 70, 6);
-  const pinnacle = outlined(pin, toon(0x7a4a24), 1.05);
+  const pinnacle = outlined(pin, toon(0xa8693a), 1.05);
   pinnacle.position.set(66, 35, 8);
   napata.add(pinnacle);
   const templeMat = toon(0xd2a46a);
@@ -240,7 +279,7 @@ function start() {
   scene.add(napata);
 
   // A steep Kushite pyramid with its offering chapel on the east side.
-  const pyrMat = toon(0xb0763e);
+  const pyrMat = toon(0xc98a4e);
   function pyramid(size) {
     const g = new THREE.Group();
     const geo = new THREE.ConeGeometry(size, size * 2, 4, 1);
@@ -314,16 +353,16 @@ function start() {
   const K = sites.kerma;
   const N = sites.napata;
   const M = sites.meroe;
-  const dusk = 0x1b120a;
-  const gold = 0x6b3c14;
-  const sunset = 0x5a2a12;
-  const dawn = 0x2a1c12;
+  const dawn = { top: 0x1c2a44, horizon: 0xe8a35a };
+  const gold = { top: 0x3f6390, horizon: 0xf2c886 };
+  const sunset = { top: 0x2c2040, horizon: 0xf0843c };
+  const dusk = { top: 0x0d0b18, horizon: 0x9a4426 };
   const routes = {
     journey: [
       { p: v(140, 120, 220), l: K, sky: dawn },
       { p: v(70, 34, 80), l: K, sky: gold },
       { p: v(220, 70, -170), l: N, sky: gold },
-      { p: v(160, 26, -230), l: v(N.x, 30, N.z), sky: sunset },
+      { p: v(250, 34, -290), l: v(N.x, 30, N.z), sky: sunset },
       { p: v(60, 60, -560), l: M, sky: sunset },
       { p: v(10, 22, -620), l: v(M.x, 8, M.z), sky: dusk },
       { p: v(-30, 220, -480), l: M, sky: dusk }
@@ -360,8 +399,7 @@ function start() {
   const route = routes[body.dataset.scene] ?? routes.journey;
   const pathPos = new THREE.CatmullRomCurve3(route.map((k) => k.p), false, "centripetal");
   const pathLook = new THREE.CatmullRomCurve3(route.map((k) => k.l.clone()), false, "centripetal");
-  const skies = route.map((k) => new THREE.Color(k.sky));
-  const sky = new THREE.Color();
+  const skies = route.map((k) => ({ top: new THREE.Color(k.sky.top), horizon: new THREE.Color(k.sky.horizon) }));
 
   let target = 0;
   let progress = 0;
@@ -409,15 +447,26 @@ function start() {
     pathLook.getPoint(t, look);
     camera.position.x += pointer.x * 8;
     camera.position.y += -pointer.y * 4 + Math.sin(time * 0.4) * 0.6;
+    camera.position.y = Math.max(camera.position.y, 14);
     camera.lookAt(look);
+    skyDome.position.copy(camera.position);
 
     const seg = t * (skies.length - 1);
     const i = Math.floor(seg);
-    sky.copy(skies[i]).lerp(skies[Math.min(i + 1, skies.length - 1)], seg - i);
-    scene.background = sky;
-    scene.fog.color.copy(sky);
-    sun.intensity = 2.6 - t * 0.9;
-    sun.color.setHSL(0.09 - t * 0.04, 0.8, 0.68);
+    const a = skies[i];
+    const b = skies[Math.min(i + 1, skies.length - 1)];
+    skyUniforms.top.value.copy(a.top).lerp(b.top, seg - i);
+    skyUniforms.horizon.value.copy(a.horizon).lerp(b.horizon, seg - i);
+    scene.fog.color.copy(skyUniforms.horizon.value);
+    hemi.color.copy(skyUniforms.horizon.value).lerp(new THREE.Color(0xffffff), 0.4);
+
+    // The sun sinks as the journey goes on, and its shadows follow the place in view.
+    const elevation = THREE.MathUtils.lerp(0.55, 0.08, t);
+    skyUniforms.sunDir.value.set(0.5, elevation, 0.75).normalize();
+    sun.position.copy(look).addScaledVector(skyUniforms.sunDir.value, 500);
+    sun.target.position.copy(look);
+    sun.intensity = 2.3 - t * 0.9;
+    sun.color.setHSL(0.1 - t * 0.05, 0.85, 0.7);
 
     motes.rotation.y = time * 0.005;
     if (heroes.visible) {
