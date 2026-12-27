@@ -18,7 +18,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0806'/%3E%3Cpath d='M7 25l2-14h14l2 14z' fill='%23d4a54a'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" />
-    <link rel="stylesheet" href="../styles.css?v=11" />
+    <link rel="stylesheet" href="../styles.css?v=12" />
   </head>
   <body class="cinema" data-scene="napata">
     <div class="progress" aria-hidden="true"><span></span></div>
@@ -49,19 +49,20 @@
     <dl class="facts"><div><dt>الحقبة</dt><dd>نحو 900 – 270 ق.م</dd></div><div><dt>الأرض</dt><dd>شمال السودان</dd></div><div><dt>المركز</dt><dd>نبتة، جبل البركل</dd></div><div><dt>اشتهرت بـ</dt><dd>ملوك حكموا مصر</dd></div></dl>
     <main>
     <div id="story" class="story" aria-label="قصة نبتة">
+      <p class="era" aria-hidden="true"><span class="era-when"></span><span class="era-bar"><i></i></span></p>
       <div class="chapter">
         <div class="chapter-frame">
           <img src="../images/cinema/n-barkal.jpg" alt="" loading="lazy" decoding="async" />
           <p class="credit">إعادة بناء مولّدة بالذكاء الاصطناعي</p>
         </div>
         <div class="beats">
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="نحو 860 ق.م"><div class="beat-card">
             <p class="eyebrow">نحو 860 ق.م</p>
             <h3>قبور على تلّ الكرو</h3>
             <p>في الكرو، قرب جبل البركل، بدأت أسرة جديدة تدفن زعماءها تحت تلال من الحصى. منها سيخرج ملوك مصر.</p>
             <p class="src">المصدر: <a href="https://en.wikipedia.org/wiki/El-Kurru" rel="noopener noreferrer" target="_blank">El-Kurru</a></p>
           </div></article>
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="الجبل المقدس"><div class="beat-card">
             <p class="eyebrow">الجبل المقدس</p>
             <h3>بيت آمون</h3>
             <p>كان جبل البركل مقدساً منذ نحو 1500 ق.م، وعند سفحه معبد آمون الذي يذهب إليه ملوك كوش ليُثبَّتوا حكاماً.</p>
@@ -75,19 +76,19 @@
           <p class="credit">إعادة بناء مولّدة بالذكاء الاصطناعي</p>
         </div>
         <div class="beats">
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="نحو 744 ق.م"><div class="beat-card">
             <p class="eyebrow">نحو 744 ق.م</p>
             <h3>الجنوب يغزو الشمال</h3>
             <p>زحف الملك بعانخي شمالاً وأخضع مصر. صار ملوك نبتة فراعنة، الأسرة الخامسة والعشرين.</p>
             <p class="src">المصدر: <a href="https://en.wikipedia.org/wiki/Twenty-fifth_Dynasty_of_Egypt" rel="noopener noreferrer" target="_blank">25th Dynasty</a></p>
           </div></article>
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="690 – 664 ق.م"><div class="beat-card">
             <p class="eyebrow">690 – 664 ق.م</p>
             <h3>طهارقا</h3>
             <p>تُوّج طهارقا في منف عام 690 ق.م، وكان جيشه قد خرج لنجدة القدس عام 701 ق.م، وبنى أكبر هرم في بلاد النوبة.</p>
             <p class="src">المصدر: <a href="https://en.wikipedia.org/wiki/Twenty-fifth_Dynasty_of_Egypt" rel="noopener noreferrer" target="_blank">25th Dynasty</a></p>
           </div></article>
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="671 – 663 ق.م"><div class="beat-card">
             <p class="eyebrow">671 – 663 ق.م</p>
             <h3>الآشوريون</h3>
             <p>غزا الآشوريون مصر، فاستولوا على منف عام 671 ق.م ونهبوا طيبة عام 663 ق.م.</p>
@@ -101,13 +102,13 @@
           <p class="credit">إعادة بناء مولّدة بالذكاء الاصطناعي</p>
         </div>
         <div class="beats">
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="الخيول"><div class="beat-card">
             <p class="eyebrow">الخيول</p>
             <h3>دُفنت واقفة</h3>
             <p>في الكرو 24 قبراً لخيول الملوك، دُفنت واقفة بعدّتها، في أربعة صفوف لأربعة ملوك.</p>
             <p class="src">المصدر: <a href="https://en.wikipedia.org/wiki/El-Kurru" rel="noopener noreferrer" target="_blank">El-Kurru</a></p>
           </div></article>
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="656 ق.م"><div class="beat-card">
             <p class="eyebrow">656 ق.م</p>
             <h3>العودة إلى كوش</h3>
             <p>في 656 ق.م انتهى حكم كوش لمصر العليا. عاد الملوك إلى نبتة وحكموا منها حتى نحو 590 ق.م.</p>
@@ -230,10 +231,10 @@
         © 2026 Seyofi Intelligent Core. جميع الحقوق محفوظة.
       </p>
     </footer>
-    <script src="../js/atlas.js?v=11"></script>
-    <script src="../js/data/napata.js?v=11"></script>
-    <script src="../js/studio.js?v=11"></script>
-    <script src="../js/motion.js?v=11"></script>
-    <script src="../js/cinema.js?v=11"></script>
+    <script src="../js/atlas.js?v=12"></script>
+    <script src="../js/data/napata.js?v=12"></script>
+    <script src="../js/studio.js?v=12"></script>
+    <script src="../js/motion.js?v=12"></script>
+    <script src="../js/cinema.js?v=12"></script>
   </body>
 </html>

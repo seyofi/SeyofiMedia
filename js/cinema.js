@@ -17,11 +17,29 @@
     document.documentElement.classList.add("no-motion");
     if (reduced) return;
   } else {
+    const era = document.querySelector(".era");
+    const eraWhen = era && era.querySelector(".era-when");
+    const list = [...beats];
     const seen = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.target.classList.toggle("in", e.isIntersecting)),
+      (entries) => {
+        for (const e of entries) {
+          e.target.classList.toggle("in", e.isIntersecting);
+          if (e.isIntersecting && eraWhen && eraWhen.textContent !== e.target.dataset.when) {
+            era.classList.remove("tick");
+            void era.offsetWidth;
+            eraWhen.textContent = e.target.dataset.when;
+            era.style.setProperty("--n", ((list.indexOf(e.target) + 1) / list.length).toFixed(3));
+            era.classList.add("tick");
+          }
+        }
+      },
       { threshold: 0.35 }
     );
     beats.forEach((b) => seen.observe(b));
+    const story = document.querySelector(".story");
+    if (era && story) {
+      new IntersectionObserver((en) => era.classList.toggle("on", en[0].isIntersecting), { rootMargin: "-40% 0px -40% 0px" }).observe(story);
+    }
   }
   const clamp = (v) => Math.min(1, Math.max(0, v));
   let ticking = false;

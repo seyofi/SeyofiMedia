@@ -18,7 +18,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0806'/%3E%3Cpath d='M7 25l2-14h14l2 14z' fill='%23d4a54a'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" />
-    <link rel="stylesheet" href="styles.css?v=11" />
+    <link rel="stylesheet" href="styles.css?v=12" />
   </head>
   <body class="cinema" data-scene="kerma">
     <div class="progress" aria-hidden="true"><span></span></div>
@@ -53,25 +53,26 @@
     <dl class="facts"><div><dt>Era</dt><dd>2500 – 1500 BCE</dd></div><div><dt>Land</dt><dd>Upper Nubia, Sudan</dd></div><div><dt>Capital</dt><dd>Kerma</dd></div><div><dt>Famed for</dt><dd>Archers and fine pottery</dd></div></dl>
     <main>
     <div id="story" class="story" aria-label="The Story of Kerma">
+      <p class="era" aria-hidden="true"><span class="era-when"></span><span class="era-bar"><i></i></span></p>
       <div class="chapter">
         <div class="chapter-frame">
           <img src="images/cinema/k-deffufa.jpg" alt="" loading="lazy" decoding="async" />
           <p class="credit">AI-generated reconstruction</p>
         </div>
         <div class="beats">
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="c. 2500 BCE"><div class="beat-card">
             <p class="eyebrow">c. 2500 BCE</p>
             <h3>A town by the Third Cataract</h3>
             <p>Near the Third Cataract of the Nile, in what is now northern Sudan, a small town began to grow. It would not stay small for long.</p>
             <p class="src">Source: <a href="https://en.wikipedia.org/wiki/Kerma_Culture" rel="noopener noreferrer" target="_blank">Kerma culture</a></p>
           </div></article>
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="2000 – 1500 BCE"><div class="beat-card">
             <p class="eyebrow">2000 – 1500 BCE</p>
             <h3>Eight times larger</h3>
             <p>In five centuries the town grew from about 3 hectares to about 25.</p>
             <p class="src">Source: <a href="https://en.wikipedia.org/wiki/Kerma_Culture" rel="noopener noreferrer" target="_blank">Kerma culture</a></p>
           </div></article>
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="1750 – 1500 BCE"><div class="beat-card">
             <p class="eyebrow">1750 – 1500 BCE</p>
             <h3>The Deffufa</h3>
             <p>At its heart rose a huge mudbrick temple, the Western Deffufa, with a palace, an audience hall, chapels and houses around it.</p>
@@ -85,13 +86,13 @@
           <p class="credit">AI-generated reconstruction</p>
         </div>
         <div class="beats">
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="The craft"><div class="beat-card">
             <p class="eyebrow">The craft</p>
             <h3>Pottery like no other</h3>
             <p>Kerma made ceramics, faience and copper objects, and worked copper from about 2200 BCE.</p>
             <p class="src">Source: <a href="https://en.wikipedia.org/wiki/Kerma_Culture" rel="noopener noreferrer" target="_blank">Kerma culture</a></p>
           </div></article>
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="The wealth"><div class="beat-card">
             <p class="eyebrow">The wealth</p>
             <h3>Gold and cattle</h3>
             <p>They herded goats, sheep and cattle and processed gold, and Egypt coveted their gold, cattle, ebony and ivory.</p>
@@ -105,7 +106,7 @@
           <p class="credit">AI-generated reconstruction</p>
         </div>
         <div class="beats">
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="Death"><div class="beat-card">
             <p class="eyebrow">Death</p>
             <h3>Thousands of cattle in a king&#x27;s grave</h3>
             <p>The kings of Kerma were buried under great mounds, with thousands of cattle and a large number of human sacrifices.</p>
@@ -119,13 +120,13 @@
           <p class="credit">AI-generated reconstruction</p>
         </div>
         <div class="beats">
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="c. 1575 – 1550 BCE"><div class="beat-card">
             <p class="eyebrow">c. 1575 – 1550 BCE</p>
             <h3>Kerma invades Egypt</h3>
             <p>At its height Kerma allied with the Hyksos and attacked Egypt, and Egyptian royal statues were carried back to Kerma.</p>
             <p class="src">Source: <a href="https://en.wikipedia.org/wiki/Kerma_Culture" rel="noopener noreferrer" target="_blank">Kerma culture</a></p>
           </div></article>
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="c. 1500 BCE"><div class="beat-card">
             <p class="eyebrow">c. 1500 BCE</p>
             <h3>The revenge</h3>
             <p>Pharaoh Thutmose I struck back with campaign after campaign that destroyed Kerma, and Egypt annexed its land.</p>
@@ -284,10 +285,10 @@ Avoid: plastic, rubber, synthetic leather, repeated texture, procedural pattern,
         © 2026 Seyofi Intelligent Core. All rights reserved.<br />Museum photographs: The Metropolitan Museum of Art, public domain.
       </p>
     </footer>
-    <script src="js/atlas.js?v=11"></script>
-    <script src="js/data/kerma.js?v=11"></script>
-    <script src="js/studio.js?v=11"></script>
-    <script src="js/motion.js?v=11"></script>
-    <script src="js/cinema.js?v=11"></script>
+    <script src="js/atlas.js?v=12"></script>
+    <script src="js/data/kerma.js?v=12"></script>
+    <script src="js/studio.js?v=12"></script>
+    <script src="js/motion.js?v=12"></script>
+    <script src="js/cinema.js?v=12"></script>
   </body>
 </html>

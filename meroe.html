@@ -18,7 +18,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0806'/%3E%3Cpath d='M7 25l2-14h14l2 14z' fill='%23d4a54a'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" />
-    <link rel="stylesheet" href="styles.css?v=11" />
+    <link rel="stylesheet" href="styles.css?v=12" />
   </head>
   <body class="cinema" data-scene="meroe">
     <div class="progress" aria-hidden="true"><span></span></div>
@@ -49,19 +49,20 @@
     <dl class="facts"><div><dt>Era</dt><dd>c. 270 BCE – 350 CE</dd></div><div><dt>Land</dt><dd>Central Sudan</dd></div><div><dt>Capital</dt><dd>Meroe</dd></div><div><dt>Famed for</dt><dd>Pyramids, iron, its own script</dd></div></dl>
     <main>
     <div id="story" class="story" aria-label="The Story of Meroe">
+      <p class="era" aria-hidden="true"><span class="era-when"></span><span class="era-bar"><i></i></span></p>
       <div class="chapter">
         <div class="chapter-frame">
           <img src="images/cinema/m-pyramids.jpg" alt="" loading="lazy" decoding="async" />
           <p class="credit">AI-generated reconstruction</p>
         </div>
         <div class="beats">
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="c. 280 BCE"><div class="beat-card">
             <p class="eyebrow">c. 280 BCE</p>
             <h3>A new city of the dead</h3>
             <p>Under King Arakamani the royal graves moved south from Napata to Meroe, and they stayed there for nearly six centuries.</p>
             <p class="src">Source: <a href="https://en.wikipedia.org/wiki/Mero%C3%AB" rel="noopener noreferrer" target="_blank">Meroë</a></p>
           </div></article>
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="c. 180 – 170 BCE"><div class="beat-card">
             <p class="eyebrow">c. 180 – 170 BCE</p>
             <h3>A new script</h3>
             <p>The oldest known Meroitic inscription dates from this time. Scholars can read its letters today, but the language itself is still a mystery.</p>
@@ -75,13 +76,13 @@
           <p class="credit">AI-generated reconstruction</p>
         </div>
         <div class="beats">
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="Iron"><div class="beat-card">
             <p class="eyebrow">Iron</p>
             <h3>Furnaces on the Nile</h3>
             <p>Meroe smelted so much iron that a scholar once called it “the Birmingham of Africa”, a claim still debated.</p>
             <p class="src">Source: <a href="https://en.wikipedia.org/wiki/Mero%C3%AB" rel="noopener noreferrer" target="_blank">Meroë</a></p>
           </div></article>
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="Trade"><div class="beat-card">
             <p class="eyebrow">Trade</p>
             <h3>Ivory, ebony and elephants</h3>
             <p>Meroe exported ivory, ebony, skins and ostrich feathers, and supplied Ptolemaic Egypt with war elephants.</p>
@@ -95,7 +96,7 @@
           <p class="credit">AI-generated reconstruction</p>
         </div>
         <div class="beats">
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="The lion"><div class="beat-card">
             <p class="eyebrow">The lion</p>
             <h3>Apedemak</h3>
             <p>Beside Amun and Isis, Meroe worshipped a southern god with a lion&#x27;s head, Apedemak, who has a temple at Naqa.</p>
@@ -109,19 +110,19 @@
           <p class="credit">AI-generated reconstruction</p>
         </div>
         <div class="beats">
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="25 BCE"><div class="beat-card">
             <p class="eyebrow">25 BCE</p>
             <h3>The queen strikes Rome</h3>
             <p>Kushite forces took Syene, Elephantine and Philae, and smashed the statues of the emperor Augustus.</p>
             <p class="src">Source: <a href="https://en.wikipedia.org/wiki/Amanirenas" rel="noopener noreferrer" target="_blank">Amanirenas</a></p>
           </div></article>
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="The emperor&#x27;s head"><div class="beat-card">
             <p class="eyebrow">The emperor&#x27;s head</p>
             <h3>Buried under a step</h3>
             <p>A bronze head of Augustus was buried under the steps of a temple at Meroe. It was found in 1910 and is now in the British Museum.</p>
             <p class="src">Source: <a href="https://en.wikipedia.org/wiki/Amanirenas" rel="noopener noreferrer" target="_blank">Amanirenas</a></p>
           </div></article>
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="c. 22 BCE"><div class="beat-card">
             <p class="eyebrow">c. 22 BCE</p>
             <h3>Peace on Kush&#x27;s terms</h3>
             <p>After three years of war the kandake Amanirenas sent envoys to Augustus, and he freed Kush from paying tribute.</p>
@@ -135,13 +136,13 @@
           <p class="credit">AI-generated reconstruction</p>
         </div>
         <div class="beats">
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="c. 350 CE"><div class="beat-card">
             <p class="eyebrow">c. 350 CE</p>
             <h3>The end</h3>
             <p>Meroe weakened as its trade and industry declined, and some scholars hold that the kingdom of Aksum ended it around 350 CE.</p>
             <p class="src">Source: <a href="https://en.wikipedia.org/wiki/Mero%C3%AB" rel="noopener noreferrer" target="_blank">Meroë</a></p>
           </div></article>
-          <article class="beat"><div class="beat-card">
+          <article class="beat" data-when="Today"><div class="beat-card">
             <p class="eyebrow">Today</p>
             <h3>More than 200 pyramids</h3>
             <p>More than 200 pyramids still stand at Meroe, and UNESCO listed the sites of the Island of Meroe as World Heritage in 2011.</p>
@@ -262,10 +263,10 @@
         © 2026 Seyofi Intelligent Core. All rights reserved.
       </p>
     </footer>
-    <script src="js/atlas.js?v=11"></script>
-    <script src="js/data/meroe.js?v=11"></script>
-    <script src="js/studio.js?v=11"></script>
-    <script src="js/motion.js?v=11"></script>
-    <script src="js/cinema.js?v=11"></script>
+    <script src="js/atlas.js?v=12"></script>
+    <script src="js/data/meroe.js?v=12"></script>
+    <script src="js/studio.js?v=12"></script>
+    <script src="js/motion.js?v=12"></script>
+    <script src="js/cinema.js?v=12"></script>
   </body>
 </html>

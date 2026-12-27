@@ -1585,3 +1585,59 @@ main > .story {
     justify-content: center;
   }
 }
+
+/* ---------- Era counter: the date of the beat on screen, bottom centre */
+.era {
+  position: fixed;
+  bottom: calc(6vh + 1rem);
+  left: 50%;
+  z-index: 5;
+  display: grid;
+  gap: 0.5rem;
+  justify-items: center;
+  margin: 0;
+  color: var(--bright);
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 2.6vw, 2.2rem);
+  letter-spacing: 0.06em;
+  text-shadow: 0 2px 24px rgb(0 0 0 / 80%);
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.era.on {
+  opacity: 1;
+}
+
+.era.tick .era-when {
+  animation: era-tick 0.7s ease;
+}
+
+@keyframes era-tick {
+  from { opacity: 0; transform: translateY(0.6rem); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+.era-bar {
+  width: min(14rem, 50vw);
+  height: 2px;
+  background: rgb(255 255 255 / 18%);
+}
+
+.era-bar i {
+  display: block;
+  width: calc(var(--n, 0) * 100%);
+  height: 100%;
+  background: var(--bright);
+  transition: width 0.6s ease;
+}
+
+[dir="rtl"] .era-bar i {
+  margin-inline-start: 0;
+}
+
+.no-motion .era {
+  display: none;
+}

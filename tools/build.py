@@ -13,7 +13,7 @@ from story import STORIES
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://seyofi.github.io/SeyofiMedia/"
 PAGES = ["index", "kerma", "napata", "meroe"]
-VERSION = "11"  # bump to make browsers fetch the new CSS and scripts
+VERSION = "12"  # bump to make browsers fetch the new CSS and scripts
 SCENES = {"index": "journey", "kerma": "kerma", "napata": "napata", "meroe": "meroe"}
 
 ICON = (
@@ -846,7 +846,7 @@ def story(lang, page):
     root = "../" if ar else ""
     cfg = STORIES[page]
     src_word = "المصدر" if ar else "Source"
-    out = [f'    <div id="story" class="story" aria-label="{escape(cfg["title"][0 if ar else 1])}">\n']
+    out = [f'    <div id="story" class="story" aria-label="{escape(cfg["title"][0 if ar else 1])}">\n      <p class="era" aria-hidden="true"><span class="era-when"></span><span class="era-bar"><i></i></span></p>\n']
     for image, beats in cfg["chapters"]:
         out.append(f"""      <div class="chapter">
         <div class="chapter-frame">
@@ -857,7 +857,7 @@ def story(lang, page):
 """)
         for a_when, a_title, a_text, e_when, e_title, e_text, url, label in beats:
             when, title, text = (a_when, a_title, a_text) if ar else (e_when, e_title, e_text)
-            out.append(f"""          <article class="beat"><div class="beat-card">
+            out.append(f"""          <article class="beat" data-when="{escape(when)}"><div class="beat-card">
             <p class="eyebrow">{escape(when)}</p>
             <h3>{escape(title)}</h3>
             <p>{escape(text)}</p>
