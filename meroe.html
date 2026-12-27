@@ -20,9 +20,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" />
     <link rel="stylesheet" href="styles.css?v=7" />
   </head>
-  <body data-scene="meroe">
-    <canvas id="stage" aria-hidden="true"></canvas>
-    <div class="veil" aria-hidden="true"></div>
+  <body class="cinema" data-scene="meroe">
     <div class="progress" aria-hidden="true"><span></span></div>
     <header class="nav">
       <a class="brand" href="index.html">Kush Atlas</a>
@@ -39,23 +37,7 @@
     </header>
     <ol class="rail" aria-label="Along the Nile"><li><a href="index.html"><span>Home</span></a></li><li><a href="kerma.html"><span>Kerma</span></a></li><li><a href="napata.html"><span>Napata</span></a></li><li><a href="meroe.html" aria-current="page"><span>Meroe</span></a></li><li><a href="heroes.html"><span>Kush Heroes</span></a></li></ol>
     <div id="top" class="hero">
-      <svg class="fallback scene" viewBox="0 0 1200 600" role="img" aria-label="The pyramids of Meroe at sunset" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <linearGradient id="sky-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140c07"/><stop offset=".55" stop-color="#5a2a12"/><stop offset="1" stop-color="#c8743a"/></linearGradient>
-  </defs>
-  <rect width="1200" height="600" fill="url(#sky-m)"/>
-  <circle cx="300" cy="300" r="60" fill="#f5da92" opacity=".8"/>
-  <path d="M0 455 C220 420 420 470 640 440 C840 412 1020 446 1200 430 V600 H0 Z" fill="#2a170b"/>
-  <g fill="#120b05">
-    <path d="M520 450 L560 300 L600 450 Z"/><path d="M610 447 L652 286 L694 447 Z"/>
-    <path d="M700 444 L736 314 L772 444 Z"/><path d="M780 440 L826 268 L872 440 Z"/>
-    <path d="M880 438 L912 328 L944 438 Z"/><path d="M950 436 L992 292 L1034 436 Z"/>
-    <path d="M1040 434 L1066 350 L1092 434 Z"/>
-  </g>
-  <g fill="#120b05"><rect x="836" y="398" width="34" height="42"/><rect x="662" y="404" width="30" height="43"/><rect x="1002" y="396" width="32" height="40"/></g>
-  <path d="M0 520 C260 490 520 540 800 508 C960 490 1100 510 1200 500 V600 H0 Z" fill="#0a0806"/>
-  <g fill="#0a0806"><path d="M150 500 q-40-30-90-20 q55-10 85 0 q-30-40-80-45 q55 5 85 35 q5-45 40-70 q-25 35-30 72 q40-30 90-25 q-50 5-80 40 z"/></g>
-</svg>
+      <img class="fallback still" src="images/cinema/m-pyramids.jpg" alt="The pyramids of Meroe (AI-generated reconstruction)" />
       <div class="hero-content">
         <p class="eyebrow">Chapter III · c. 270 BCE</p>
         <h1>Meroe</h1>
@@ -63,8 +45,8 @@
         <p class="lead">South of Napata, the last royal city of Kush rose by the Nile, with more pyramids than Egypt and a script of its own.</p>
         <p class="cta"><a class="button" href="#studio">Create with the prompts</a><a class="button ghost" href="#kingdom">Enter the kingdom</a></p>
       </div>
-      <p class="credit">Illustration, not a reconstruction</p>
-      <p class="cue">Scroll to travel</p>
+      <p class="credit">AI-generated reconstruction</p>
+      <p class="cue">Scroll</p>
     </div>
     <dl class="facts"><div><dt>Era</dt><dd>c. 270 BCE – 350 CE</dd></div><div><dt>Land</dt><dd>Central Sudan</dd></div><div><dt>Capital</dt><dd>Meroe</dd></div><div><dt>Famed for</dt><dd>Pyramids, iron, its own script</dd></div></dl>
     <main>
@@ -91,12 +73,34 @@
           </article>
         </div>
       </section>
+    <div class="shot" aria-label="A kandake">
+      <div class="shot-frame">
+        <img src="images/cinema/m-kandake.jpg" alt="A kandake (AI-generated reconstruction)" loading="lazy" decoding="async" />
+        <div class="shot-text">
+          <p class="eyebrow">Meroe · 1st century CE</p>
+          <p class="shot-title">A kandake</p>
+          <p class="shot-line">Some queens of Meroe ruled in their own right, and Greek and Roman writers knew the title.</p>
+          <p class="credit">AI-generated reconstruction</p>
+        </div>
+      </div>
+    </div>
       <section id="figure" class="solo">
         <h2>The Kandake</h2>
         <p class="intro">A queen of Meroe, as the temple reliefs of Naqa show her.</p>
         <dl class="specs"><div><dt>Figure</dt><dd>Full, commanding, not slim</dd></div><div><dt>Dress</dt><dd>Long draped robe, fringed sash</dd></div><div><dt>Jewellery</dt><dd>Broad beaded collar, heavy gold, armlets</dd></div><div><dt>Holds</dt><dd>A ceremonial sword</dd></div><div><dt>Never</dt><dd>Cleopatra, Egyptian nemes headdress, Greek dress, fantasy armour</dd></div></dl>
         <p class="note center">Queen Amanitore with a sword on the Lion Temple gateway: <a href="https://en.wikipedia.org/wiki/Naqa" rel="noopener noreferrer" target="_blank">Naqa (Wikipedia)</a>. Dress details still need a museum source.</p>
       </section>
+    <div class="shot" aria-label="Naqa">
+      <div class="shot-frame">
+        <img src="images/cinema/m-lion.jpg" alt="Naqa (AI-generated reconstruction)" loading="lazy" decoding="async" />
+        <div class="shot-text">
+          <p class="eyebrow">Naqa · 1st century CE</p>
+          <p class="shot-title">Naqa</p>
+          <p class="shot-line">A sandstone temple alone in the desert, where Kush honoured Apedemak, its lion god.</p>
+          <p class="credit">AI-generated reconstruction</p>
+        </div>
+      </div>
+    </div>
       <section id="studio">
         <h2>Prompt Studio</h2>
         <p class="intro">Choose a scene at Meroe. Copy the prompt. Paste it into any generator.</p>
@@ -157,6 +161,17 @@
           </figure>
         </div>
       </section>
+    <div class="shot" aria-label="The iron of Meroe">
+      <div class="shot-frame">
+        <img src="images/cinema/m-iron.jpg" alt="The iron of Meroe (AI-generated reconstruction)" loading="lazy" decoding="async" />
+        <div class="shot-text">
+          <p class="eyebrow">Meroe · 1st century BCE</p>
+          <p class="shot-title">The iron of Meroe</p>
+          <p class="shot-line">Heaps of slag around the city still mark where Meroe smelted its iron.</p>
+          <p class="credit">AI-generated reconstruction</p>
+        </div>
+      </div>
+    </div>
       <section id="series" class="band">
         <h2>In Kush Heroes</h2>
         <p class="statement">Two Kush Heroes episodes take place here: Episode 1 at the pyramids of Meroe, where Mira reads Meroitic script, and Episode 4 at Musawwarat es-Sufra, the open-air enclosure carved with elephants.</p>
@@ -180,6 +195,6 @@
     <script src="js/data/meroe.js?v=7"></script>
     <script src="js/studio.js?v=7"></script>
     <script src="js/motion.js?v=7"></script>
-    <script type="module" src="js/scene3d.js?v=7"></script>
+    <script src="js/cinema.js?v=7"></script>
   </body>
 </html>

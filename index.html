@@ -20,9 +20,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" />
     <link rel="stylesheet" href="styles.css?v=7" />
   </head>
-  <body data-scene="journey">
-    <canvas id="stage" aria-hidden="true"></canvas>
-    <div class="veil" aria-hidden="true"></div>
+  <body class="cinema" data-scene="journey">
     <div class="progress" aria-hidden="true"><span></span></div>
     <header class="nav">
       <a class="brand" href="index.html">Kush Atlas</a>
@@ -37,7 +35,7 @@
     </header>
     <ol class="rail" aria-label="Along the Nile"><li><a href="index.html" aria-current="page"><span>Home</span></a></li><li><a href="kerma.html"><span>Kerma</span></a></li><li><a href="napata.html"><span>Napata</span></a></li><li><a href="meroe.html"><span>Meroe</span></a></li><li><a href="heroes.html"><span>Kush Heroes</span></a></li></ol>
     <div id="top" class="hero">
-      <img class="fallback" src="images/hero.jpg" alt="" />
+      <img class="fallback still" src="images/hero.jpg" alt="" />
       <div class="hero-content">
         <p class="eyebrow">Kerma · Napata · Meroe</p>
         <h1>Kush Atlas</h1>
@@ -48,14 +46,47 @@
           <a class="button ghost" href="kerma.html#studio">Make your own image</a>
         </p>
       </div>
-      <p class="credit">The 3D scene is an illustration</p>
-      <p class="cue">Scroll to travel</p>
+      <p class="credit">AI-generated reconstruction</p>
+      <p class="cue">Scroll</p>
     </div>
     <main>
       <section id="about">
         <h2>What Is This?</h2>
         <p class="statement">Ask an AI tool for ancient Sudan and it often hands you Egypt, or pure fantasy. Kush Atlas gives you the details to get it right: who these people were, what they wore, what they built, and the exact words that ask a generator for it.</p>
       </section>
+    <div class="shot" aria-label="The Western Deffufa">
+      <div class="shot-frame">
+        <img src="images/cinema/k-deffufa.jpg" alt="The Western Deffufa (AI-generated reconstruction)" loading="lazy" decoding="async" />
+        <div class="shot-text">
+          <p class="eyebrow">Kerma · c. 1700 BCE</p>
+          <p class="shot-title">The Western Deffufa</p>
+          <p class="shot-line">One solid block of mudbrick at the heart of the town: the great temple of Kerma.</p>
+          <p class="credit">AI-generated reconstruction</p>
+        </div>
+      </div>
+    </div>
+    <div class="shot" aria-label="Jebel Barkal">
+      <div class="shot-frame">
+        <img src="images/cinema/n-barkal.jpg" alt="Jebel Barkal (AI-generated reconstruction)" loading="lazy" decoding="async" />
+        <div class="shot-text">
+          <p class="eyebrow">Napata · c. 680 BCE</p>
+          <p class="shot-title">Jebel Barkal</p>
+          <p class="shot-line">The holy mountain of Kush, a lone flat-topped mesa with the temple of Amun at its foot.</p>
+          <p class="credit">AI-generated reconstruction</p>
+        </div>
+      </div>
+    </div>
+    <div class="shot" aria-label="The pyramids of Meroe">
+      <div class="shot-frame">
+        <img src="images/cinema/m-pyramids.jpg" alt="The pyramids of Meroe (AI-generated reconstruction)" loading="lazy" decoding="async" />
+        <div class="shot-text">
+          <p class="eyebrow">Meroe · c. 100 CE</p>
+          <p class="shot-title">The pyramids of Meroe</p>
+          <p class="shot-line">More pyramids stand in Sudan than in Egypt, and Meroe has the most of them.</p>
+          <p class="credit">AI-generated reconstruction</p>
+        </div>
+      </div>
+    </div>
       <section id="kingdoms">
         <h2>The Kingdoms</h2>
         <p class="intro">Three kingdoms in turn on the same river. Each has its facts, its sources and its own Prompt Studio.</p>
@@ -97,6 +128,17 @@
 </svg><span><strong>Meroe</strong>270 BCE – 350 CE · Pyramids and queens</span></a>
         </div>
       </section>
+    <div class="shot" aria-label="Suakin">
+      <div class="shot-frame">
+        <img src="images/cinema/h-suakin.jpg" alt="Suakin (AI-generated reconstruction)" loading="lazy" decoding="async" />
+        <div class="shot-text">
+          <p class="eyebrow">Suakin · today</p>
+          <p class="shot-title">Suakin</p>
+          <p class="shot-line">Coral-stone houses on the Red Sea, the setting of episode 3.</p>
+          <p class="credit">AI-generated reconstruction</p>
+        </div>
+      </div>
+    </div>
       <section id="series" class="band">
         <h2>Kush Heroes</h2>
         <p class="statement">The Atlas is also the visual reference for the animated series Kush Heroes Journey: Yaseen, Mira and Ziad, the places of their five episodes, and the Nubian Shadow style.</p>
@@ -120,6 +162,6 @@
       </p>
     </footer>
     <script src="js/motion.js?v=7"></script>
-    <script type="module" src="js/scene3d.js?v=7"></script>
+    <script src="js/cinema.js?v=7"></script>
   </body>
 </html>

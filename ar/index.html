@@ -20,9 +20,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" />
     <link rel="stylesheet" href="../styles.css?v=7" />
   </head>
-  <body data-scene="journey">
-    <canvas id="stage" aria-hidden="true"></canvas>
-    <div class="veil" aria-hidden="true"></div>
+  <body class="cinema" data-scene="journey">
     <div class="progress" aria-hidden="true"><span></span></div>
     <header class="nav">
       <a class="brand" href="index.html">أطلس كوش</a>
@@ -37,7 +35,7 @@
     </header>
     <ol class="rail" aria-label="الرحلة على النيل"><li><a href="index.html" aria-current="page"><span>الرئيسية</span></a></li><li><a href="kerma.html"><span>كرمة</span></a></li><li><a href="napata.html"><span>نبتة</span></a></li><li><a href="meroe.html"><span>مروي</span></a></li><li><a href="heroes.html"><span>أبطال كوش</span></a></li></ol>
     <div id="top" class="hero">
-      <img class="fallback" src="../images/hero.jpg" alt="" />
+      <img class="fallback still" src="../images/hero.jpg" alt="" />
       <div class="hero-content">
         <p class="eyebrow">كرمة · نبتة · مروي</p>
         <h1>أطلس كوش</h1>
@@ -48,14 +46,47 @@
           <a class="button ghost" href="kerma.html#studio">اصنع صورتك</a>
         </p>
       </div>
-      <p class="credit">المشهد ثلاثي الأبعاد رسم توضيحي</p>
-      <p class="cue">مرّر لتبدأ الرحلة</p>
+      <p class="credit">إعادة بناء مولّدة بالذكاء الاصطناعي</p>
+      <p class="cue">مرّر</p>
     </div>
     <main>
       <section id="about">
         <h2>ما هذا؟</h2>
         <p class="statement">اطلب من أداة ذكاء اصطناعي صورة للسودان القديم، وغالباً ستعطيك مصر أو خيالاً بحتاً. أطلس كوش يعطيك التفاصيل لتصيب: من كان هؤلاء الناس، وماذا لبسوا، وماذا بنوا، والكلمات الدقيقة التي تطلب ذلك من أداة التوليد.</p>
       </section>
+    <div class="shot" aria-label="الدفوفة الغربية">
+      <div class="shot-frame">
+        <img src="../images/cinema/k-deffufa.jpg" alt="الدفوفة الغربية (إعادة بناء مولّدة بالذكاء الاصطناعي)" loading="lazy" decoding="async" />
+        <div class="shot-text">
+          <p class="eyebrow">كرمة · نحو 1700 ق.م</p>
+          <p class="shot-title">الدفوفة الغربية</p>
+          <p class="shot-line">كتلة واحدة صلبة من الطوب اللبن في قلب المدينة: معبد كرمة الكبير.</p>
+          <p class="credit">إعادة بناء مولّدة بالذكاء الاصطناعي</p>
+        </div>
+      </div>
+    </div>
+    <div class="shot" aria-label="جبل البركل">
+      <div class="shot-frame">
+        <img src="../images/cinema/n-barkal.jpg" alt="جبل البركل (إعادة بناء مولّدة بالذكاء الاصطناعي)" loading="lazy" decoding="async" />
+        <div class="shot-text">
+          <p class="eyebrow">نبتة · نحو 680 ق.م</p>
+          <p class="shot-title">جبل البركل</p>
+          <p class="shot-line">الجبل المقدس في كوش، هضبة منفردة مسطحة القمة ومعبد آمون عند سفحها.</p>
+          <p class="credit">إعادة بناء مولّدة بالذكاء الاصطناعي</p>
+        </div>
+      </div>
+    </div>
+    <div class="shot" aria-label="أهرامات مروي">
+      <div class="shot-frame">
+        <img src="../images/cinema/m-pyramids.jpg" alt="أهرامات مروي (إعادة بناء مولّدة بالذكاء الاصطناعي)" loading="lazy" decoding="async" />
+        <div class="shot-text">
+          <p class="eyebrow">مروي · نحو 100 م</p>
+          <p class="shot-title">أهرامات مروي</p>
+          <p class="shot-line">في السودان أهرامات أكثر مما في مصر، ومروي فيها أكثرها.</p>
+          <p class="credit">إعادة بناء مولّدة بالذكاء الاصطناعي</p>
+        </div>
+      </div>
+    </div>
       <section id="kingdoms">
         <h2>الممالك</h2>
         <p class="intro">ثلاث ممالك متتالية على النيل نفسه. لكل مملكة حقائقها ومصادرها واستوديو برومبت خاص بها.</p>
@@ -97,6 +128,17 @@
 </svg><span><strong>مروي</strong>270 ق.م – 350 م · الأهرامات والكنداكات</span></a>
         </div>
       </section>
+    <div class="shot" aria-label="سواكن">
+      <div class="shot-frame">
+        <img src="../images/cinema/h-suakin.jpg" alt="سواكن (إعادة بناء مولّدة بالذكاء الاصطناعي)" loading="lazy" decoding="async" />
+        <div class="shot-text">
+          <p class="eyebrow">سواكن · اليوم</p>
+          <p class="shot-title">سواكن</p>
+          <p class="shot-line">بيوت من حجر المرجان على البحر الأحمر، مكان الحلقة الثالثة.</p>
+          <p class="credit">إعادة بناء مولّدة بالذكاء الاصطناعي</p>
+        </div>
+      </div>
+    </div>
       <section id="series" class="band">
         <h2>أبطال كوش</h2>
         <p class="statement">الأطلس هو أيضاً المرجع البصري لمسلسل رحلة أبطال كوش: ياسين وميرا وزياد، وأماكن حلقاتهم الخمس، وأسلوب الظل النوبي.</p>
@@ -120,6 +162,6 @@
       </p>
     </footer>
     <script src="../js/motion.js?v=7"></script>
-    <script type="module" src="../js/scene3d.js?v=7"></script>
+    <script src="../js/cinema.js?v=7"></script>
   </body>
 </html>

@@ -20,9 +20,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" />
     <link rel="stylesheet" href="../styles.css?v=7" />
   </head>
-  <body data-scene="kerma">
-    <canvas id="stage" aria-hidden="true"></canvas>
-    <div class="veil" aria-hidden="true"></div>
+  <body class="cinema" data-scene="kerma">
     <div class="progress" aria-hidden="true"><span></span></div>
     <header class="nav">
       <a class="brand" href="index.html">أطلس كوش</a>
@@ -40,7 +38,7 @@
     </header>
     <ol class="rail" aria-label="الرحلة على النيل"><li><a href="index.html"><span>الرئيسية</span></a></li><li><a href="kerma.html" aria-current="page"><span>كرمة</span></a></li><li><a href="napata.html"><span>نبتة</span></a></li><li><a href="meroe.html"><span>مروي</span></a></li><li><a href="heroes.html"><span>أبطال كوش</span></a></li></ol>
     <div id="top" class="hero">
-      <img class="fallback" src="../images/hero.jpg" alt="رامٍ من كرمة يطل على البلدة والدفوفة الغربية عند الغروب (إعادة بناء مولّدة بالذكاء الاصطناعي)" />
+      <img class="fallback still" src="../images/hero.jpg" alt="رامٍ من كرمة يطل على البلدة والدفوفة الغربية عند الغروب (إعادة بناء مولّدة بالذكاء الاصطناعي)" />
       <div class="hero-content">
         <p class="eyebrow">الفصل الأول · نحو 2500 ق.م</p>
         <h1>كرمة</h1>
@@ -51,8 +49,8 @@
           <a class="button ghost" href="#kingdom">ادخل المملكة</a>
         </p>
       </div>
-      <p class="credit">المشهد ثلاثي الأبعاد رسم توضيحي</p>
-      <p class="cue">مرّر لتبدأ الرحلة</p>
+      <p class="credit">إعادة بناء مولّدة بالذكاء الاصطناعي</p>
+      <p class="cue">مرّر</p>
     </div>
     <dl class="facts"><div><dt>الحقبة</dt><dd>2500 – 1500 ق.م</dd></div><div><dt>الأرض</dt><dd>النوبة العليا، السودان</dd></div><div><dt>العاصمة</dt><dd>كرمة</dd></div><div><dt>اشتهرت بـ</dt><dd>الرماة والفخار الرفيع</dd></div></dl>
     <main>
@@ -84,6 +82,17 @@
           </article>
         </div>
       </section>
+    <div class="shot" aria-label="الدفوفة الغربية">
+      <div class="shot-frame">
+        <img src="../images/cinema/k-deffufa.jpg" alt="الدفوفة الغربية (إعادة بناء مولّدة بالذكاء الاصطناعي)" loading="lazy" decoding="async" />
+        <div class="shot-text">
+          <p class="eyebrow">كرمة · نحو 1700 ق.م</p>
+          <p class="shot-title">الدفوفة الغربية</p>
+          <p class="shot-line">كتلة واحدة صلبة من الطوب اللبن في قلب المدينة: معبد كرمة الكبير.</p>
+          <p class="credit">إعادة بناء مولّدة بالذكاء الاصطناعي</p>
+        </div>
+      </div>
+    </div>
       <section id="archer" class="split">
         <figure>
           <img src="../images/portrait.jpg" alt="بورتريه لرامٍ من كرمة على ضوء النار" loading="lazy" />
@@ -167,6 +176,17 @@
           </figure>
         </div>
       </section>
+    <div class="shot" aria-label="كأس كرمة">
+      <div class="shot-frame">
+        <img src="../images/cinema/k-potter.jpg" alt="كأس كرمة (إعادة بناء مولّدة بالذكاء الاصطناعي)" loading="lazy" decoding="async" />
+        <div class="shot-text">
+          <p class="eyebrow">كرمة · نحو 1700 ق.م</p>
+          <p class="shot-title">كأس كرمة</p>
+          <p class="shot-line">جدران رقيقة وحافة سوداء لامعة وحزام فضي: الفخار الذي اشتهرت به كرمة.</p>
+          <p class="credit">إعادة بناء مولّدة بالذكاء الاصطناعي</p>
+        </div>
+      </div>
+    </div>
       <section id="artifacts">
         <h2>من المتحف</h2>
         <p class="intro">قطع حقيقية من فخار كرمة. التصوير: متحف المتروبوليتان للفنون، ملكية عامة.</p>
@@ -207,6 +227,6 @@ Avoid: plastic, rubber, synthetic leather, repeated texture, procedural pattern,
     <script src="../js/data/kerma.js?v=7"></script>
     <script src="../js/studio.js?v=7"></script>
     <script src="../js/motion.js?v=7"></script>
-    <script type="module" src="../js/scene3d.js?v=7"></script>
+    <script src="../js/cinema.js?v=7"></script>
   </body>
 </html>

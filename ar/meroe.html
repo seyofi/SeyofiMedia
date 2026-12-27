@@ -20,9 +20,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" />
     <link rel="stylesheet" href="../styles.css?v=7" />
   </head>
-  <body data-scene="meroe">
-    <canvas id="stage" aria-hidden="true"></canvas>
-    <div class="veil" aria-hidden="true"></div>
+  <body class="cinema" data-scene="meroe">
     <div class="progress" aria-hidden="true"><span></span></div>
     <header class="nav">
       <a class="brand" href="index.html">أطلس كوش</a>
@@ -39,23 +37,7 @@
     </header>
     <ol class="rail" aria-label="الرحلة على النيل"><li><a href="index.html"><span>الرئيسية</span></a></li><li><a href="kerma.html"><span>كرمة</span></a></li><li><a href="napata.html"><span>نبتة</span></a></li><li><a href="meroe.html" aria-current="page"><span>مروي</span></a></li><li><a href="heroes.html"><span>أبطال كوش</span></a></li></ol>
     <div id="top" class="hero">
-      <svg class="fallback scene" viewBox="0 0 1200 600" role="img" aria-label="أهرامات مروي عند الغروب" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <linearGradient id="sky-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140c07"/><stop offset=".55" stop-color="#5a2a12"/><stop offset="1" stop-color="#c8743a"/></linearGradient>
-  </defs>
-  <rect width="1200" height="600" fill="url(#sky-m)"/>
-  <circle cx="300" cy="300" r="60" fill="#f5da92" opacity=".8"/>
-  <path d="M0 455 C220 420 420 470 640 440 C840 412 1020 446 1200 430 V600 H0 Z" fill="#2a170b"/>
-  <g fill="#120b05">
-    <path d="M520 450 L560 300 L600 450 Z"/><path d="M610 447 L652 286 L694 447 Z"/>
-    <path d="M700 444 L736 314 L772 444 Z"/><path d="M780 440 L826 268 L872 440 Z"/>
-    <path d="M880 438 L912 328 L944 438 Z"/><path d="M950 436 L992 292 L1034 436 Z"/>
-    <path d="M1040 434 L1066 350 L1092 434 Z"/>
-  </g>
-  <g fill="#120b05"><rect x="836" y="398" width="34" height="42"/><rect x="662" y="404" width="30" height="43"/><rect x="1002" y="396" width="32" height="40"/></g>
-  <path d="M0 520 C260 490 520 540 800 508 C960 490 1100 510 1200 500 V600 H0 Z" fill="#0a0806"/>
-  <g fill="#0a0806"><path d="M150 500 q-40-30-90-20 q55-10 85 0 q-30-40-80-45 q55 5 85 35 q5-45 40-70 q-25 35-30 72 q40-30 90-25 q-50 5-80 40 z"/></g>
-</svg>
+      <img class="fallback still" src="../images/cinema/m-pyramids.jpg" alt="أهرامات مروي (إعادة بناء مولّدة بالذكاء الاصطناعي)" />
       <div class="hero-content">
         <p class="eyebrow">الفصل الثالث · نحو 270 ق.م</p>
         <h1>مروي</h1>
@@ -63,8 +45,8 @@
         <p class="lead">جنوب نبتة قامت آخر مدن كوش الملكية على ضفة النيل، فيها أهرامات أكثر من مصر وكتابة خاصة بها.</p>
         <p class="cta"><a class="button" href="#studio">ابدأ بالبرومبتات</a><a class="button ghost" href="#kingdom">ادخل المملكة</a></p>
       </div>
-      <p class="credit">رسم توضيحي، وليس إعادة بناء</p>
-      <p class="cue">مرّر لتبدأ الرحلة</p>
+      <p class="credit">إعادة بناء مولّدة بالذكاء الاصطناعي</p>
+      <p class="cue">مرّر</p>
     </div>
     <dl class="facts"><div><dt>الحقبة</dt><dd>نحو 270 ق.م – 350 م</dd></div><div><dt>الأرض</dt><dd>وسط السودان</dd></div><div><dt>العاصمة</dt><dd>مروي</dd></div><div><dt>اشتهرت بـ</dt><dd>الأهرامات والحديد وكتابتها الخاصة</dd></div></dl>
     <main>
@@ -91,12 +73,34 @@
           </article>
         </div>
       </section>
+    <div class="shot" aria-label="كنداكة">
+      <div class="shot-frame">
+        <img src="../images/cinema/m-kandake.jpg" alt="كنداكة (إعادة بناء مولّدة بالذكاء الاصطناعي)" loading="lazy" decoding="async" />
+        <div class="shot-text">
+          <p class="eyebrow">مروي · القرن الأول م</p>
+          <p class="shot-title">كنداكة</p>
+          <p class="shot-line">حكمت بعض ملكات مروي بأنفسهن، وعرف الكتّاب الإغريق والرومان هذا اللقب.</p>
+          <p class="credit">إعادة بناء مولّدة بالذكاء الاصطناعي</p>
+        </div>
+      </div>
+    </div>
       <section id="figure" class="solo">
         <h2>الكنداكة</h2>
         <p class="intro">ملكة من مروي، كما تُظهرها نقوش معابد النقعة.</p>
         <dl class="specs"><div><dt>القوام</dt><dd>ممتلئ مهيب، وليس نحيفاً</dd></div><div><dt>الملبس</dt><dd>ثوب طويل منسدل ووشاح مهدّب</dd></div><div><dt>الحلي</dt><dd>طوق عريض من الخرز وذهب ثقيل وأساور للعضد</dd></div><div><dt>تحمل</dt><dd>سيفاً احتفالياً</dd></div><div><dt>أبداً</dt><dd>كليوباترا، غطاء النمس المصري، الثوب الإغريقي، الدروع الخيالية</dd></div></dl>
         <p class="note center">الملكة أماني توري بالسيف على بوابة معبد الأسد: <a href="https://en.wikipedia.org/wiki/Naqa" rel="noopener noreferrer" target="_blank">Naqa (ويكيبيديا)</a>. تفاصيل الملبس ما زالت تحتاج مصدراً متحفياً.</p>
       </section>
+    <div class="shot" aria-label="النقعة">
+      <div class="shot-frame">
+        <img src="../images/cinema/m-lion.jpg" alt="النقعة (إعادة بناء مولّدة بالذكاء الاصطناعي)" loading="lazy" decoding="async" />
+        <div class="shot-text">
+          <p class="eyebrow">النقعة · القرن الأول م</p>
+          <p class="shot-title">النقعة</p>
+          <p class="shot-line">معبد من الحجر الرملي وحده في الصحراء، حيث كرّمت كوش أبادماك، إلهها الأسد.</p>
+          <p class="credit">إعادة بناء مولّدة بالذكاء الاصطناعي</p>
+        </div>
+      </div>
+    </div>
       <section id="studio">
         <h2>استوديو البرومبت</h2>
         <p class="intro">اختر مشهداً في مروي، انسخ البرومبت، والصقه في أي أداة توليد.</p>
@@ -158,6 +162,17 @@
           </figure>
         </div>
       </section>
+    <div class="shot" aria-label="حديد مروي">
+      <div class="shot-frame">
+        <img src="../images/cinema/m-iron.jpg" alt="حديد مروي (إعادة بناء مولّدة بالذكاء الاصطناعي)" loading="lazy" decoding="async" />
+        <div class="shot-text">
+          <p class="eyebrow">مروي · القرن الأول ق.م</p>
+          <p class="shot-title">حديد مروي</p>
+          <p class="shot-line">ما زالت تلال الخبث حول المدينة تدل على المكان الذي صهرت فيه مروي حديدها.</p>
+          <p class="credit">إعادة بناء مولّدة بالذكاء الاصطناعي</p>
+        </div>
+      </div>
+    </div>
       <section id="series" class="band">
         <h2>في رحلة أبطال كوش</h2>
         <p class="statement">حلقتان من رحلة أبطال كوش تجريان هنا: الحلقة الأولى عند أهرامات مروي، حيث تقرأ ميرا الكتابة المروية، والحلقة الرابعة في المصورات الصفراء، الساحة المفتوحة المنقوشة بالفيلة.</p>
@@ -181,6 +196,6 @@
     <script src="../js/data/meroe.js?v=7"></script>
     <script src="../js/studio.js?v=7"></script>
     <script src="../js/motion.js?v=7"></script>
-    <script type="module" src="../js/scene3d.js?v=7"></script>
+    <script src="../js/cinema.js?v=7"></script>
   </body>
 </html>

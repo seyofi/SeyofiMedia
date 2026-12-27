@@ -20,9 +20,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" />
     <link rel="stylesheet" href="styles.css?v=7" />
   </head>
-  <body data-scene="heroes">
-    <canvas id="stage" aria-hidden="true"></canvas>
-    <div class="veil" aria-hidden="true"></div>
+  <body class="cinema" data-scene="heroes">
     <div class="progress" aria-hidden="true"><span></span></div>
     <header class="nav">
       <a class="brand" href="index.html">Kush Atlas</a>
@@ -38,23 +36,7 @@
     </header>
     <ol class="rail" aria-label="Along the Nile"><li><a href="index.html"><span>Home</span></a></li><li><a href="kerma.html"><span>Kerma</span></a></li><li><a href="napata.html"><span>Napata</span></a></li><li><a href="meroe.html"><span>Meroe</span></a></li><li><a href="heroes.html" aria-current="page"><span>Kush Heroes</span></a></li></ol>
     <div id="top" class="hero">
-      <svg class="fallback scene" viewBox="0 0 1200 600" role="img" aria-label="Yaseen, Mira and Ziad before the pyramids of Meroe" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <linearGradient id="sky-h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a3a5c"/><stop offset=".6" stop-color="#c47a3a"/><stop offset="1" stop-color="#d4a840"/></linearGradient>
-  </defs>
-  <rect width="1200" height="600" fill="url(#sky-h)"/>
-  <g transform="translate(1200 0) scale(-1 1)">
-  <circle cx="860" cy="250" r="80" fill="#fff2c4" opacity=".9"/>
-  <g fill="#5c3a1e"><path d="M640 460 L690 290 L740 460 Z"/><path d="M750 460 L792 320 L834 460 Z"/><path d="M850 460 L908 262 L966 460 Z"/><path d="M980 460 L1016 340 L1052 460 Z"/></g>
-  <path d="M0 460 H1200 V600 H0 Z" fill="#7a4e1e"/>
-  <path d="M0 470 C300 452 600 488 1200 466" stroke="#3a2410" stroke-width="5" fill="none"/>
-  <g stroke="#2a1608" stroke-width="5" stroke-linejoin="round">
-    <g fill="#c4a267"><circle cx="300" cy="300" r="34" fill="#7b4f2e"/><path d="M262 340 h76 l10 110 h-96 z"/><path d="M272 450 h22 v60 h-22z M306 450 h22 v60 h-22z" fill="#d8c8a0"/></g>
-    <g fill="#f0c040"><circle cx="420" cy="330" r="30" fill="#a0714f"/><path d="M388 366 h64 l8 90 h-80 z"/><path d="M396 456 h18 v52 h-18z M426 456 h18 v52 h-18z" fill="#7b5a3a"/><circle cx="410" cy="330" r="9" fill="none" stroke="#b87333"/><circle cx="432" cy="330" r="9" fill="none" stroke="#b87333"/></g>
-    <g fill="#ffffff"><circle cx="515" cy="410" r="24" fill="#5c3317"/><path d="M492 438 h46 v40 h-46 z"/><path d="M494 478 h42 v18 h-42z" fill="#f08a24"/><path d="M496 496 h14 v14 h-14z M520 496 h14 v14 h-14z" fill="#d23a2a"/></g>
-  </g>
-  </g>
-</svg>
+      <img class="fallback still" src="images/cinema/m-pyramids.jpg" alt="The pyramids of Meroe (AI-generated reconstruction)" />
       <div class="hero-content">
         <p class="eyebrow">The series reference</p>
         <h1>Kush Heroes</h1>
@@ -62,8 +44,8 @@
         <p class="lead">Three children and an archaeologist solve real puzzles at Sudan&#x27;s historic sites. This page is their fixed visual reference.</p>
         <p class="cta"><a class="button" href="#studio">Create with the prompts</a><a class="button ghost" href="#characters">Meet the heroes</a></p>
       </div>
-      <p class="credit">Illustration, not a reconstruction</p>
-      <p class="cue">Scroll to travel</p>
+      <p class="credit">AI-generated reconstruction</p>
+      <p class="cue">Scroll</p>
     </div>
     <main>
       <section id="characters">
@@ -96,6 +78,17 @@
           </article>
         </div>
       </section>
+    <div class="shot" aria-label="Jebel Barkal">
+      <div class="shot-frame">
+        <img src="images/cinema/n-barkal.jpg" alt="Jebel Barkal (AI-generated reconstruction)" loading="lazy" decoding="async" />
+        <div class="shot-text">
+          <p class="eyebrow">Napata · c. 680 BCE</p>
+          <p class="shot-title">Jebel Barkal</p>
+          <p class="shot-line">The holy mountain of Kush, a lone flat-topped mesa with the temple of Amun at its foot.</p>
+          <p class="credit">AI-generated reconstruction</p>
+        </div>
+      </div>
+    </div>
       <section id="places">
         <h2>The Places</h2>
         <p class="intro">Every episode is set at a real site. Backgrounds keep to the archaeological detail, so any frame can be paused and learnt from.</p>
@@ -107,6 +100,17 @@
           <li><span class="ep">Episode 5</span><strong>Dinder National Park</strong><span>The Treasure of Dinder. Tracking animals across the savanna, the way scientists do.</span></li>
         </ol>
       </section>
+    <div class="shot" aria-label="Suakin">
+      <div class="shot-frame">
+        <img src="images/cinema/h-suakin.jpg" alt="Suakin (AI-generated reconstruction)" loading="lazy" decoding="async" />
+        <div class="shot-text">
+          <p class="eyebrow">Suakin · today</p>
+          <p class="shot-title">Suakin</p>
+          <p class="shot-line">Coral-stone houses on the Red Sea, the setting of episode 3.</p>
+          <p class="credit">AI-generated reconstruction</p>
+        </div>
+      </div>
+    </div>
       <section id="style">
         <h2>The Nubian Shadow Style</h2>
         <p class="intro">Cel-shaded 3D characters over hand-painted backgrounds, drawing on Nubian and Sudanese art: geometric patterns and the colours of Meroitic pottery.</p>
@@ -119,6 +123,17 @@
         <textarea id="style-lock" rows="6" readonly dir="ltr" lang="en" aria-label="Style lock">Nubian Shadow style lock (add to the end of every Kush Heroes prompt): cel-shaded 3D characters with bold warm-black outlines (thicker on near objects, thinner far away, no outlines on distant background), three-tone shading only (full light, mid shadow, deep shadow, no soft gradients), a constant golden rim light on the characters outdoors, desert shadows warm gold and forest shadows cool green, backgrounds hand-painted in dry watercolour and gouache in three depth layers, master sand-gold colour #D4A840 in every scene, each character always in the same fixed colours, historically accurate archaeological details in the backgrounds.</textarea>
         <div class="actions"><button type="button" class="button ghost" data-copy="#style-lock">Copy the style lock</button></div>
       </section>
+    <div class="shot" aria-label="Dinder National Park">
+      <div class="shot-frame">
+        <img src="images/cinema/h-dinder.jpg" alt="Dinder National Park (AI-generated reconstruction)" loading="lazy" decoding="async" />
+        <div class="shot-text">
+          <p class="eyebrow">Dinder · today</p>
+          <p class="shot-title">Dinder National Park</p>
+          <p class="shot-line">Water holes, acacia and antelope, the setting of episode 5.</p>
+          <p class="credit">AI-generated reconstruction</p>
+        </div>
+      </div>
+    </div>
       <section id="studio">
         <h2>Prompt Studio</h2>
         <p class="intro">Choose a character and a place. Copy the prompt. Paste it into any generator. Every prompt carries the fixed style and colours.</p>
@@ -174,6 +189,6 @@
     <script src="js/data/heroes.js?v=7"></script>
     <script src="js/studio.js?v=7"></script>
     <script src="js/motion.js?v=7"></script>
-    <script type="module" src="js/scene3d.js?v=7"></script>
+    <script src="js/cinema.js?v=7"></script>
   </body>
 </html>
