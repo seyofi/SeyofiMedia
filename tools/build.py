@@ -9,11 +9,12 @@ from html import escape
 from pathlib import Path
 
 from story import STORIES
+from read import PIECES, W as READ_SOURCES, STORY_NOTE
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://seyofi.github.io/SeyofiMedia/"
 PAGES = ["index", "kerma", "napata", "meroe"]
-VERSION = "16"  # bump to make browsers fetch the new CSS and scripts
+VERSION = "17"  # bump to make browsers fetch the new CSS and scripts
 SCENES = {"index": "journey", "kerma": "kerma", "napata": "napata", "meroe": "meroe"}
 
 ICON = (
@@ -170,11 +171,11 @@ SVG_HEROES = """<svg class="scene" viewBox="0 0 1200 600" role="img" aria-label=
 # ---------------------------------------------------------------- page frame
 
 
-def head(lang, page, title, description):
+def head(lang, page, title, description, og=None):
     root = "../" if lang == "ar" else ""
     path = f"{page}.html" if page != "index" else ""
     canonical = f"{SITE}{'ar/' if lang == 'ar' else ''}{path}"
-    image = f"{SITE}images/og/{page}-{lang}.jpg?v={VERSION}"
+    image = f"{SITE}images/og/{og or page}-{lang}.jpg?v={VERSION}"
     alt = "أطلس كوش: " + title if lang == "ar" else title
     return f"""<!doctype html>
 <html lang="{'ar' if lang == 'ar' else 'en'}" dir="{'rtl' if lang == 'ar' else 'ltr'}">
@@ -206,7 +207,7 @@ def head(lang, page, title, description):
     <link rel="stylesheet" href="{FONTS[lang]}" />
     <link rel="stylesheet" href="{root}styles.css?v={VERSION}" />
   </head>
-  <body data-scene="{SCENES[page]}">
+  <body data-scene="{SCENES.get(page, "journey")}">
     <canvas id="stage" aria-hidden="true"></canvas>
     <div class="veil" aria-hidden="true"></div>
     <div class="progress" aria-hidden="true"><span></span></div>
@@ -933,6 +934,166 @@ def to_cinema(lang, page, html):
     return html
 
 
+
+# ---------------------------------------------------------------- articles and stories
+
+KIND = {"article": ("مقالة", "Article"), "story": ("قصة", "Story")}
+ERA = {"kerma": ("كرمة · 2500 – 1500 ق.م", "Kerma · 2500 – 1500 BCE"),
+       "napata": ("نبتة · 900 – 270 ق.م", "Napata · 900 – 270 BCE"),
+       "meroe": ("مروي · 270 ق.م – 350 م", "Meroe · 270 BCE – 350 CE")}
+
+
+def minutes(lang, piece):
+    words = len(" ".join(piece[lang]["body"]).split())
+    n = max(1, -(-words // (170 if lang == "ar" else 210)))
+    if lang == "ar":
+        return "دقيقة قراءة" if n == 1 else ("دقيقتا قراءة" if n == 2 else f"{n} دقائق قراءة")
+    return f"{n} min read"
+
+
+def read_card(lang, piece):
+    ar = lang == "ar"
+    root = "../" if ar else ""
+    c = piece[lang]
+    kind = KIND[piece["kind"]][0 if ar else 1]
+    return (f'          <a class="read-card{" is-story" if piece["kind"] == "story" else ""}" href="read-{piece["slug"]}.html">'
+            f'<img src="{root}images/{piece["image"]}" alt="" loading="lazy" />'
+            f'<span class="read-body"><span class="read-kind">{escape(kind)} · {escape(minutes(lang, piece))}</span>'
+            f'<strong>{escape(c["title"])}</strong><span class="read-dek">{escape(c["dek"])}</span></span></a>\n')
+
+
+def read_section(lang, kingdom):
+    ar = lang == "ar"
+    items = [p for p in PIECES if p["kingdom"] == kingdom]
+    name = UI[lang][kingdom]
+    cards = "".join(read_card(lang, p) for p in items)
+    more = f'        <p class="cta center"><a class="button ghost" href="library.html">{"كل المقالات والقصص" if ar else "All articles and stories"}</a></p>\n'
+    return section("read", f"اقرأ عن {name}" if ar else f"Read about {name}",
+                   f'        <div class="reads">\n{cards}        </div>\n{more}',
+                   "مقالتان وقصة، كل واحدة بمصادرها." if ar else "Two articles and a story, each with its sources.")
+
+
+def strip_stage(html):
+    html = html.replace('    <canvas id="stage" aria-hidden="true"></canvas>\n    <div class="veil" aria-hidden="true"></div>\n', "", 1)
+    return html.replace('<body data-scene=', '<body class="cinema reading-page" data-scene=', 1)
+
+
+def body_html(lines):
+    out = []
+    for line in lines:
+        if line.startswith("## "):
+            out.append(f"        <h2>{escape(line[3:])}</h2>\n")
+        elif line.startswith("> "):
+            out.append(f"        <blockquote><p>{escape(line[2:])}</p></blockquote>\n")
+        else:
+            out.append(f"        <p>{escape(line)}</p>\n")
+    return "".join(out)
+
+
+def read_links(lang):
+    ar = lang == "ar"
+    return site_links(lang) + [("library.html", "المكتبة" if ar else "Library")]
+
+
+def page_read(lang, piece):
+    ar = lang == "ar"
+    root = "../" if ar else ""
+    c = piece[lang]
+    page = f"read-{piece['slug']}"
+    kind = KIND[piece["kind"]][0 if ar else 1]
+    out = [head(lang, page, f"{c['title']} | {'أطلس كوش' if ar else 'Kush Atlas'}", c["dek"], og=piece["kingdom"]),
+           nav(lang, page, read_links(lang))]
+    out.append(f"""    <div id="top" class="hero article-hero">
+      <img class="fallback still" src="{root}images/{piece['image']}" alt="" />
+      <div class="hero-content">
+        <p class="eyebrow">{escape(kind)} · {escape(ERA[piece['kingdom']][0 if ar else 1])}</p>
+        <h1>{escape(c['title'])}</h1>
+        <p class="sub">{escape(c['dek'])}</p>
+        <p class="meta">{escape(minutes(lang, piece))}</p>
+      </div>
+      <p class="credit">{escape(AI_LABEL[lang])}</p>
+    </div>
+    <main class="reading">
+      <article class="article">
+""")
+    if piece["kind"] == "story":
+        out.append(f'        <p class="story-note">{escape(STORY_NOTE[lang])}</p>\n')
+    out.append(body_html(c["body"]))
+    src = "".join(f'          <li>{link(*READ_SOURCES[k])}</li>\n' for k in piece["sources"])
+    out.append(f"""        <aside class="article-sources">
+          <h2>{'المصادر' if ar else 'Sources'}</h2>
+          <ol>
+{src}          </ol>
+          <p class="note">{escape('الصورة أعلى الصفحة إعادة بناء مولّدة بالذكاء الاصطناعي، وليست دليلاً.' if ar else 'The picture at the top is an AI-generated reconstruction, not evidence.')}</p>
+        </aside>
+      </article>
+""")
+    others = [p for p in PIECES if p["kingdom"] == piece["kingdom"] and p is not piece]
+    cards = "".join(read_card(lang, p) for p in others)
+    kname = UI[lang][piece["kingdom"]]
+    out.append(f"""      <section id="more">
+        <h2>{'اقرأ أيضاً' if ar else 'Read next'}</h2>
+        <div class="reads two">
+{cards}        </div>
+        <p class="cta center"><a class="button" href="{piece['kingdom']}.html">{f'ادخل قصة {kname}' if ar else f'Enter the story of {kname}'}</a> <a class="button ghost" href="library.html">{'المكتبة' if ar else 'Library'}</a></p>
+      </section>
+    </main>
+""")
+    out.append(footer(lang))
+    return strip_stage("".join(out))
+
+
+def page_library(lang):
+    ar = lang == "ar"
+    root = "../" if ar else ""
+    title = "المكتبة | أطلس كوش" if ar else "Library | Kush Atlas"
+    desc = ("مقالات وقصص عن ممالك كوش الثلاث، كرمة ونبتة ومروي، كل واحدة بمصادرها." if ar else
+            "Articles and stories about the three kingdoms of Kush, Kerma, Napata and Meroe, each with its sources.")
+    out = [head(lang, "library", title, desc, og="index"), nav(lang, "library", read_links(lang))]
+    out.append(f"""    <div id="top" class="hero article-hero short">
+      <img class="fallback still" src="{root}images/cinema/m-pyramids.jpg" alt="" />
+      <div class="hero-content">
+        <p class="eyebrow">{'كرمة · نبتة · مروي' if ar else 'Kerma · Napata · Meroe'}</p>
+        <h1>{'المكتبة' if ar else 'Library'}</h1>
+        <p class="sub">{escape(desc)}</p>
+      </div>
+      <p class="credit">{escape(AI_LABEL[lang])}</p>
+    </div>
+    <main class="reading">
+""")
+    for k in ("kerma", "napata", "meroe"):
+        cards = "".join(read_card(lang, p) for p in PIECES if p["kingdom"] == k)
+        out.append(f"""      <section id="{k}">
+        <h2>{escape(UI[lang][k])}</h2>
+        <p class="intro">{escape(ERA[k][0 if ar else 1])}</p>
+        <div class="reads">
+{cards}        </div>
+        <p class="cta center"><a class="button ghost" href="{k}.html">{f'ادخل قصة {UI[lang][k]}' if ar else f'Enter the story of {UI[lang][k]}'}</a></p>
+      </section>
+""")
+    out.append("    </main>\n")
+    out.append(footer(lang))
+    return strip_stage("".join(out))
+
+
+def add_reading(lang, page, html):
+    """Put each kingdom's articles before its sources, and a library teaser on the home page."""
+    ar = lang == "ar"
+    label = "اقرأ" if ar else "Read"
+    if page in ("kerma", "napata", "meroe"):
+        html = html.replace('      <section id="sources">', read_section(lang, page) + '      <section id="sources">', 1)
+        html = html.replace('<a href="#creators">', f'<a href="#read">{label}</a>\n        <a href="#creators">', 1)
+    elif page == "index":
+        stories = [p for p in PIECES if p["kind"] == "story"]
+        cards = "".join(read_card(lang, p) for p in stories)
+        teaser = section("library", "المكتبة" if ar else "Library",
+                         f'        <div class="reads">\n{cards}        </div>\n        <p class="cta center"><a class="button" href="library.html">{"كل المقالات والقصص" if ar else "All articles and stories"}</a></p>\n',
+                         "تسع مقالات وقصص عن الممالك الثلاث. ابدأ بالقصص." if ar else "Nine articles and stories about the three kingdoms. Start with the stories.")
+        html = html.replace('      <section id="creators"', teaser + '      <section id="creators"', 1)
+        html = html.replace('<a href="#creators">', f'<a href="library.html">{"المكتبة" if ar else "Library"}</a>\n        <a href="#creators">', 1)
+    return html
+
+
 BUILDERS = {"index": page_index, "kerma": page_kerma, "napata": lambda l: page_kingdom(l, "napata"),
             "meroe": lambda l: page_kingdom(l, "meroe")}
 
@@ -945,6 +1106,12 @@ def main():
             html = BUILDERS[page](lang)
             if cinema_on():
                 html = to_cinema(lang, page, html)
+            html = add_reading(lang, page, html)
+            target.write_text(html, encoding="utf-8")
+            print("wrote", target.relative_to(ROOT))
+        extra = [("library", page_library(lang))] + [(f"read-{p['slug']}", page_read(lang, p)) for p in PIECES]
+        for name, html in extra:
+            target = ROOT / ("ar" if lang == "ar" else "") / f"{name}.html"
             target.write_text(html, encoding="utf-8")
             print("wrote", target.relative_to(ROOT))
 
