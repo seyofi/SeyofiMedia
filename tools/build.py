@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://seyofi.github.io/SeyofiMedia/"
 PAGES = ["index", "kerma", "napata", "meroe", "heroes"]
-VERSION = "7"  # bump to make browsers fetch the new CSS and scripts
+VERSION = "8"  # bump to make browsers fetch the new CSS and scripts
 SCENES = {"index": "journey", "kerma": "kerma", "napata": "napata", "meroe": "meroe", "heroes": "heroes"}
 
 ICON = (
@@ -989,6 +989,17 @@ def to_cinema(lang, page, html):
                   lambda m: m.group(1) + escape(AI_LABEL[lang]) + m.group(2), html, count=1, flags=re.S)
     html = html.replace("<p class=\"cue\">مرّر لتبدأ الرحلة</p>", "<p class=\"cue\">مرّر</p>").replace(
         '<p class="cue">Scroll to travel</p>', '<p class="cue">Scroll</p>')
+    for a, b in (
+        ("This chapter has no generated pictures yet. These prompts are ready: make the picture in a free tool, compare it with the sources, and keep only what holds up.",
+         "The full-screen scenes on this page were made from prompts like these. Make your own in a free tool, compare it with the sources, and keep only what holds up."),
+        ("هذا الفصل بلا صور مولّدة حتى الآن. البرومبتات جاهزة: ولّد الصورة بأداة مجانية، وقارنها بالمصادر، واحتفظ فقط بما يصمد أمامها.",
+         "المشاهد بملء الشاشة في هذه الصفحة صُنعت ببرومبتات مثل هذه. ولّد صورتك بأداة مجانية، وقارنها بالمصادر، واحتفظ فقط بما يصمد أمامها."),
+        ("The scene at the top of this page is a drawn illustration, not a reconstruction. Generated pictures are imagination, not evidence.",
+         "The full-screen scenes on this page are AI-generated reconstructions (Seedream 5.5). Generated pictures are imagination, not evidence."),
+        ("المشهد أعلى الصفحة رسم توضيحي وليس إعادة بناء. الصور المولّدة خيال وليست دليلاً.",
+         "المشاهد بملء الشاشة في هذه الصفحة إعادة بناء مولّدة بالذكاء الاصطناعي (Seedream 5.5). الصور المولّدة خيال وليست دليلاً."),
+    ):
+        html = html.replace(a, b)
     for key, before in shots:
         if still(key):
             marker = f'      <section id="{before}"'
