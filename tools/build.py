@@ -13,7 +13,7 @@ from story import STORIES
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://seyofi.github.io/SeyofiMedia/"
 PAGES = ["index", "kerma", "napata", "meroe"]
-VERSION = "15"  # bump to make browsers fetch the new CSS and scripts
+VERSION = "16"  # bump to make browsers fetch the new CSS and scripts
 SCENES = {"index": "journey", "kerma": "kerma", "napata": "napata", "meroe": "meroe"}
 
 ICON = (
@@ -806,9 +806,9 @@ CINEMA = {
     "m-kandake": ("Meroe · 1st century CE", "مروي · القرن الأول م", "A kandake", "كنداكة",
                   "Some queens of Meroe ruled in their own right, and Greek and Roman writers knew the title.",
                   "حكمت بعض ملكات مروي بأنفسهن، وعرف الكتّاب الإغريق والرومان هذا اللقب."),
-    "m-lion": ("Naqa · 1st century CE", "النقعة · القرن الأول م", "Naqa", "النقعة",
-               "A sandstone temple alone in the desert, where Kush honoured Apedemak, its lion god.",
-               "معبد من الحجر الرملي وحده في الصحراء، حيث كرّمت كوش أبادماك، إلهها الأسد."),
+    "m-lion": ("Naqa · 1st century CE", "النقعة · القرن الأول م", "The Lion Temple", "معبد الأسد",
+               "On its gateway King Natakamani and Queen Amanitore strike their enemies; on its walls stands Apedemak, the lion-headed god of Kush.",
+               "على بوابته يضرب الملك نتكاماني والملكة أماني توري أعداءهما، وعلى جدرانه يقف أبادماك، إله كوش برأس الأسد."),
     "m-iron": ("Meroe · 1st century BCE", "مروي · القرن الأول ق.م", "The iron of Meroe", "حديد مروي",
                "Heaps of slag around the city still mark where Meroe smelted its iron.",
                "ما زالت تلال الخبث حول المدينة تدل على المكان الذي صهرت فيه مروي حديدها."),
