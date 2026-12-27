@@ -17,8 +17,30 @@ function webgl() {
   }
 }
 
-if (canvas && webgl() && !reduced) {
-  start();
+// Add ?debug3d to the address to see why the stage did or did not start.
+function report(text) {
+  if (!location.search.includes("debug3d")) return;
+  const note = document.createElement("p");
+  note.id = "debug3d";
+  note.textContent = `3D: ${text}`;
+  note.style.cssText = "position:fixed;left:1rem;bottom:1rem;z-index:9;background:#000;color:#f5da92;padding:.5rem;font:14px monospace";
+  document.body.append(note);
+}
+
+if (!canvas) {
+  report("no canvas");
+} else if (reduced) {
+  report("reduced motion");
+} else if (!webgl()) {
+  report("no WebGL");
+} else {
+  try {
+    start();
+    report("running");
+  } catch (error) {
+    report(`error ${error.message}`);
+    document.body.classList.remove("has-3d");
+  }
 }
 
 function start() {
