@@ -6,7 +6,7 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.resolve(__dirname, "..");
-const pages = ["index", "kerma", "napata", "meroe", "library", ...fs.readdirSync(root).filter((f) => /^read-.*\.html$/.test(f)).map((f) => f.slice(0, -5))].flatMap((p) => [`${p}.html`, `ar/${p}.html`]);
+const pages = ["index", "kerma", "napata", "meroe", "nubia", "funj", "library", ...fs.readdirSync(root).filter((f) => /^read-.*\.html$/.test(f)).map((f) => f.slice(0, -5))].flatMap((p) => [`${p}.html`, `ar/${p}.html`]);
 let failures = 0;
 const fail = (page, message) => {
   failures += 1;

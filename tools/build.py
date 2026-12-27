@@ -10,12 +10,13 @@ from pathlib import Path
 
 from story import STORIES
 from read import PIECES, W as READ_SOURCES, STORY_NOTE
+from eras import ERAS
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://seyofi.github.io/SeyofiMedia/"
-PAGES = ["index", "kerma", "napata", "meroe"]
-VERSION = "18"  # bump to make browsers fetch the new CSS and scripts
-SCENES = {"index": "journey", "kerma": "kerma", "napata": "napata", "meroe": "meroe"}
+PAGES = ["index", "kerma", "napata", "meroe", "nubia", "funj"]
+VERSION = "19"  # bump to make browsers fetch the new CSS and scripts
+SCENES = {"index": "journey", "kerma": "kerma", "napata": "napata", "meroe": "meroe", "nubia": "nubia", "funj": "funj"}
 
 ICON = (
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
@@ -45,6 +46,8 @@ UI = {
         "kerma": "Kerma",
         "napata": "Napata",
         "meroe": "Meroe",
+        "nubia": "Christian Nubia",
+        "funj": "The Funj",
         "studio": "Prompt Studio",
         "other": "العربية",
         "format": "Format",
@@ -79,6 +82,8 @@ UI = {
         "kerma": "كرمة",
         "napata": "نبتة",
         "meroe": "مروي",
+        "nubia": "النوبة المسيحية",
+        "funj": "الفونج",
         "studio": "استوديو البرومبت",
         "other": "English",
         "format": "النوع",
@@ -178,7 +183,10 @@ def head(lang, page, title, description, og=None, kind="website", ld=None):
     root = "../" if lang == "ar" else ""
     path = f"{page}.html" if page != "index" else ""
     canonical = f"{SITE}{'ar/' if lang == 'ar' else ''}{path}"
-    image = f"{SITE}images/og/{og or page}-{lang}.jpg?v={VERSION}"
+    card = og or page
+    if not (ROOT / "images" / "og" / f"{card}-{lang}.jpg").exists():
+        card = "index"
+    image = f"{SITE}images/og/{card}-{lang}.jpg?v={VERSION}"
     alt = "أطلس كوش: " + title if lang == "ar" else title
     if lang == "en" and page == "index":
         # Arabic is the front door: a first visit to the English home goes to ar/, unless the
@@ -239,7 +247,7 @@ def nav(lang, page, links):
     )
     rail_items = "".join(
         f'<li><a href="{p}.html"{" aria-current=\"page\"" if p == page else ""}><span>{escape(u[p] if p != "index" else u["home"])}</span></a></li>'
-        for p in ("index", "kerma", "napata", "meroe")
+        for p in ("index", "kerma", "napata", "meroe", "nubia", "funj")
     )
     other_lang = "en" if lang == "ar" else "ar"
     return f"""    <header class="nav">
@@ -260,6 +268,8 @@ def site_links(lang):
         ("kerma.html", u["kerma"]),
         ("napata.html", u["napata"]),
         ("meroe.html", u["meroe"]),
+        ("nubia.html", u["nubia"]),
+        ("funj.html", u["funj"]),
     ]
 
 
@@ -726,6 +736,12 @@ def page_kingdom(lang, key):
 # ---------------------------------------------------------------- home
 
 
+def poster_art(root, key):
+    if (ROOT / "images" / "cinema" / f"{key}.jpg").exists():
+        return f'<img src="{root}images/cinema/{key}.jpg" alt="" loading="lazy" />'
+    return '<div class="frame-empty" aria-hidden="true"></div>'
+
+
 def page_index(lang):
     ar = lang == "ar"
     u = UI[lang]
@@ -745,7 +761,7 @@ def page_index(lang):
         <p class="eyebrow">{'كرمة · نبتة · مروي' if ar else 'Kerma · Napata · Meroe'}</p>
         <h1>{'أطلس كوش' if ar else 'Kush Atlas'}</h1>
         <p class="sub">{'حضارات السودان القديم على ضفاف النيل.' if ar else 'The ancient civilizations of Sudan, on the banks of the Nile.'}</p>
-        <p class="lead">{'ثلاث ممالك متتالية عبر ثلاثة آلاف عام: مدن من الطوب اللبن، وملوك حكموا مصر، وأهرامات أكثر مما في مصر. مرّر لتسافر على النيل.' if ar else 'Three kingdoms in turn across three thousand years: cities of mud brick, kings who ruled Egypt, and more pyramids than Egypt has. Scroll to travel the Nile.'}</p>
+        <p class="lead">{'أربعة آلاف عام على النيل: مدن من الطوب اللبن، وملوك حكموا مصر، وأهرامات أكثر مما في مصر، وممالك مسيحية، وسلطنة على النيل الأزرق. مرّر لتسافر على النيل.' if ar else 'Four thousand years on the Nile: cities of mud brick, kings who ruled Egypt, more pyramids than Egypt has, Christian kingdoms, and a sultanate on the Blue Nile. Scroll to travel the Nile.'}</p>
         <p class="cta">
           <a class="button" href="#kingdoms">{'استكشف الممالك' if ar else 'Explore the kingdoms'}</a>
           <a class="button ghost" href="#legacy">{'لماذا كوش' if ar else 'Why Kush matters'}</a>
@@ -764,11 +780,13 @@ def page_index(lang):
         ("kerma.html", f'<img src="{root}images/city.jpg" alt="" loading="lazy" />', u["kerma"], "2500 – 1500 ق.م · الدفوفة والرماة" if ar else "2500 – 1500 BCE · The Deffufa and the archers"),
         ("napata.html", f'<img src="{root}images/cinema/n-barkal.jpg" alt="" loading="lazy" />', u["napata"], "900 – 270 ق.م · جبل البركل وملوك مصر" if ar else "900 – 270 BCE · Jebel Barkal and the kings of Egypt"),
         ("meroe.html", f'<img src="{root}images/cinema/m-pyramids.jpg" alt="" loading="lazy" />', u["meroe"], "270 ق.م – 350 م · الأهرامات والكنداكات" if ar else "270 BCE – 350 CE · Pyramids and queens"),
+        ("nubia.html", poster_art(root, "x-dongola"), u["nubia"], "350 – 1500 م · الكنائس والرماة والبقط" if ar else "350 – 1500 CE · Churches, archers and the Baqt"),
+        ("funj.html", poster_art(root, "f-sennar"), u["funj"], "1504 – 1821 · سنار والنيل الأزرق" if ar else "1504 – 1821 · Sennar and the Blue Nile"),
     ]
     cards = "".join(f'          <a class="poster" href="{h}">{img}<span><strong>{escape(name)}</strong>{escape(note)}</span></a>\n' for h, img, name, note in kingdoms)
     out.append(section("kingdoms", u["chapters"], f'        <div class="posters">\n{cards}        </div>\n',
-                       "ثلاث ممالك متتالية على النيل نفسه، لكل منها مدنها وآثارها ومصادرها." if ar else
-                       "Three kingdoms in turn on the same river, each with its cities, its monuments and its sources."))
+                       "خمس حقب متتالية على النيل نفسه، لكل منها مدنها وآثارها ومصادرها." if ar else
+                       "Five eras in turn on the same river, each with its cities, its monuments and its sources."))
     legacy = [
         ("ملوك حكموا مصر" if ar else "Kings who ruled Egypt",
          f"!{'من نحو 744 إلى 656 ق.م حكم ملوك نبتة مصر بوصفهم الأسرة الخامسة والعشرين، ومنهم بعانخي وطهارقا' if ar else 'From about 744 to 656 BCE the kings of Napata ruled Egypt as its Twenty-fifth Dynasty, among them Piye and Taharqa'} ({link('https://en.wikipedia.org/wiki/Twenty-fifth_Dynasty_of_Egypt', 'ويكيبيديا' if ar else 'Wikipedia')})."),
@@ -842,6 +860,8 @@ SHOTS = {
     "kerma": (None, []),
     "napata": ("n-barkal", []),
     "meroe": ("m-pyramids", []),
+    "nubia": (None, []),
+    "funj": (None, []),
 }
 AI_LABEL = {"en": "AI-generated reconstruction", "ar": "إعادة بناء مولّدة بالذكاء الاصطناعي"}
 
@@ -882,8 +902,8 @@ def story(lang, page):
     for image, beats in cfg["chapters"]:
         out.append(f"""      <div class="chapter">
         <div class="chapter-frame">
-          <img src="{root}images/{image}" alt="" loading="lazy" decoding="async" />
-          <p class="credit">{escape(AI_LABEL[lang])}</p>
+          {f'<img src="{root}images/{image}" alt="" loading="lazy" decoding="async" />' if (ROOT / "images" / image).exists() else '<div class="frame-empty" aria-hidden="true"></div>'}
+          <p class="credit">{escape(AI_LABEL[lang]) if (ROOT / "images" / image).exists() else ""}</p>
         </div>
         <div class="beats">
 """)
@@ -955,6 +975,47 @@ def to_cinema(lang, page, html):
     html = re.sub(r'<img (?:class="([^"]*)" )?src="(?:\.\./)?images/cinema/([a-z-]+)\.jpg"[^>]*/>', motion, html)
     return html
 
+
+
+# ---------------------------------------------------------------- the eras after Kush
+
+
+def page_era(lang, key):
+    ar = lang == "ar"
+    root = "../" if ar else ""
+    cfg = ERAS[key]
+    c = cfg[lang]
+    links = [("index.html", UI[lang]["home"]), ("#kingdom", "الحقبة" if ar else "The Era"),
+             ("#sources", "المصادر" if ar else "Sources"), ("#creators", "للمبدعين" if ar else "For creators")]
+    out = [head(lang, key, c["title"], c["desc"]), nav(lang, key, links)]
+    hero = cfg["hero"]
+    has = (CINEMA_DIR / f"{hero}.jpg").exists()
+    art = (f'<img class="fallback still" src="{root}images/cinema/{hero}.jpg" alt="" />' if has
+           else '<div class="fallback frame-empty" aria-hidden="true"></div>')
+    out.append(f"""    <div id="top" class="hero">
+      {art}
+      <div class="hero-content">
+        <p class="eyebrow">{escape(c['eyebrow'])}</p>
+        <h1>{escape(c['h1'])}</h1>
+        <p class="sub">{escape(c['sub'])}</p>
+        <p class="lead">{escape(c['lead'])}</p>
+        <p class="cta"><a class="button" href="#story">{'ادخل القصة' if ar else 'Enter the story'}</a><a class="button ghost" href="#kingdom">{'الحقبة باختصار' if ar else 'The era in short'}</a></p>
+      </div>
+      <p class="credit">{escape(AI_LABEL[lang]) if has else ''}</p>
+{cue(lang)}    </div>
+""")
+    out.append(facts(c["facts"]))
+    out.append("    <main>\n")
+    label, marks = c["timeline"]
+    out.append(section("kingdom", "الحقبة" if ar else "The Era", timeline(label, marks) + facets(c["facets"]), c["intro"]))
+    out.append(sources(lang, c["sources"]))
+    out.append(creators(lang, UI[lang][key]))
+    cards = '        <div class="gallery even">\n' + "".join(
+        prompt_card(lang, pid, cap_ar if ar else cap_en, text) for pid, cap_en, cap_ar, text in cfg["prompts"]) + "        </div>\n"
+    out.append(section("next", UI[lang]["next"], cards, UI[lang]["next_intro"]))
+    out.append("    </main>\n")
+    out.append(footer(lang))
+    return "".join(out)
 
 
 # ---------------------------------------------------------------- articles and stories
@@ -1124,7 +1185,8 @@ def add_reading(lang, page, html):
 
 
 BUILDERS = {"index": page_index, "kerma": page_kerma, "napata": lambda l: page_kingdom(l, "napata"),
-            "meroe": lambda l: page_kingdom(l, "meroe")}
+            "meroe": lambda l: page_kingdom(l, "meroe"), "nubia": lambda l: page_era(l, "nubia"),
+            "funj": lambda l: page_era(l, "funj")}
 
 
 def main():
