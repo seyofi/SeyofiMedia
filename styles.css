@@ -1428,3 +1428,21 @@ main > .shot + .shot {
     animation: none;
   }
 }
+
+/* ---------- For creators: a quieter band at the end of each page */
+main > section.creators {
+  border-style: dashed;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+
+main > section.creators h2 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+main > section.creators .statement {
+  max-width: 44rem;
+  margin-inline: auto;
+  font-size: 1.05rem;
+}

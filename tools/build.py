@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://seyofi.github.io/SeyofiMedia/"
 PAGES = ["index", "kerma", "napata", "meroe"]
-VERSION = "9"  # bump to make browsers fetch the new CSS and scripts
+VERSION = "10"  # bump to make browsers fetch the new CSS and scripts
 SCENES = {"index": "journey", "kerma": "kerma", "napata": "napata", "meroe": "meroe"}
 
 ICON = (
@@ -65,8 +65,8 @@ UI = {
         "ai": "AI-generated reconstruction",
         "rights": "© 2026 Seyofi Intelligent Core. All rights reserved.",
         "met": "Museum photographs: The Metropolitan Museum of Art, public domain.",
-        "tell": "Copy the prompts, use them, and",
-        "tell_link": "tell us what we got wrong",
+        "tell": "History of ancient Sudan, with sources. Found a mistake?",
+        "tell_link": "Tell us",
         "next": "Pictures To Make Next",
         "next_intro": "This chapter has no generated pictures yet. These prompts are ready: make the picture in a free tool, compare it with the sources, and keep only what holds up.",
         "chapters": "The Kingdoms",
@@ -99,8 +99,8 @@ UI = {
         "ai": "إعادة بناء مولّدة بالذكاء الاصطناعي",
         "rights": "© 2026 Seyofi Intelligent Core. جميع الحقوق محفوظة.",
         "met": "صور المتحف: متحف المتروبوليتان للفنون، ملكية عامة.",
-        "tell": "انسخ البرومبتات واستخدمها، و",
-        "tell_link": "أخبرنا بأي خطأ",
+        "tell": "تاريخ السودان القديم مع مصادره. وجدت خطأ؟ ",
+        "tell_link": "أخبرنا",
         "next": "صور جاهزة للتوليد",
         "next_intro": "هذا الفصل بلا صور مولّدة حتى الآن. البرومبتات جاهزة: ولّد الصورة بأداة مجانية، وقارنها بالمصادر، واحتفظ فقط بما يصمد أمامها.",
         "chapters": "الممالك",
@@ -213,7 +213,6 @@ def nav(lang, page, links):
         f'<li><a href="{p}.html"{" aria-current=\"page\"" if p == page else ""}><span>{escape(u[p] if p != "index" else u["home"])}</span></a></li>'
         for p in ("index", "kerma", "napata", "meroe")
     )
-    studio = "#studio" if page != "index" else "kerma.html#studio"
     other_lang = "en" if lang == "ar" else "ar"
     return f"""    <header class="nav">
       <a class="brand" href="index.html">{'أطلس كوش' if lang == 'ar' else 'Kush Atlas'}</a>
@@ -221,7 +220,6 @@ def nav(lang, page, links):
 {items}
       </nav>
       <a class="lang" href="{switch}" hreflang="{other_lang}" lang="{other_lang}">{u['other']}</a>
-      <a class="button small" href="{studio}">{u['studio']}</a>
     </header>
     <ol class="rail" aria-label="{'الرحلة على النيل' if lang == 'ar' else 'Along the Nile'}">{rail_items}</ol>
 """
@@ -371,6 +369,14 @@ def scene_hero(svg, label, title, sub, lead, ctas, credit, lang="en", eyebrow=""
 """
 
 
+def creators(lang, kingdom):
+    ar = lang == "ar"
+    title = "للمبدعين" if ar else "For Creators"
+    text = (f"إن كنت تصنع صوراً أو فيديو عن {kingdom}، فهذه برومبتات مبنية على ما سبق من تاريخ، تساعد أدوات التوليد على الابتعاد عن الصورة المصرية الشائعة. الصور المولّدة خيال وليست دليلاً."
+            if ar else f"If you make pictures or video about {kingdom}, these prompts are built on the history above and help generators avoid the usual Egyptian look. Generated pictures are imagination, not evidence.")
+    return f'      <section id="creators" class="creators">\n        <h2>{title}</h2>\n        <p class="statement">{escape(text)}</p>\n      </section>\n'
+
+
 def sources(lang, paragraphs):
     title = "المصادر والأمانة" if lang == "ar" else "Sources and Honesty"
     body = "".join(f"        <p>{t(p)}</p>\n" for p in paragraphs)
@@ -407,13 +413,13 @@ def page_kerma(lang):
     u = UI[lang]
     root = "../" if ar else ""
     title = "أطلس كوش: كرمة، أول مملكة كبرى على النيل الأوسط" if ar else "Kush Atlas — Kerma, the first great kingdom of the Middle Nile"
-    desc = ("استكشف مملكة كرمة في السودان وانسخ برومبتات مبنية على التاريخ لصور وفيديو الذكاء الاصطناعي."
-            if ar else "Explore the Kingdom of Kerma in Sudan and copy historically grounded prompts for AI images and video.")
+    desc = ("كرمة، أول مملكة كبرى على النيل الأوسط في السودان: مدينتها ودفوفتها ورماتها وفخارها، مع المصادر."
+            if ar else "Kerma, the first great kingdom of the Middle Nile in Sudan: its city, its Deffufa, its archers and its pottery, with sources.")
     links = [("index.html", u["home"]),
              ("#kingdom", "المملكة" if ar else "The Kingdom"),
              ("#archer", "الرامي" if ar else "The Archer"),
-             ("#gallery", "المعرض" if ar else "Gallery"),
              ("#artifacts", "القطع" if ar else "Artifacts"),
+             ("#creators", "للمبدعين" if ar else "For creators"),
              ("napata.html", u["napata"])]
     out = [head(lang, "kerma", title, desc), nav(lang, "kerma", links)]
     out.append(f"""    <div id="top" class="hero">
@@ -422,10 +428,10 @@ def page_kerma(lang):
         <p class="eyebrow">{'الفصل الأول · نحو 2500 ق.م' if ar else 'Chapter I · c. 2500 BCE'}</p>
         <h1>{'كرمة' if ar else 'Kerma'}</h1>
         <p class="sub">{'أول مملكة كبرى على النيل الأوسط' if ar else 'The first great kingdom of the Middle Nile'}</p>
-        <p class="lead">{escape('قبل أربعة آلاف عام، في ما يُعرف اليوم بشمال السودان، قامت مدينة من الطوب اللبن ورماة مهرة على ضفة النهر. شاهدها، ثم أعد صنعها بأمانة.' if ar else 'Four thousand years ago, in what is now northern Sudan, a city of mud brick and master archers rose beside the river. See it, then recreate it faithfully.')}</p>
+        <p class="lead">{escape('قبل أربعة آلاف عام، في ما يُعرف اليوم بشمال السودان، قامت مدينة من الطوب اللبن ورماة مهرة على ضفة النهر. هذه قصتها كما يرويها علم الآثار.' if ar else 'Four thousand years ago, in what is now northern Sudan, a city of mud brick and master archers rose beside the river. This is its story, as archaeology tells it.')}</p>
         <p class="cta">
-          <a class="button" href="#studio">{'ابدأ بالبرومبتات' if ar else 'Create with the prompts'}</a>
-          <a class="button ghost" href="#kingdom">{'ادخل المملكة' if ar else 'Enter the kingdom'}</a>
+          <a class="button" href="#kingdom">{'ادخل المملكة' if ar else 'Enter the kingdom'}</a>
+          <a class="button ghost" href="#artifacts">{'شاهد القطع' if ar else 'See the artifacts'}</a>
         </p>
       </div>
       <p class="credit">{escape('المشهد ثلاثي الأبعاد رسم توضيحي' if ar else 'The 3D scene is an illustration')}</p>
@@ -484,15 +490,6 @@ def page_kerma(lang):
     ])}        </div>
       </section>
 """)
-    out.append(studio(lang, "kerma", "اختر المشهد، انسخ البرومبت، والصقه في أي أداة توليد." if ar else "Choose your scene. Copy the prompt. Paste it into any generator."))
-    gallery = '        <div class="gallery">\n'
-    gallery += prompt_card(lang, "prompt-hero", "الحراسة فوق كرمة" if ar else "The watch over Kerma", HERO_PROMPT, "hero.jpg", "رامٍ يطل على كرمة والدفوفة الغربية" if ar else "A Kerma archer overlooking the town and the Western Deffufa")
-    gallery += prompt_card(lang, "prompt-city", "زقاق تحت الدفوفة" if ar else "A lane below the Deffufa", CITY_PROMPT, "city.jpg", "زقاق في كرمة القديمة تحت الدفوفة الغربية" if ar else "A lane in ancient Kerma below the Western Deffufa")
-    gallery += prompt_card(lang, "prompt-portrait", "الرامي على ضوء النار" if ar else "The archer by firelight", PORTRAIT_PROMPT, "portrait.jpg", "بورتريه لرامٍ من كرمة على ضوء النار" if ar else "Portrait of a Kerma archer by firelight")
-    gallery += "        </div>\n"
-    out.append(section("gallery", "صُنعت بهذه البرومبتات" if ar else "Made With These Prompts", gallery,
-                       "البرومبتات التي صنعت صور هذه الصفحة. الكلمات نفسها تعطي صورة مختلفة كل مرة، فقارن كل نتيجة بالمصادر." if ar else
-                       "The prompts behind the pictures on this page. The same words give a different picture every time, so compare each result with the sources."))
     met = [("545772", "beaker.jpg", "كأس كرمة الكلاسيكي، نحو 1802 – 1640 ق.م" if ar else "Classic Kerma beaker, c. 1802 – 1640 BCE", "كأس كرمة كلاسيكي بحافة سوداء وقاعدة حمراء" if ar else "Classic Kerma beaker with a black rim and red base"),
            ("546967", "bowl-1.jpg", "طبق من فخار كرمة، نحو 1580 – 1458 ق.م" if ar else "Kerma ware bowl, c. 1580 – 1458 BCE", "طبق من فخار كرمة" if ar else "Kerma ware bowl"),
            ("546969", "bowl-2.jpg", "طبق من فخار كرمة، نحو 1580 – 1458 ق.م" if ar else "Kerma ware bowl, c. 1580 – 1458 BCE", "طبق من فخار كرمة" if ar else "Kerma ware bowl")]
@@ -501,12 +498,6 @@ def page_kerma(lang):
         for oid, img, cap, alt in met) + "        </div>\n"
     out.append(section("artifacts", "من المتحف" if ar else "From the Museum", arts,
                        "قطع حقيقية من فخار كرمة. التصوير: متحف المتروبوليتان للفنون، ملكية عامة." if ar else "Real Kerma ware. Photographs by The Metropolitan Museum of Art, public domain."))
-    leather = f"""        <textarea id="leather-prompt" rows="4" readonly dir="ltr" lang="en" aria-label="{'برومبت مادة الجلد' if ar else 'Leather material prompt'}">{escape(LEATHER_PROMPT)}</textarea>
-        <div class="actions"><button type="button" class="button ghost" data-copy="#leather-prompt">{'انسخ برومبت الجلد' if ar else 'Copy leather prompt'}</button></div>
-"""
-    out.append(section("leather", "المادة: الجلد" if ar else "Material: Leather", leather,
-                       "جلد الماعز والضأن والبقر والإبل، استُخدم في كرمة للعتاد والصنادل والقطع الطقسية. لا تتشابه قطعتان. المراجعة العلمية قيد الانتظار." if ar else
-                       "Goat, sheep, cattle and camel hide, used in Kerma for equipment, sandals and ceremonial objects. No two pieces look alike. Scientific review pending."))
     out.append(sources(lang, [
         "!" + ("هذه الطبعة الأولى مأخوذة من مكتبة أطلس كوش، و<strong>ليست كل عبارة مربوطة بعد بمرجع محدد</strong>. تعامل معها كمسودة، لا كمرجع علمي نهائي." if ar else
                "This first edition is drawn from the Kush Atlas library, and <strong>not every statement is yet linked to a specific citation</strong>. Treat it as a draft, not a final scholarly reference."),
@@ -516,6 +507,22 @@ def page_kerma(lang):
         "مشاهد الناس والأماكن إعادة بناء بالذكاء الاصطناعي وليست دليلاً. أدوات التوليد تخطئ في التفاصيل التاريخية، فراجع كل نتيجة." if ar else
         "Scenes of people and places are AI-generated reconstructions, not evidence. Generators get historical details wrong, so check every result.",
     ]))
+    out.append(creators(lang, "كرمة" if ar else "Kerma"))
+    out.append(studio(lang, "kerma", "اختر المشهد، انسخ البرومبت، والصقه في أي أداة توليد." if ar else "Choose your scene. Copy the prompt. Paste it into any generator."))
+    gallery = '        <div class="gallery">\n'
+    gallery += prompt_card(lang, "prompt-hero", "الحراسة فوق كرمة" if ar else "The watch over Kerma", HERO_PROMPT, "hero.jpg", "رامٍ يطل على كرمة والدفوفة الغربية" if ar else "A Kerma archer overlooking the town and the Western Deffufa")
+    gallery += prompt_card(lang, "prompt-city", "زقاق تحت الدفوفة" if ar else "A lane below the Deffufa", CITY_PROMPT, "city.jpg", "زقاق في كرمة القديمة تحت الدفوفة الغربية" if ar else "A lane in ancient Kerma below the Western Deffufa")
+    gallery += prompt_card(lang, "prompt-portrait", "الرامي على ضوء النار" if ar else "The archer by firelight", PORTRAIT_PROMPT, "portrait.jpg", "بورتريه لرامٍ من كرمة على ضوء النار" if ar else "Portrait of a Kerma archer by firelight")
+    gallery += "        </div>\n"
+    out.append(section("gallery", "صُنعت بهذه البرومبتات" if ar else "Made With These Prompts", gallery,
+                       "البرومبتات التي صنعت صور هذه الصفحة. الكلمات نفسها تعطي صورة مختلفة كل مرة، فقارن كل نتيجة بالمصادر." if ar else
+                       "The prompts behind the pictures on this page. The same words give a different picture every time, so compare each result with the sources."))
+    leather = f"""        <textarea id="leather-prompt" rows="4" readonly dir="ltr" lang="en" aria-label="{'برومبت مادة الجلد' if ar else 'Leather material prompt'}">{escape(LEATHER_PROMPT)}</textarea>
+        <div class="actions"><button type="button" class="button ghost" data-copy="#leather-prompt">{'انسخ برومبت الجلد' if ar else 'Copy leather prompt'}</button></div>
+"""
+    out.append(section("leather", "المادة: الجلد" if ar else "Material: Leather", leather,
+                       "جلد الماعز والضأن والبقر والإبل، استُخدم في كرمة للعتاد والصنادل والقطع الطقسية. لا تتشابه قطعتان. المراجعة العلمية قيد الانتظار." if ar else
+                       "Goat, sheep, cattle and camel hide, used in Kerma for equipment, sandals and ceremonial objects. No two pieces look alike. Scientific review pending."))
     out.append("    </main>\n")
     out.append(footer(lang, met=True, scripts=("atlas.js", "data/kerma.js", "studio.js")))
     return "".join(out)
@@ -533,7 +540,7 @@ KINGDOMS = {
         "prompts": NAPATA_PROMPTS,
         "en": {
             "title": "Kush Atlas — Napata, the kingdom of the sacred mountain",
-            "desc": "Explore Napata and Jebel Barkal in Sudan and copy historically grounded prompts for AI images and video.",
+            "desc": "Napata and Jebel Barkal in Sudan: the sacred mountain, the temple of Amun and the kings who ruled Egypt, with sources.",
             "eyebrow": "Chapter II · c. 900 BCE",
             "h1": "Napata",
             "sub": "The kingdom of the sacred mountain",
@@ -563,7 +570,7 @@ KINGDOMS = {
         },
         "ar": {
             "title": "أطلس كوش: نبتة، مملكة الجبل المقدس",
-            "desc": "استكشف نبتة وجبل البركل في السودان وانسخ برومبتات مبنية على التاريخ لصور وفيديو الذكاء الاصطناعي.",
+            "desc": "نبتة وجبل البركل في السودان: الجبل المقدس ومعبد آمون والملوك الذين حكموا مصر، مع المصادر.",
             "eyebrow": "الفصل الثاني · نحو 900 ق.م",
             "h1": "نبتة",
             "sub": "مملكة الجبل المقدس",
@@ -597,7 +604,7 @@ KINGDOMS = {
         "prompts": MEROE_PROMPTS,
         "en": {
             "title": "Kush Atlas — Meroe, the kingdom of the queens and the pyramids",
-            "desc": "Explore Meroe, Naqa and Musawwarat es-Sufra in Sudan and copy historically grounded prompts for AI images and video.",
+            "desc": "Meroe, Naqa and Musawwarat es-Sufra in Sudan: the pyramids, the queens, the script and the iron of Kush, with sources.",
             "eyebrow": "Chapter III · c. 270 BCE",
             "h1": "Meroe",
             "sub": "The kingdom of queens, iron and pyramids",
@@ -626,7 +633,7 @@ KINGDOMS = {
         },
         "ar": {
             "title": "أطلس كوش: مروي، مملكة الكنداكات والأهرامات",
-            "desc": "استكشف مروي والنقعة والمصورات الصفراء في السودان وانسخ برومبتات مبنية على التاريخ لصور وفيديو الذكاء الاصطناعي.",
+            "desc": "مروي والنقعة والمصورات الصفراء في السودان: الأهرامات والكنداكات والكتابة والحديد في كوش، مع المصادر.",
             "eyebrow": "الفصل الثالث · نحو 270 ق.م",
             "h1": "مروي",
             "sub": "مملكة الكنداكات والحديد والأهرامات",
@@ -663,10 +670,10 @@ def page_kingdom(lang, key):
     cfg = KINGDOMS[key]
     c = cfg[lang]
     links = [("index.html", u["home"]), ("#kingdom", "المملكة" if ar else "The Kingdom"),
-             ("#figure", c["figure_title"]), ("#studio", u["studio"]), ("#next", "الصور" if ar else "Pictures")]
+             ("#figure", c["figure_title"]), ("#sources", "المصادر" if ar else "Sources"), ("#creators", "للمبدعين" if ar else "For creators")]
     out = [head(lang, key, c["title"], c["desc"]), nav(lang, key, links)]
     out.append(scene_hero(cfg["svg"], c["scene"], c["h1"], c["sub"], c["lead"],
-                          [("#studio", "ابدأ بالبرومبتات" if ar else "Create with the prompts"), ("#kingdom", "ادخل المملكة" if ar else "Enter the kingdom")],
+                          [("#kingdom", "ادخل المملكة" if ar else "Enter the kingdom"), ("#figure", c["figure_title"])],
                           u["illustration"], lang, c["eyebrow"]))
     out.append(facts(c["facts"]))
     out.append("    <main>\n")
@@ -674,11 +681,12 @@ def page_kingdom(lang, key):
     out.append(section("kingdom", "المملكة" if ar else "The Kingdom", timeline(label, marks) + facets(c["facets"]), c["intro"]))
     figure = specs(c["specs"]).replace("          <dl", "        <dl") + f'        <p class="note center">{t(c["spec_source"])}</p>\n'
     out.append(section("figure", c["figure_title"], figure, c["figure_intro"]).replace('<section id="figure">', '<section id="figure" class="solo">'))
+    out.append(sources(lang, c["sources"]))
+    out.append(creators(lang, u[key]))
     out.append(studio(lang, key, c["studio_intro"]))
     cards = '        <div class="gallery even">\n' + "".join(
         prompt_card(lang, pid, cap_ar if ar else cap_en, text) for pid, cap_en, cap_ar, text in cfg["prompts"]) + "        </div>\n"
     out.append(section("next", u["next"], cards, u["next_intro"]))
-    out.append(sources(lang, c["sources"]))
     out.append("    </main>\n")
     out.append(footer(lang, scripts=("atlas.js", f"data/{key}.js", "studio.js")))
     return "".join(out)
@@ -691,22 +699,22 @@ def page_index(lang):
     ar = lang == "ar"
     u = UI[lang]
     root = "../" if ar else ""
-    title = "أطلس كوش: شاهد كوش القديمة، ثم اصنعها بأمانة" if ar else "Kush Atlas — See ancient Kush, then create it faithfully"
-    desc = ("دليل بصري مجاني للسودان القديم مع برومبتات مبنية على التاريخ لصور وفيديو الذكاء الاصطناعي: كرمة ونبتة ومروي." if ar else
-            "A free visual guide to ancient Sudan with historically grounded prompts for AI images and video: Kerma, Napata and Meroe.")
+    title = "أطلس كوش: حضارات السودان القديم على النيل" if ar else "Kush Atlas — The ancient civilizations of Sudan on the Nile"
+    desc = ("تاريخ ممالك كوش الثلاث في السودان، كرمة ونبتة ومروي، كما يرويه علم الآثار ومع مصادره." if ar else
+            "The history of the three kingdoms of Kush in Sudan, Kerma, Napata and Meroe, as archaeology tells it, with sources.")
     links = [("#about", "عن الأطلس" if ar else "About"), ("#kingdoms", u["chapters"]),
-             ("#how", "طريقة الاستخدام" if ar else "How it works")]
+             ("#legacy", "لماذا كوش" if ar else "Why Kush"), ("#creators", "للمبدعين" if ar else "For creators")]
     out = [head(lang, "index", title, desc), nav(lang, "index", links)]
     out.append(f"""    <div id="top" class="hero">
       <img class="fallback" src="{root}images/hero.jpg" alt="" />
       <div class="hero-content">
         <p class="eyebrow">{'كرمة · نبتة · مروي' if ar else 'Kerma · Napata · Meroe'}</p>
         <h1>{'أطلس كوش' if ar else 'Kush Atlas'}</h1>
-        <p class="sub">{'شاهد كوش القديمة، ثم اصنعها بأمانة.' if ar else 'See ancient Kush. Then create it, faithfully.'}</p>
-        <p class="lead">{'دليل بصري مجاني لممالك السودان القديمة، لمن يحكي القصص بالصور. مرّر لتسافر على النيل عبر ثلاثة آلاف عام.' if ar else 'A free visual guide to the ancient kingdoms of Sudan, made for people who tell stories with pictures. Scroll to travel the Nile across three thousand years.'}</p>
+        <p class="sub">{'حضارات السودان القديم على ضفاف النيل.' if ar else 'The ancient civilizations of Sudan, on the banks of the Nile.'}</p>
+        <p class="lead">{'ثلاث ممالك متتالية عبر ثلاثة آلاف عام: مدن من الطوب اللبن، وملوك حكموا مصر، وأهرامات أكثر مما في مصر. مرّر لتسافر على النيل.' if ar else 'Three kingdoms in turn across three thousand years: cities of mud brick, kings who ruled Egypt, and more pyramids than Egypt has. Scroll to travel the Nile.'}</p>
         <p class="cta">
           <a class="button" href="#kingdoms">{'استكشف الممالك' if ar else 'Explore the kingdoms'}</a>
-          <a class="button ghost" href="kerma.html#studio">{'اصنع صورتك' if ar else 'Make your own image'}</a>
+          <a class="button ghost" href="#legacy">{'لماذا كوش' if ar else 'Why Kush matters'}</a>
         </p>
       </div>
       <p class="credit">{escape('المشهد ثلاثي الأبعاد رسم توضيحي' if ar else 'The 3D scene is an illustration')}</p>
@@ -714,8 +722,8 @@ def page_index(lang):
     <main>
 """)
     out.append(f"""      <section id="about">
-        <h2>{'ما هذا؟' if ar else 'What Is This?'}</h2>
-        <p class="statement">{escape('اطلب من أداة ذكاء اصطناعي صورة للسودان القديم، وغالباً ستعطيك مصر أو خيالاً بحتاً. أطلس كوش يعطيك التفاصيل لتصيب: من كان هؤلاء الناس، وماذا لبسوا، وماذا بنوا، والكلمات الدقيقة التي تطلب ذلك من أداة التوليد.' if ar else 'Ask an AI tool for ancient Sudan and it often hands you Egypt, or pure fantasy. Kush Atlas gives you the details to get it right: who these people were, what they wore, what they built, and the exact words that ask a generator for it.')}</p>
+        <h2>{'حضارة على النيل' if ar else 'A Civilization on the Nile'}</h2>
+        <p class="statement">{escape('قبل أن تقوم أهرامات مروي بألفي عام، كانت كرمة مدينة كبيرة على النيل. أطلس كوش يحكي قصة ثلاث ممالك سودانية متتالية، كرمة ونبتة ومروي، بما يقوله علم الآثار ومع مصادره.' if ar else 'Two thousand years before the pyramids of Meroe rose, Kerma was already a great town on the Nile. Kush Atlas tells the story of three Sudanese kingdoms in turn, Kerma, Napata and Meroe, as archaeology tells it, with its sources.')}</p>
       </section>
 """)
     kingdoms = [
@@ -725,14 +733,25 @@ def page_index(lang):
     ]
     cards = "".join(f'          <a class="poster" href="{h}">{img}<span><strong>{escape(name)}</strong>{escape(note)}</span></a>\n' for h, img, name, note in kingdoms)
     out.append(section("kingdoms", u["chapters"], f'        <div class="posters">\n{cards}        </div>\n',
-                       "ثلاث ممالك متتالية على النيل نفسه. لكل مملكة حقائقها ومصادرها واستوديو برومبت خاص بها." if ar else
-                       "Three kingdoms in turn on the same river. Each has its facts, its sources and its own Prompt Studio."))
-    steps = [("اختر مشهداً" if ar else "Choose a scene", "الموضوع والأسلوب والزاوية والإضاءة. صورة أو فيديو." if ar else "Pick a subject, a style, a view and the light. Image or video."),
-             ("انسخ البرومبت" if ar else "Copy the prompt", "زر واحد ينسخه مع قائمة ما يجب ألا تحتويه الصورة." if ar else "One button copies it, with the list of things the picture must not contain."),
-             ("الصق وولّد" if ar else "Paste and create", "استخدمه في أي أداة صور أو فيديو. Gemini وCopilot مجانيان." if ar else "Use it in the image or video tool you like. Gemini and Copilot are free.")]
-    items = "".join(f"<li><h3>{escape(a)}</h3><p>{escape(b)}</p></li>" for a, b in steps)
-    out.append(section("how", "طريقة الاستخدام" if ar else "How It Works",
-                       f'        <ol class="steps">{items}</ol>\n        <p class="intro">{escape("لصنّاع الأفلام والمحتوى، والمعلمين والطلاب، وفناني الألعاب والقصص المصورة، وكل مهتم بتاريخ السودان." if ar else "For filmmakers and content creators, teachers and students, game and comic artists, and anyone curious about Sudan’s history.")}</p>\n'))
+                       "ثلاث ممالك متتالية على النيل نفسه، لكل منها مدنها وآثارها ومصادرها." if ar else
+                       "Three kingdoms in turn on the same river, each with its cities, its monuments and its sources."))
+    legacy = [
+        ("ملوك حكموا مصر" if ar else "Kings who ruled Egypt",
+         f"!{'من نحو 744 إلى 656 ق.م حكم ملوك نبتة مصر بوصفهم الأسرة الخامسة والعشرين، ومنهم بعانخي وطهارقا' if ar else 'From about 744 to 656 BCE the kings of Napata ruled Egypt as its Twenty-fifth Dynasty, among them Piye and Taharqa'} ({link('https://en.wikipedia.org/wiki/Twenty-fifth_Dynasty_of_Egypt', 'ويكيبيديا' if ar else 'Wikipedia')})."),
+        ("أهرامات أكثر من مصر" if ar else "More pyramids than Egypt",
+         f"!{'في مروي وحدها أكثر من 200 هرم، صغيرة وشديدة الانحدار، ولكل منها معبد قرابين' if ar else 'Meroe alone has more than 200 pyramids, small and steep, each with an offering chapel'} ({link('https://en.wikipedia.org/wiki/Mero%C3%AB', 'ويكيبيديا' if ar else 'Wikipedia')})."),
+        ("كتابة خاصة بها" if ar else "A script of its own",
+         f"!{'منذ القرن الثالث ق.م كتبت كوش لغتها بالخط المروي. يقرأ العلماء حروفه، لكن اللغة نفسها ما زالت غير مفهومة جيداً' if ar else 'From the 3rd century BCE Kush wrote its language in the Meroitic script. Scholars can read its letters, but the language itself is still poorly understood'} ({link('https://en.wikipedia.org/wiki/Mero%C3%AB', 'ويكيبيديا' if ar else 'Wikipedia')})."),
+        ("تراث عالمي" if ar else "World Heritage",
+         f"!{'اليونسكو تدرج جبل البركل ومواقع نبتة، والمواقع الأثرية لجزيرة مروي، في قائمة التراث العالمي' if ar else 'UNESCO lists Jebel Barkal and the sites of the Napatan region, and the archaeological sites of the Island of Meroe, as World Heritage'} ({link('https://whc.unesco.org/en/list/1073', 'نبتة' if ar else 'Napata')}{'، ' if ar else ', '}{link('https://whc.unesco.org/en/list/1336', 'مروي' if ar else 'Meroe')})."),
+    ]
+    out.append(section("legacy", "لماذا كوش" if ar else "Why Kush Matters", facets(legacy)))
+    out.append(f"""      <section id="creators" class="creators">
+        <h2>{'للمبدعين' if ar else 'For Creators'}</h2>
+        <p class="statement">{escape('في آخر كل مملكة قسم صغير ببرومبتات لصنع صور تلك الحقبة بأمانة، بعيداً عن الصورة المصرية الشائعة.' if ar else 'At the end of each kingdom is a small section of prompts for making pictures of that era faithfully, away from the usual Egyptian look.')}</p>
+        <p class="cta center"><a class="button ghost" href="kerma.html#creators">{'برومبتات كرمة' if ar else 'Kerma prompts'}</a></p>
+      </section>
+""")
     out.append(f"""      <section id="honesty">
         <h2>{'أمين بالتصميم' if ar else 'Honest by Design'}</h2>
         <p class="statement">{escape('الصور المولّدة خيال وليست دليلاً، ونحن نوسمها بذلك. هذه طبعة أولى: ليست كل عبارة لها مرجعها بعد. إن وجدت خطأ، ' if ar else 'Generated pictures are imagination, not evidence, and we label them. This is a first edition: not every statement has its own citation yet. If you find a mistake, ')}{link(ISSUES, 'أخبرنا' if ar else 'tell us')}.</p>
@@ -787,8 +806,8 @@ CINEMA = {
 SHOTS = {
     "index": (None, [("k-deffufa", "kingdoms"), ("n-barkal", "kingdoms"), ("m-pyramids", "kingdoms")]),
     "kerma": (None, [("k-deffufa", "archer"), ("k-potter", "artifacts")]),
-    "napata": ("n-barkal", [("n-king", "figure"), ("n-procession", "studio"), ("n-pyramids", "sources")]),
-    "meroe": ("m-pyramids", [("m-kandake", "figure"), ("m-lion", "studio"), ("m-iron", "sources")]),
+    "napata": ("n-barkal", [("n-king", "figure"), ("n-procession", "creators"), ("n-pyramids", "sources")]),
+    "meroe": ("m-pyramids", [("m-kandake", "figure"), ("m-lion", "creators"), ("m-iron", "sources")]),
 }
 AI_LABEL = {"en": "AI-generated reconstruction", "ar": "إعادة بناء مولّدة بالذكاء الاصطناعي"}
 
