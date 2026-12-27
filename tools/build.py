@@ -13,7 +13,7 @@ from story import STORIES
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://seyofi.github.io/SeyofiMedia/"
 PAGES = ["index", "kerma", "napata", "meroe"]
-VERSION = "14"  # bump to make browsers fetch the new CSS and scripts
+VERSION = "15"  # bump to make browsers fetch the new CSS and scripts
 SCENES = {"index": "journey", "kerma": "kerma", "napata": "napata", "meroe": "meroe"}
 
 ICON = (
@@ -174,7 +174,8 @@ def head(lang, page, title, description):
     root = "../" if lang == "ar" else ""
     path = f"{page}.html" if page != "index" else ""
     canonical = f"{SITE}{'ar/' if lang == 'ar' else ''}{path}"
-    image = f"{SITE}images/hero.jpg"
+    image = f"{SITE}images/og/{page}-{lang}.jpg?v={VERSION}"
+    alt = "أطلس كوش: " + title if lang == "ar" else title
     return f"""<!doctype html>
 <html lang="{'ar' if lang == 'ar' else 'en'}" dir="{'rtl' if lang == 'ar' else 'ltr'}">
   <head>
@@ -187,8 +188,16 @@ def head(lang, page, title, description):
     <meta property="og:description" content="{escape(description)}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{canonical}" />
+    <meta property="og:site_name" content="{'أطلس كوش' if lang == 'ar' else 'Kush Atlas'}" />
+    <meta property="og:locale" content="{'ar_AR' if lang == 'ar' else 'en_US'}" />
     <meta property="og:image" content="{image}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{escape(alt)}" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{escape(title)}" />
+    <meta name="twitter:description" content="{escape(description)}" />
+    <meta name="twitter:image" content="{image}" />
     <link rel="canonical" href="{canonical}" />
     <link rel="alternate" hreflang="en" href="{SITE}{path}" />
     <link rel="alternate" hreflang="ar" href="{SITE}ar/{path}" />

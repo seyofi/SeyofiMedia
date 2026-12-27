@@ -1656,3 +1656,31 @@ video.fallback,
 .chapter-frame video {
   transform: scale(calc(1.08 - var(--p, 0) * 0.06));
 }
+
+/* ---------- Phones: stable heights under the address bar, and no overlap at the bottom */
+@supports (height: 100svh) {
+  .chapter-frame { height: 100svh; }
+  .beats { margin-top: -100svh; }
+  .beat { min-height: 100svh; }
+  .beat:last-child { min-height: 120svh; }
+}
+
+@media (max-width: 700px) {
+  .chapter-frame .credit {
+    inset-inline-end: auto;
+    inset-inline-start: 1rem;
+    bottom: auto;
+    top: calc(6vh + 5.2rem);
+    font-size: 0.7rem;
+  }
+  .era {
+    bottom: calc(6vh + 0.6rem);
+    font-size: 1.15rem;
+  }
+  .beat {
+    padding-inline: 1rem;
+  }
+  .beat-card {
+    max-width: 100%;
+  }
+}
