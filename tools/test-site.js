@@ -23,7 +23,7 @@ for (const page of pages) {
 
   try {
     for (const src of scripts) {
-      w.eval(fs.readFileSync(path.join(path.dirname(file), src), "utf8"));
+      w.eval(fs.readFileSync(path.join(path.dirname(file), src.split("?")[0]), "utf8"));
     }
   } catch (error) {
     fail(page, `script error ${error.message}`);

@@ -18,9 +18,12 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0806'/%3E%3Cpath d='M7 25l2-14h14l2 14z' fill='%23d4a54a'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=3" />
   </head>
-  <body>
+  <body data-scene="kerma">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"><span></span></div>
     <header class="nav">
       <a class="brand" href="index.html">Kush Atlas</a>
       <nav aria-label="Sections">
@@ -35,9 +38,11 @@
       <a class="lang" href="ar/kerma.html" hreflang="ar" lang="ar">العربية</a>
       <a class="button small" href="#studio">Prompt Studio</a>
     </header>
+    <ol class="rail" aria-label="Along the Nile"><li><a href="index.html"><span>Home</span></a></li><li><a href="kerma.html" aria-current="page"><span>Kerma</span></a></li><li><a href="napata.html"><span>Napata</span></a></li><li><a href="meroe.html"><span>Meroe</span></a></li><li><a href="heroes.html"><span>Kush Heroes</span></a></li></ol>
     <div id="top" class="hero">
-      <img class="hero-image" src="images/hero.jpg" alt="A Kerma archer overlooking the town and the Western Deffufa at sunset (AI-generated reconstruction)" />
+      <img class="fallback" src="images/hero.jpg" alt="A Kerma archer overlooking the town and the Western Deffufa at sunset (AI-generated reconstruction)" />
       <div class="hero-content">
+        <p class="eyebrow">Chapter I · c. 2500 BCE</p>
         <h1>Kerma</h1>
         <p class="sub">The first great kingdom of the Middle Nile</p>
         <p class="lead">Four thousand years ago, in what is now northern Sudan, a city of mud brick and master archers rose beside the river. See it, then recreate it faithfully.</p>
@@ -46,15 +51,16 @@
           <a class="button ghost" href="#kingdom">Enter the kingdom</a>
         </p>
       </div>
-      <p class="credit">AI-generated reconstruction</p>
+      <p class="credit">The 3D scene is an illustration</p>
+      <p class="cue">Scroll to travel</p>
     </div>
     <dl class="facts"><div><dt>Era</dt><dd>2500 – 1500 BCE</dd></div><div><dt>Land</dt><dd>Upper Nubia, Sudan</dd></div><div><dt>Capital</dt><dd>Kerma</dd></div><div><dt>Famed for</dt><dd>Archers and fine pottery</dd></div></dl>
     <main>
-      <section class="posters" aria-label="Chapters">
+      <section class="posters-only" aria-label="Chapters"><div class="posters">
         <a class="poster" href="#kingdom"><img src="images/city.jpg" alt="" loading="lazy" /><span><strong>The City</strong>Mud brick and the great Deffufa</span></a>
         <a class="poster" href="#archer"><img src="images/portrait.jpg" alt="" loading="lazy" /><span><strong>The Archer</strong>Bow, reed arrows, leather</span></a>
         <a class="poster" href="#artifacts"><img src="images/beaker.jpg" alt="" loading="lazy" /><span><strong>The Craft</strong>Red pottery with black rims</span></a>
-      </section>
+      </div></section>
       <section id="kingdom">
         <h2>The Kingdom</h2>
         <p class="intro">Kerma grew independently into the earliest large indigenous kingdom of the Middle Nile, bound to ancient Egypt and to lands deeper in Africa by diplomacy, war and trade.</p>
@@ -196,8 +202,10 @@ Avoid: plastic, rubber, synthetic leather, repeated texture, procedural pattern,
         © 2026 Seyofi Intelligent Core. All rights reserved.<br />Museum photographs: The Metropolitan Museum of Art, public domain.
       </p>
     </footer>
-    <script src="js/atlas.js"></script>
-    <script src="js/data/kerma.js"></script>
-    <script src="js/studio.js"></script>
+    <script src="js/atlas.js?v=3"></script>
+    <script src="js/data/kerma.js?v=3"></script>
+    <script src="js/studio.js?v=3"></script>
+    <script src="js/motion.js?v=3"></script>
+    <script type="module" src="js/scene3d.js?v=3"></script>
   </body>
 </html>

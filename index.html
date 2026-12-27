@@ -18,9 +18,12 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0806'/%3E%3Cpath d='M7 25l2-14h14l2 14z' fill='%23d4a54a'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=3" />
   </head>
-  <body>
+  <body data-scene="journey">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"><span></span></div>
     <header class="nav">
       <a class="brand" href="index.html">Kush Atlas</a>
       <nav aria-label="Sections">
@@ -32,20 +35,21 @@
       <a class="lang" href="ar/index.html" hreflang="ar" lang="ar">العربية</a>
       <a class="button small" href="kerma.html#studio">Prompt Studio</a>
     </header>
-    <div id="top" class="welcome">
-      <div class="welcome-text">
+    <ol class="rail" aria-label="Along the Nile"><li><a href="index.html" aria-current="page"><span>Home</span></a></li><li><a href="kerma.html"><span>Kerma</span></a></li><li><a href="napata.html"><span>Napata</span></a></li><li><a href="meroe.html"><span>Meroe</span></a></li><li><a href="heroes.html"><span>Kush Heroes</span></a></li></ol>
+    <div id="top" class="hero">
+      <img class="fallback" src="images/hero.jpg" alt="" />
+      <div class="hero-content">
+        <p class="eyebrow">Kerma · Napata · Meroe</p>
         <h1>Kush Atlas</h1>
         <p class="sub">See ancient Kush. Then create it, faithfully.</p>
-        <p class="lead">A free visual guide to the ancient kingdoms of Sudan, made for people who tell stories with pictures: Kerma, Napata and Meroe.</p>
+        <p class="lead">A free visual guide to the ancient kingdoms of Sudan, made for people who tell stories with pictures. Scroll to travel the Nile across three thousand years.</p>
         <p class="cta">
           <a class="button" href="#kingdoms">Explore the kingdoms</a>
           <a class="button ghost" href="kerma.html#studio">Make your own image</a>
         </p>
       </div>
-      <figure>
-        <img src="images/portrait.jpg" alt="A Kerma archer by firelight (AI-generated reconstruction)" />
-        <figcaption>AI-generated reconstruction</figcaption>
-      </figure>
+      <p class="credit">The 3D scene is an illustration</p>
+      <p class="cue">Scroll to travel</p>
     </div>
     <main>
       <section id="about">
@@ -115,6 +119,7 @@
         © 2026 Seyofi Intelligent Core. All rights reserved.
       </p>
     </footer>
-
+    <script src="js/motion.js?v=3"></script>
+    <script type="module" src="js/scene3d.js?v=3"></script>
   </body>
 </html>

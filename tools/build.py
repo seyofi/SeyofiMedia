@@ -11,6 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://seyofi.github.io/SeyofiMedia/"
 PAGES = ["index", "kerma", "napata", "meroe", "heroes"]
+VERSION = "3"  # bump to make browsers fetch the new CSS and scripts
+SCENES = {"index": "journey", "kerma": "kerma", "napata": "napata", "meroe": "meroe", "heroes": "heroes"}
 
 ICON = (
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
@@ -195,9 +197,12 @@ def head(lang, page, title, description):
     <link rel="icon" href="{ICON}" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="{FONTS[lang]}" />
-    <link rel="stylesheet" href="{root}styles.css" />
+    <link rel="stylesheet" href="{root}styles.css?v={VERSION}" />
   </head>
-  <body>
+  <body data-scene="{SCENES[page]}">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"><span></span></div>
 """
 
 
@@ -205,7 +210,13 @@ def nav(lang, page, links):
     u = UI[lang]
     file = f"{page}.html"
     switch = f"../{file}" if lang == "ar" else f"ar/{file}"
-    items = "\n".join(f'        <a href="{href}">{escape(label)}</a>' for href, label in links)
+    items = "\n".join(
+        f'        <a href="{href}"{" aria-current=\"page\"" if href == file else ""}>{escape(label)}</a>' for href, label in links
+    )
+    rail_items = "".join(
+        f'<li><a href="{p}.html"{" aria-current=\"page\"" if p == page else ""}><span>{escape(u[p] if p != "index" else u["home"])}</span></a></li>'
+        for p in ("index", "kerma", "napata", "meroe", "heroes")
+    )
     studio = "#studio" if page != "index" else "kerma.html#studio"
     other_lang = "en" if lang == "ar" else "ar"
     return f"""    <header class="nav">
@@ -216,6 +227,7 @@ def nav(lang, page, links):
       <a class="lang" href="{switch}" hreflang="{other_lang}" lang="{other_lang}">{u['other']}</a>
       <a class="button small" href="{studio}">{u['studio']}</a>
     </header>
+    <ol class="rail" aria-label="{'الرحلة على النيل' if lang == 'ar' else 'Along the Nile'}">{rail_items}</ol>
 """
 
 
@@ -233,7 +245,8 @@ def site_links(lang):
 def footer(lang, met=False, scripts=()):
     u = UI[lang]
     root = "../" if lang == "ar" else ""
-    tags = "\n".join(f'    <script src="{root}js/{name}"></script>' for name in scripts)
+    tags = "\n".join(f'    <script src="{root}js/{name}?v={VERSION}"></script>' for name in (*scripts, "motion.js"))
+    tags += f'\n    <script type="module" src="{root}js/scene3d.js?v={VERSION}"></script>'
     return f"""    <footer>
       <p>{'أطلس كوش' if lang == 'ar' else 'Kush Atlas'}. {escape(u['tell'])}{'' if lang == 'ar' else ' '}{link(ISSUES, u['tell_link'])}.</p>
       <p class="rights">
@@ -342,18 +355,24 @@ def section(sid, title, inner, intro=None):
     return f'      <section id="{sid}">\n        <h2>{escape(title)}</h2>\n{lead}{inner}      </section>\n'
 
 
-def scene_hero(svg, label, title, sub, lead, ctas, credit):
+def cue(lang):
+    return f'      <p class="cue">{"مرّر لتبدأ الرحلة" if lang == "ar" else "Scroll to travel"}</p>\n'
+
+
+def scene_hero(svg, label, title, sub, lead, ctas, credit, lang="en", eyebrow=""):
     buttons = "".join(f'<a class="button{" ghost" if i else ""}" href="{h}">{escape(l)}</a>' for i, (h, l) in enumerate(ctas))
+    art = svg.format(label=escape(label)).replace('<svg class="scene"', '<svg class="fallback scene"')
+    top = f'        <p class="eyebrow">{escape(eyebrow)}</p>\n' if eyebrow else ""
     return f"""    <div id="top" class="hero">
-      {svg.format(label=escape(label))}
+      {art}
       <div class="hero-content">
-        <h1>{escape(title)}</h1>
+{top}        <h1>{escape(title)}</h1>
         <p class="sub">{escape(sub)}</p>
         <p class="lead">{t(lead)}</p>
         <p class="cta">{buttons}</p>
       </div>
       <p class="credit">{escape(credit)}</p>
-    </div>
+{cue(lang)}    </div>
 """
 
 
@@ -415,8 +434,9 @@ def page_kerma(lang):
              ("heroes.html", u["heroes"])]
     out = [head(lang, "kerma", title, desc), nav(lang, "kerma", links)]
     out.append(f"""    <div id="top" class="hero">
-      <img class="hero-image" src="{root}images/hero.jpg" alt="{escape('رامٍ من كرمة يطل على البلدة والدفوفة الغربية عند الغروب' if ar else 'A Kerma archer overlooking the town and the Western Deffufa at sunset')} ({escape(u['ai'])})" />
+      <img class="fallback" src="{root}images/hero.jpg" alt="{escape('رامٍ من كرمة يطل على البلدة والدفوفة الغربية عند الغروب' if ar else 'A Kerma archer overlooking the town and the Western Deffufa at sunset')} ({escape(u['ai'])})" />
       <div class="hero-content">
+        <p class="eyebrow">{'الفصل الأول · نحو 2500 ق.م' if ar else 'Chapter I · c. 2500 BCE'}</p>
         <h1>{'كرمة' if ar else 'Kerma'}</h1>
         <p class="sub">{'أول مملكة كبرى على النيل الأوسط' if ar else 'The first great kingdom of the Middle Nile'}</p>
         <p class="lead">{escape('قبل أربعة آلاف عام، في ما يُعرف اليوم بشمال السودان، قامت مدينة من الطوب اللبن ورماة مهرة على ضفة النهر. شاهدها، ثم أعد صنعها بأمانة.' if ar else 'Four thousand years ago, in what is now northern Sudan, a city of mud brick and master archers rose beside the river. See it, then recreate it faithfully.')}</p>
@@ -425,8 +445,8 @@ def page_kerma(lang):
           <a class="button ghost" href="#kingdom">{'ادخل المملكة' if ar else 'Enter the kingdom'}</a>
         </p>
       </div>
-      <p class="credit">{escape(u['ai'])}</p>
-    </div>
+      <p class="credit">{escape('المشهد ثلاثي الأبعاد رسم توضيحي' if ar else 'The 3D scene is an illustration')}</p>
+{cue(lang)}    </div>
 """)
     out.append(facts([
         ("الحقبة" if ar else "Era", "2500 – 1500 ق.م" if ar else "2500 – 1500 BCE"),
@@ -435,11 +455,11 @@ def page_kerma(lang):
         ("اشتهرت بـ" if ar else "Famed for", "الرماة والفخار الرفيع" if ar else "Archers and fine pottery"),
     ]))
     out.append("    <main>\n")
-    out.append(f"""      <section class="posters" aria-label="{'الفصول' if ar else 'Chapters'}">
+    out.append(f"""      <section class="posters-only" aria-label="{'الفصول' if ar else 'Chapters'}"><div class="posters">
         <a class="poster" href="#kingdom"><img src="{root}images/city.jpg" alt="" loading="lazy" /><span><strong>{'المدينة' if ar else 'The City'}</strong>{'الطوب اللبن والدفوفة العظيمة' if ar else 'Mud brick and the great Deffufa'}</span></a>
         <a class="poster" href="#archer"><img src="{root}images/portrait.jpg" alt="" loading="lazy" /><span><strong>{'الرامي' if ar else 'The Archer'}</strong>{'القوس وسهام القصب والجلد' if ar else 'Bow, reed arrows, leather'}</span></a>
         <a class="poster" href="#artifacts"><img src="{root}images/beaker.jpg" alt="" loading="lazy" /><span><strong>{'الحرفة' if ar else 'The Craft'}</strong>{'فخار أحمر بحواف سوداء' if ar else 'Red pottery with black rims'}</span></a>
-      </section>
+      </div></section>
 """)
     deff = link("https://en.wikipedia.org/wiki/Western_Deffufa", "نحو 50 × 25 متراً وارتفاع 18 متراً" if ar else "50 by 25 metres and 18 high")
     inner = timeline("امتدت كرمة من 2500 إلى 1500 ق.م" if ar else "Kerma lasted from 2500 to 1500 BCE", [
@@ -535,6 +555,7 @@ KINGDOMS = {
         "en": {
             "title": "Kush Atlas — Napata, the kingdom of the sacred mountain",
             "desc": "Explore Napata and Jebel Barkal in Sudan and copy historically grounded prompts for AI images and video.",
+            "eyebrow": "Chapter II · c. 900 BCE",
             "h1": "Napata",
             "sub": "The kingdom of the sacred mountain",
             "lead": "Below a lone mesa by the Nile, the kings of Kush were crowned, and for nearly a century they also ruled Egypt.",
@@ -566,6 +587,7 @@ KINGDOMS = {
         "ar": {
             "title": "أطلس كوش: نبتة، مملكة الجبل المقدس",
             "desc": "استكشف نبتة وجبل البركل في السودان وانسخ برومبتات مبنية على التاريخ لصور وفيديو الذكاء الاصطناعي.",
+            "eyebrow": "الفصل الثاني · نحو 900 ق.م",
             "h1": "نبتة",
             "sub": "مملكة الجبل المقدس",
             "lead": "تحت جبل منفرد على ضفة النيل كان ملوك كوش يُتوَّجون، وحكموا مصر أيضاً قرابة قرن.",
@@ -601,6 +623,7 @@ KINGDOMS = {
         "en": {
             "title": "Kush Atlas — Meroe, the kingdom of the queens and the pyramids",
             "desc": "Explore Meroe, Naqa and Musawwarat es-Sufra in Sudan and copy historically grounded prompts for AI images and video.",
+            "eyebrow": "Chapter III · c. 270 BCE",
             "h1": "Meroe",
             "sub": "The kingdom of queens, iron and pyramids",
             "lead": "South of Napata, the last royal city of Kush rose by the Nile, with more pyramids than Egypt and a script of its own.",
@@ -631,6 +654,7 @@ KINGDOMS = {
         "ar": {
             "title": "أطلس كوش: مروي، مملكة الكنداكات والأهرامات",
             "desc": "استكشف مروي والنقعة والمصورات الصفراء في السودان وانسخ برومبتات مبنية على التاريخ لصور وفيديو الذكاء الاصطناعي.",
+            "eyebrow": "الفصل الثالث · نحو 270 ق.م",
             "h1": "مروي",
             "sub": "مملكة الكنداكات والحديد والأهرامات",
             "lead": "جنوب نبتة قامت آخر مدن كوش الملكية على ضفة النيل، فيها أهرامات أكثر من مصر وكتابة خاصة بها.",
@@ -673,7 +697,7 @@ def page_kingdom(lang, key):
     out = [head(lang, key, c["title"], c["desc"]), nav(lang, key, links)]
     out.append(scene_hero(cfg["svg"], c["scene"], c["h1"], c["sub"], c["lead"],
                           [("#studio", "ابدأ بالبرومبتات" if ar else "Create with the prompts"), ("#kingdom", "ادخل المملكة" if ar else "Enter the kingdom")],
-                          u["illustration"]))
+                          u["illustration"], lang, c["eyebrow"]))
     out.append(facts(c["facts"]))
     out.append("    <main>\n")
     label, marks = c["timeline"]
@@ -748,7 +772,7 @@ def page_heroes(lang):
                           "ثلاثة أطفال وعالمة آثار يحلّون ألغازاً حقيقية في مواقع السودان التاريخية. هذه الصفحة مرجعهم البصري الثابت." if ar else
                           "Three children and an archaeologist solve real puzzles at Sudan's historic sites. This page is their fixed visual reference.",
                           [("#studio", "ابدأ بالبرومبتات" if ar else "Create with the prompts"), ("#characters", "تعرّف على الأبطال" if ar else "Meet the heroes")],
-                          u["illustration"]))
+                          u["illustration"], lang, "مرجع المسلسل" if ar else "The series reference"))
     out.append("    <main>\n")
     cards = '        <div class="cast">\n'
     for cid, en, arn, age_en, age_ar, d_en, d_ar, colours in CHARACTERS:
@@ -810,21 +834,20 @@ def page_index(lang):
     links = [("#about", "عن الأطلس" if ar else "About"), ("#kingdoms", u["chapters"]),
              ("#series", u["heroes"]), ("#how", "طريقة الاستخدام" if ar else "How it works")]
     out = [head(lang, "index", title, desc), nav(lang, "index", links)]
-    out.append(f"""    <div id="top" class="welcome">
-      <div class="welcome-text">
+    out.append(f"""    <div id="top" class="hero">
+      <img class="fallback" src="{root}images/hero.jpg" alt="" />
+      <div class="hero-content">
+        <p class="eyebrow">{'كرمة · نبتة · مروي' if ar else 'Kerma · Napata · Meroe'}</p>
         <h1>{'أطلس كوش' if ar else 'Kush Atlas'}</h1>
         <p class="sub">{'شاهد كوش القديمة، ثم اصنعها بأمانة.' if ar else 'See ancient Kush. Then create it, faithfully.'}</p>
-        <p class="lead">{'دليل بصري مجاني لممالك السودان القديمة، لمن يحكي القصص بالصور: كرمة ونبتة ومروي.' if ar else 'A free visual guide to the ancient kingdoms of Sudan, made for people who tell stories with pictures: Kerma, Napata and Meroe.'}</p>
+        <p class="lead">{'دليل بصري مجاني لممالك السودان القديمة، لمن يحكي القصص بالصور. مرّر لتسافر على النيل عبر ثلاثة آلاف عام.' if ar else 'A free visual guide to the ancient kingdoms of Sudan, made for people who tell stories with pictures. Scroll to travel the Nile across three thousand years.'}</p>
         <p class="cta">
           <a class="button" href="#kingdoms">{'استكشف الممالك' if ar else 'Explore the kingdoms'}</a>
           <a class="button ghost" href="kerma.html#studio">{'اصنع صورتك' if ar else 'Make your own image'}</a>
         </p>
       </div>
-      <figure>
-        <img src="{root}images/portrait.jpg" alt="{'رامٍ من كرمة على ضوء النار' if ar else 'A Kerma archer by firelight'} ({escape(u['ai'])})" />
-        <figcaption>{escape(u['ai'])}</figcaption>
-      </figure>
-    </div>
+      <p class="credit">{escape('المشهد ثلاثي الأبعاد رسم توضيحي' if ar else 'The 3D scene is an illustration')}</p>
+{cue(lang)}    </div>
     <main>
 """)
     out.append(f"""      <section id="about">

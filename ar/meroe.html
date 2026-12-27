@@ -18,9 +18,12 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0806'/%3E%3Cpath d='M7 25l2-14h14l2 14z' fill='%23d4a54a'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" />
-    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../styles.css?v=3" />
   </head>
-  <body>
+  <body data-scene="meroe">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"><span></span></div>
     <header class="nav">
       <a class="brand" href="index.html">أطلس كوش</a>
       <nav aria-label="الأقسام">
@@ -34,8 +37,9 @@
       <a class="lang" href="../meroe.html" hreflang="en" lang="en">English</a>
       <a class="button small" href="#studio">استوديو البرومبت</a>
     </header>
+    <ol class="rail" aria-label="الرحلة على النيل"><li><a href="index.html"><span>الرئيسية</span></a></li><li><a href="kerma.html"><span>كرمة</span></a></li><li><a href="napata.html"><span>نبتة</span></a></li><li><a href="meroe.html" aria-current="page"><span>مروي</span></a></li><li><a href="heroes.html"><span>أبطال كوش</span></a></li></ol>
     <div id="top" class="hero">
-      <svg class="scene" viewBox="0 0 1200 600" role="img" aria-label="أهرامات مروي عند الغروب" preserveAspectRatio="xMidYMid slice">
+      <svg class="fallback scene" viewBox="0 0 1200 600" role="img" aria-label="أهرامات مروي عند الغروب" preserveAspectRatio="xMidYMid slice">
   <defs>
     <linearGradient id="sky-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140c07"/><stop offset=".55" stop-color="#5a2a12"/><stop offset="1" stop-color="#c8743a"/></linearGradient>
   </defs>
@@ -53,12 +57,14 @@
   <g fill="#0a0806"><path d="M150 500 q-40-30-90-20 q55-10 85 0 q-30-40-80-45 q55 5 85 35 q5-45 40-70 q-25 35-30 72 q40-30 90-25 q-50 5-80 40 z"/></g>
 </svg>
       <div class="hero-content">
+        <p class="eyebrow">الفصل الثالث · نحو 270 ق.م</p>
         <h1>مروي</h1>
         <p class="sub">مملكة الكنداكات والحديد والأهرامات</p>
         <p class="lead">جنوب نبتة قامت آخر مدن كوش الملكية على ضفة النيل، فيها أهرامات أكثر من مصر وكتابة خاصة بها.</p>
         <p class="cta"><a class="button" href="#studio">ابدأ بالبرومبتات</a><a class="button ghost" href="#kingdom">ادخل المملكة</a></p>
       </div>
       <p class="credit">رسم توضيحي، وليس إعادة بناء</p>
+      <p class="cue">مرّر لتبدأ الرحلة</p>
     </div>
     <dl class="facts"><div><dt>الحقبة</dt><dd>نحو 270 ق.م – 350 م</dd></div><div><dt>الأرض</dt><dd>وسط السودان</dd></div><div><dt>العاصمة</dt><dd>مروي</dd></div><div><dt>اشتهرت بـ</dt><dd>الأهرامات والحديد وكتابتها الخاصة</dd></div></dl>
     <main>
@@ -171,8 +177,10 @@
         © 2026 Seyofi Intelligent Core. جميع الحقوق محفوظة.
       </p>
     </footer>
-    <script src="../js/atlas.js"></script>
-    <script src="../js/data/meroe.js"></script>
-    <script src="../js/studio.js"></script>
+    <script src="../js/atlas.js?v=3"></script>
+    <script src="../js/data/meroe.js?v=3"></script>
+    <script src="../js/studio.js?v=3"></script>
+    <script src="../js/motion.js?v=3"></script>
+    <script type="module" src="../js/scene3d.js?v=3"></script>
   </body>
 </html>

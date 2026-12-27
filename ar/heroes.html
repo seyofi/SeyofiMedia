@@ -18,9 +18,12 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0806'/%3E%3Cpath d='M7 25l2-14h14l2 14z' fill='%23d4a54a'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" />
-    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../styles.css?v=3" />
   </head>
-  <body>
+  <body data-scene="heroes">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"><span></span></div>
     <header class="nav">
       <a class="brand" href="index.html">أطلس كوش</a>
       <nav aria-label="الأقسام">
@@ -33,8 +36,9 @@
       <a class="lang" href="../heroes.html" hreflang="en" lang="en">English</a>
       <a class="button small" href="#studio">استوديو البرومبت</a>
     </header>
+    <ol class="rail" aria-label="الرحلة على النيل"><li><a href="index.html"><span>الرئيسية</span></a></li><li><a href="kerma.html"><span>كرمة</span></a></li><li><a href="napata.html"><span>نبتة</span></a></li><li><a href="meroe.html"><span>مروي</span></a></li><li><a href="heroes.html" aria-current="page"><span>أبطال كوش</span></a></li></ol>
     <div id="top" class="hero">
-      <svg class="scene" viewBox="0 0 1200 600" role="img" aria-label="ياسين وميرا وزياد أمام أهرامات مروي" preserveAspectRatio="xMidYMid slice">
+      <svg class="fallback scene" viewBox="0 0 1200 600" role="img" aria-label="ياسين وميرا وزياد أمام أهرامات مروي" preserveAspectRatio="xMidYMid slice">
   <defs>
     <linearGradient id="sky-h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a3a5c"/><stop offset=".6" stop-color="#c47a3a"/><stop offset="1" stop-color="#d4a840"/></linearGradient>
   </defs>
@@ -52,12 +56,14 @@
   </g>
 </svg>
       <div class="hero-content">
+        <p class="eyebrow">مرجع المسلسل</p>
         <h1>رحلة أبطال كوش</h1>
         <p class="sub">مسلسل رسوم متحركة عربي عن آثار السودان</p>
         <p class="lead">ثلاثة أطفال وعالمة آثار يحلّون ألغازاً حقيقية في مواقع السودان التاريخية. هذه الصفحة مرجعهم البصري الثابت.</p>
         <p class="cta"><a class="button" href="#studio">ابدأ بالبرومبتات</a><a class="button ghost" href="#characters">تعرّف على الأبطال</a></p>
       </div>
       <p class="credit">رسم توضيحي، وليس إعادة بناء</p>
+      <p class="cue">مرّر لتبدأ الرحلة</p>
     </div>
     <main>
       <section id="characters">
@@ -165,8 +171,10 @@
         © 2026 Seyofi Intelligent Core. جميع الحقوق محفوظة.
       </p>
     </footer>
-    <script src="../js/atlas.js"></script>
-    <script src="../js/data/heroes.js"></script>
-    <script src="../js/studio.js"></script>
+    <script src="../js/atlas.js?v=3"></script>
+    <script src="../js/data/heroes.js?v=3"></script>
+    <script src="../js/studio.js?v=3"></script>
+    <script src="../js/motion.js?v=3"></script>
+    <script type="module" src="../js/scene3d.js?v=3"></script>
   </body>
 </html>

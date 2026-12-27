@@ -18,9 +18,12 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0806'/%3E%3Cpath d='M7 25l2-14h14l2 14z' fill='%23d4a54a'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=3" />
   </head>
-  <body>
+  <body data-scene="meroe">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"><span></span></div>
     <header class="nav">
       <a class="brand" href="index.html">Kush Atlas</a>
       <nav aria-label="Sections">
@@ -34,8 +37,9 @@
       <a class="lang" href="ar/meroe.html" hreflang="ar" lang="ar">العربية</a>
       <a class="button small" href="#studio">Prompt Studio</a>
     </header>
+    <ol class="rail" aria-label="Along the Nile"><li><a href="index.html"><span>Home</span></a></li><li><a href="kerma.html"><span>Kerma</span></a></li><li><a href="napata.html"><span>Napata</span></a></li><li><a href="meroe.html" aria-current="page"><span>Meroe</span></a></li><li><a href="heroes.html"><span>Kush Heroes</span></a></li></ol>
     <div id="top" class="hero">
-      <svg class="scene" viewBox="0 0 1200 600" role="img" aria-label="The pyramids of Meroe at sunset" preserveAspectRatio="xMidYMid slice">
+      <svg class="fallback scene" viewBox="0 0 1200 600" role="img" aria-label="The pyramids of Meroe at sunset" preserveAspectRatio="xMidYMid slice">
   <defs>
     <linearGradient id="sky-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140c07"/><stop offset=".55" stop-color="#5a2a12"/><stop offset="1" stop-color="#c8743a"/></linearGradient>
   </defs>
@@ -53,12 +57,14 @@
   <g fill="#0a0806"><path d="M150 500 q-40-30-90-20 q55-10 85 0 q-30-40-80-45 q55 5 85 35 q5-45 40-70 q-25 35-30 72 q40-30 90-25 q-50 5-80 40 z"/></g>
 </svg>
       <div class="hero-content">
+        <p class="eyebrow">Chapter III · c. 270 BCE</p>
         <h1>Meroe</h1>
         <p class="sub">The kingdom of queens, iron and pyramids</p>
         <p class="lead">South of Napata, the last royal city of Kush rose by the Nile, with more pyramids than Egypt and a script of its own.</p>
         <p class="cta"><a class="button" href="#studio">Create with the prompts</a><a class="button ghost" href="#kingdom">Enter the kingdom</a></p>
       </div>
       <p class="credit">Illustration, not a reconstruction</p>
+      <p class="cue">Scroll to travel</p>
     </div>
     <dl class="facts"><div><dt>Era</dt><dd>c. 270 BCE – 350 CE</dd></div><div><dt>Land</dt><dd>Central Sudan</dd></div><div><dt>Capital</dt><dd>Meroe</dd></div><div><dt>Famed for</dt><dd>Pyramids, iron, its own script</dd></div></dl>
     <main>
@@ -170,8 +176,10 @@
         © 2026 Seyofi Intelligent Core. All rights reserved.
       </p>
     </footer>
-    <script src="js/atlas.js"></script>
-    <script src="js/data/meroe.js"></script>
-    <script src="js/studio.js"></script>
+    <script src="js/atlas.js?v=3"></script>
+    <script src="js/data/meroe.js?v=3"></script>
+    <script src="js/studio.js?v=3"></script>
+    <script src="js/motion.js?v=3"></script>
+    <script type="module" src="js/scene3d.js?v=3"></script>
   </body>
 </html>

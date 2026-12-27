@@ -18,9 +18,12 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0806'/%3E%3Cpath d='M7 25l2-14h14l2 14z' fill='%23d4a54a'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" />
-    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../styles.css?v=3" />
   </head>
-  <body>
+  <body data-scene="journey">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"><span></span></div>
     <header class="nav">
       <a class="brand" href="index.html">أطلس كوش</a>
       <nav aria-label="الأقسام">
@@ -32,20 +35,21 @@
       <a class="lang" href="../index.html" hreflang="en" lang="en">English</a>
       <a class="button small" href="kerma.html#studio">استوديو البرومبت</a>
     </header>
-    <div id="top" class="welcome">
-      <div class="welcome-text">
+    <ol class="rail" aria-label="الرحلة على النيل"><li><a href="index.html" aria-current="page"><span>الرئيسية</span></a></li><li><a href="kerma.html"><span>كرمة</span></a></li><li><a href="napata.html"><span>نبتة</span></a></li><li><a href="meroe.html"><span>مروي</span></a></li><li><a href="heroes.html"><span>أبطال كوش</span></a></li></ol>
+    <div id="top" class="hero">
+      <img class="fallback" src="../images/hero.jpg" alt="" />
+      <div class="hero-content">
+        <p class="eyebrow">كرمة · نبتة · مروي</p>
         <h1>أطلس كوش</h1>
         <p class="sub">شاهد كوش القديمة، ثم اصنعها بأمانة.</p>
-        <p class="lead">دليل بصري مجاني لممالك السودان القديمة، لمن يحكي القصص بالصور: كرمة ونبتة ومروي.</p>
+        <p class="lead">دليل بصري مجاني لممالك السودان القديمة، لمن يحكي القصص بالصور. مرّر لتسافر على النيل عبر ثلاثة آلاف عام.</p>
         <p class="cta">
           <a class="button" href="#kingdoms">استكشف الممالك</a>
           <a class="button ghost" href="kerma.html#studio">اصنع صورتك</a>
         </p>
       </div>
-      <figure>
-        <img src="../images/portrait.jpg" alt="رامٍ من كرمة على ضوء النار (إعادة بناء مولّدة بالذكاء الاصطناعي)" />
-        <figcaption>إعادة بناء مولّدة بالذكاء الاصطناعي</figcaption>
-      </figure>
+      <p class="credit">المشهد ثلاثي الأبعاد رسم توضيحي</p>
+      <p class="cue">مرّر لتبدأ الرحلة</p>
     </div>
     <main>
       <section id="about">
@@ -115,6 +119,7 @@
         © 2026 Seyofi Intelligent Core. جميع الحقوق محفوظة.
       </p>
     </footer>
-
+    <script src="../js/motion.js?v=3"></script>
+    <script type="module" src="../js/scene3d.js?v=3"></script>
   </body>
 </html>

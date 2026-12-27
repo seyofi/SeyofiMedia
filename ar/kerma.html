@@ -18,9 +18,12 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0806'/%3E%3Cpath d='M7 25l2-14h14l2 14z' fill='%23d4a54a'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" />
-    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../styles.css?v=3" />
   </head>
-  <body>
+  <body data-scene="kerma">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"><span></span></div>
     <header class="nav">
       <a class="brand" href="index.html">أطلس كوش</a>
       <nav aria-label="الأقسام">
@@ -35,9 +38,11 @@
       <a class="lang" href="../kerma.html" hreflang="en" lang="en">English</a>
       <a class="button small" href="#studio">استوديو البرومبت</a>
     </header>
+    <ol class="rail" aria-label="الرحلة على النيل"><li><a href="index.html"><span>الرئيسية</span></a></li><li><a href="kerma.html" aria-current="page"><span>كرمة</span></a></li><li><a href="napata.html"><span>نبتة</span></a></li><li><a href="meroe.html"><span>مروي</span></a></li><li><a href="heroes.html"><span>أبطال كوش</span></a></li></ol>
     <div id="top" class="hero">
-      <img class="hero-image" src="../images/hero.jpg" alt="رامٍ من كرمة يطل على البلدة والدفوفة الغربية عند الغروب (إعادة بناء مولّدة بالذكاء الاصطناعي)" />
+      <img class="fallback" src="../images/hero.jpg" alt="رامٍ من كرمة يطل على البلدة والدفوفة الغربية عند الغروب (إعادة بناء مولّدة بالذكاء الاصطناعي)" />
       <div class="hero-content">
+        <p class="eyebrow">الفصل الأول · نحو 2500 ق.م</p>
         <h1>كرمة</h1>
         <p class="sub">أول مملكة كبرى على النيل الأوسط</p>
         <p class="lead">قبل أربعة آلاف عام، في ما يُعرف اليوم بشمال السودان، قامت مدينة من الطوب اللبن ورماة مهرة على ضفة النهر. شاهدها، ثم أعد صنعها بأمانة.</p>
@@ -46,15 +51,16 @@
           <a class="button ghost" href="#kingdom">ادخل المملكة</a>
         </p>
       </div>
-      <p class="credit">إعادة بناء مولّدة بالذكاء الاصطناعي</p>
+      <p class="credit">المشهد ثلاثي الأبعاد رسم توضيحي</p>
+      <p class="cue">مرّر لتبدأ الرحلة</p>
     </div>
     <dl class="facts"><div><dt>الحقبة</dt><dd>2500 – 1500 ق.م</dd></div><div><dt>الأرض</dt><dd>النوبة العليا، السودان</dd></div><div><dt>العاصمة</dt><dd>كرمة</dd></div><div><dt>اشتهرت بـ</dt><dd>الرماة والفخار الرفيع</dd></div></dl>
     <main>
-      <section class="posters" aria-label="الفصول">
+      <section class="posters-only" aria-label="الفصول"><div class="posters">
         <a class="poster" href="#kingdom"><img src="../images/city.jpg" alt="" loading="lazy" /><span><strong>المدينة</strong>الطوب اللبن والدفوفة العظيمة</span></a>
         <a class="poster" href="#archer"><img src="../images/portrait.jpg" alt="" loading="lazy" /><span><strong>الرامي</strong>القوس وسهام القصب والجلد</span></a>
         <a class="poster" href="#artifacts"><img src="../images/beaker.jpg" alt="" loading="lazy" /><span><strong>الحرفة</strong>فخار أحمر بحواف سوداء</span></a>
-      </section>
+      </div></section>
       <section id="kingdom">
         <h2>المملكة</h2>
         <p class="intro">نمت كرمة مستقلةً لتصبح أقدم مملكة محلية كبرى على النيل الأوسط، تربطها بمصر القديمة وبأعماق أفريقيا الدبلوماسية والحرب والتجارة.</p>
@@ -197,8 +203,10 @@ Avoid: plastic, rubber, synthetic leather, repeated texture, procedural pattern,
         © 2026 Seyofi Intelligent Core. جميع الحقوق محفوظة.<br />صور المتحف: متحف المتروبوليتان للفنون، ملكية عامة.
       </p>
     </footer>
-    <script src="../js/atlas.js"></script>
-    <script src="../js/data/kerma.js"></script>
-    <script src="../js/studio.js"></script>
+    <script src="../js/atlas.js?v=3"></script>
+    <script src="../js/data/kerma.js?v=3"></script>
+    <script src="../js/studio.js?v=3"></script>
+    <script src="../js/motion.js?v=3"></script>
+    <script type="module" src="../js/scene3d.js?v=3"></script>
   </body>
 </html>

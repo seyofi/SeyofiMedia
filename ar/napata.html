@@ -18,9 +18,12 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0806'/%3E%3Cpath d='M7 25l2-14h14l2 14z' fill='%23d4a54a'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" />
-    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../styles.css?v=3" />
   </head>
-  <body>
+  <body data-scene="napata">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"><span></span></div>
     <header class="nav">
       <a class="brand" href="index.html">أطلس كوش</a>
       <nav aria-label="الأقسام">
@@ -34,8 +37,9 @@
       <a class="lang" href="../napata.html" hreflang="en" lang="en">English</a>
       <a class="button small" href="#studio">استوديو البرومبت</a>
     </header>
+    <ol class="rail" aria-label="الرحلة على النيل"><li><a href="index.html"><span>الرئيسية</span></a></li><li><a href="kerma.html"><span>كرمة</span></a></li><li><a href="napata.html" aria-current="page"><span>نبتة</span></a></li><li><a href="meroe.html"><span>مروي</span></a></li><li><a href="heroes.html"><span>أبطال كوش</span></a></li></ol>
     <div id="top" class="hero">
-      <svg class="scene" viewBox="0 0 1200 600" role="img" aria-label="جبل البركل وقمته الصخرية والأهرامات الملكية عند الغسق" preserveAspectRatio="xMidYMid slice">
+      <svg class="fallback scene" viewBox="0 0 1200 600" role="img" aria-label="جبل البركل وقمته الصخرية والأهرامات الملكية عند الغسق" preserveAspectRatio="xMidYMid slice">
   <defs>
     <linearGradient id="sky-n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b120a"/><stop offset=".62" stop-color="#6b3c14"/><stop offset="1" stop-color="#d4a54a"/></linearGradient>
     <linearGradient id="rock-n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2410"/><stop offset="1" stop-color="#140d06"/></linearGradient>
@@ -53,12 +57,14 @@
   <g fill="#0a0806"><path d="M70 470 q8-60 3-120 q-30 10-50 40 q30-25 47-30 q-35 5-60 30 q40-20 60-20 q-5 50 0 100z"/><path d="M1130 470 q6-50 2-100 q-25 8-42 34 q26-20 40-25 q-30 4-50 25 q34-16 50-16 q-4 42 0 82z"/></g>
 </svg>
       <div class="hero-content">
+        <p class="eyebrow">الفصل الثاني · نحو 900 ق.م</p>
         <h1>نبتة</h1>
         <p class="sub">مملكة الجبل المقدس</p>
         <p class="lead">تحت جبل منفرد على ضفة النيل كان ملوك كوش يُتوَّجون، وحكموا مصر أيضاً قرابة قرن.</p>
         <p class="cta"><a class="button" href="#studio">ابدأ بالبرومبتات</a><a class="button ghost" href="#kingdom">ادخل المملكة</a></p>
       </div>
       <p class="credit">رسم توضيحي، وليس إعادة بناء</p>
+      <p class="cue">مرّر لتبدأ الرحلة</p>
     </div>
     <dl class="facts"><div><dt>الحقبة</dt><dd>نحو 900 – 270 ق.م</dd></div><div><dt>الأرض</dt><dd>شمال السودان</dd></div><div><dt>المركز</dt><dd>نبتة، جبل البركل</dd></div><div><dt>اشتهرت بـ</dt><dd>ملوك حكموا مصر</dd></div></dl>
     <main>
@@ -172,8 +178,10 @@
         © 2026 Seyofi Intelligent Core. جميع الحقوق محفوظة.
       </p>
     </footer>
-    <script src="../js/atlas.js"></script>
-    <script src="../js/data/napata.js"></script>
-    <script src="../js/studio.js"></script>
+    <script src="../js/atlas.js?v=3"></script>
+    <script src="../js/data/napata.js?v=3"></script>
+    <script src="../js/studio.js?v=3"></script>
+    <script src="../js/motion.js?v=3"></script>
+    <script type="module" src="../js/scene3d.js?v=3"></script>
   </body>
 </html>
